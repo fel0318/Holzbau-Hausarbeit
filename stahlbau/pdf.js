@@ -5,7 +5,9 @@ const path = require('path');
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto('file://' + path.resolve(__dirname, 'hausuebung.html'));
+  const eingabe = path.resolve(process.argv[2] || 'hausuebung.html');
+  const ausgabe = path.resolve(process.argv[3] || '../Hausuebung_Stahlbau.pdf');
+  await page.goto('file://' + eingabe);
   await page.waitForFunction(() => window.__mathDone === true, null, { timeout: 30000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -48,9 +50,9 @@ const path = require('path');
   console.log('Breitenueberlauf: ' + (bericht.breite.length ? '\n  ' + bericht.breite.join('\n  ') : 'keiner'));
 
   await page.pdf({
-    path: path.resolve(__dirname, '..', 'Hausuebung_Stahlbau_3909852.pdf'),
+    path: ausgabe,
     format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 },
   });
   await browser.close();
-  console.log('PDF erzeugt: Hausuebung_Stahlbau_3909852.pdf');
+  console.log('PDF erzeugt: ' + path.basename(ausgabe));
 })();

@@ -38,9 +38,12 @@ Blatt 15/16 dienen als maßstäbliche Vorlage zum Abzeichnen. Abgabe im Klarsich
 
 ---
 
-# Hausübung Grundlagen Stahlbau 2026/27 (Matrikelnummer 3909852)
+# Hausübung Grundlagen Stahlbau 2026/27 (Matrikelnummern 3893733 und 3909852)
 
-**`Hausuebung_Stahlbau_3909852.pdf`** – vollständige Ausarbeitung a) bis f) (Seiten 5–20,
-Fortsetzung der Aufgabenstellung) inkl. Eigenkontrolle per Stabwerksberechnung,
-Ergebniszusammenfassung und allen Werten für beide Online-Abfragen.
-Details und Quellcode: [`stahlbau/README.md`](stahlbau/README.md).
+- **`Hausuebung_Stahlbau_3893733.pdf`**
+- **`Hausuebung_Stahlbau_3909852.pdf`**
+
+Je eine vollständige Ausarbeitung a) bis f) (Seiten 5–20, Fortsetzung der Aufgabenstellung) inkl.
+Eigenkontrolle per Stabwerksberechnung, Ergebniszusammenfassung und allen Werten für beide
+Online-Abfragen. Für 3893733 sind alle 13 Werte der offiziellen Ergebnistabelle (Stand 08.11.2026)
+innerhalb von 1 % bestätigt. Details und Quellcode: [`stahlbau/README.md`](stahlbau/README.md).

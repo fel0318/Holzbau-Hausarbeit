@@ -4,6 +4,7 @@ import math
 import re
 
 import berechnung as B
+from handrechnung import fe
 
 # Farben (kein Gruen = Korrekturfarbe!)
 C_G, C_GF = "#d46a00", "#fde2c4"      # Eigengewicht
@@ -128,7 +129,7 @@ class SVG:
                 f'viewBox="0 0 {self.w} {self.h}" style="display:block;{extra_style}">' + "".join(self.it) + "</svg>")
 
 
-def streckenlast(s, x1, x2, y_top, hgt, c, fill, n=None, y_tip=None, label=None, lsize=2.5):
+def streckenlast(s, x1, x2, y_top, hgt, c, fill, n=None, y_tip=None, label=None, lsize=2.5, avoid=None):
     s.rect(x1, y_top, x2 - x1, hgt, fill=fill, stroke=c, sw=0.25)
     if y_tip is None:
         y_tip = y_top + hgt + 2.0
@@ -138,7 +139,16 @@ def streckenlast(s, x1, x2, y_top, hgt, c, fill, n=None, y_tip=None, label=None,
         xx = x1 + (x2 - x1) * k / (n - 1)
         s.arrow(xx, y_top + hgt, xx, y_tip, c, 0.25, 1.1, 0.5)
     if label:
-        s.text(0.5 * (x1 + x2), y_top + hgt - 1.0, label, lsize, "middle", c)
+        xc = 0.5 * (x1 + x2)
+        if avoid is not None:
+            # Beschriftung nicht vom Einzellastpfeil durchkreuzen lassen: in den breiteren freien Abschnitt schieben
+            w = 0.44 * lsize * len(re.sub(r"[_^]\{([^}]*)\}", r"\1", label))
+            if xc - w / 2 - 2.0 < avoid < xc + w / 2 + 2.0:
+                for a_, b_ in sorted([(avoid, x2), (x1, avoid)], key=lambda ab: ab[0] - ab[1]):
+                    if b_ - a_ >= w + 4.0:
+                        xc = 0.5 * (a_ + b_)
+                        break
+        s.text(xc, y_top + hgt - 1.0, label, lsize, "middle", c)
 
 
 # =================================================================== Systemskizze (a)
@@ -153,22 +163,23 @@ def fig_system():
     # --- Lasten
     # Nutzlast
     streckenlast(s, X(0), X(B.LT), 24.5, 4.2, C_Q, C_QF, n=18, y_tip=34.1,
-                 label="q_{1,k} = 2,0 kN/m² · 4,20 m = 8,40 kN/m   (Nutzlast Kat. D1, feldweise)", lsize=2.55)
+                 label=f"q_{{1,k}} = {de(B.qA, 1)} kN/m² · {de(B.eB)} m = {de(B.q1k)} kN/m  (Nutzlast Kat. D1, feldweise)",
+                 lsize=2.5, avoid=X(B.xQ))
     # Eigengewicht
     streckenlast(s, X(0), X(B.LP1), 36.1, 4.2, C_G, C_GF, n=14, y_tip=yb - 0.5,
-                 label="g_{1,k} = 7,4 kN/m", lsize=2.55)
+                 label=f"g_{{1,k}} = {de(B.g1k, 1)} kN/m", lsize=2.55, avoid=X(B.xQ))
     streckenlast(s, X(B.LP1), X(B.LT), 36.1, 4.2, C_G, C_GF, n=5, y_tip=yb - 0.5,
-                 label="g_{2,k} = 11,4 kN/m", lsize=2.55)
+                 label=f"g_{{2,k}} = {de(B.g2k, 1)} kN/m", lsize=2.55)
     # Einzellast Q2
     s.arrow(X(B.xQ), 13.0, X(B.xQ), yb - 0.4, C_P, 0.6, 2.2, 0.5)
-    s.text(X(B.xQ) + 1.6, 16.2, "Q_{2,k} = 75 kN", 2.7, "start", C_P, "bold", bg="#fff")
+    s.text(X(B.xQ) + 1.6, 16.2, f"Q_{{2,k}} = {de(B.Q2k, 0)} kN", 2.7, "start", C_P, "bold", bg="#fff")
     # Wind
     xw1, xw2 = 3.0, 7.6
     s.rect(xw1, yb, xw2 - xw1, Y0 - yb, fill=C_WF, stroke=C_W, sw=0.25)
     for k in range(9):
         yy = yb + 2.0 + (Y0 - yb - 4.0) * k / 8
         s.arrow(xw2, yy, X(0) - 0.5, yy, C_W, 0.25, 1.1, 0.5)
-    s.text(2.1, 0.5 * (yb + Y0), "w_{k} = 2,40 · 4,20 = 10,08 kN/m", 2.45, "middle", C_W, rot=-90)
+    s.text(2.1, 0.5 * (yb + Y0), f"w_{{k}} = {de(B.wA)} · {de(B.eB)} = {de(B.wk)} kN/m", 2.45, "middle", C_W, rot=-90)
     # --- System
     s.line(X(0), Y(0), X(0), yb, C_S, 0.95)                         # Pos. 3
     s.line(X(0), yb, X(B.LT), yb, C_S, 0.95)                        # Pos. 1 + Pos. 2
@@ -192,11 +203,11 @@ def fig_system():
             s.line(x - hh / 2, y, x + hh / 2, y, C_S, 0.35)
     I_sym(X(4.0), yb + 4.2)
     s.text(X(4.0) + 2.4, yb + 5.1, "Pos. 1:  HEB 450, S355", 2.75, "start", C_S, "bold")
-    I_sym(X(21.7) - 6.5, yb + 4.2)
-    s.text(X(21.7) - 4.3, yb + 5.1, "Pos. 1", 2.75, "start", C_S, "bold")
-    I_sym(X(26.4), yb + 4.2)
-    s.text(X(26.4) + 2.4, yb + 5.1, "Pos. 2:  S460", 2.75, "start", C_S, "bold")
-    s.text(X(26.4) + 2.4, yb + 8.6, "(zu bemessen)", 2.3, "start", "#444")
+    I_sym(X(B.L1 + B.a / 2) - 6.5, yb + 4.2)
+    s.text(X(B.L1 + B.a / 2) - 4.3, yb + 5.1, "Pos. 1", 2.75, "start", C_S, "bold")
+    I_sym(X(B.LP1 + 1.3), yb + 4.2)
+    s.text(X(B.LP1 + 1.3) + 2.4, yb + 5.1, f"Pos. 2:  {B.STAHL2}", 2.75, "start", C_S, "bold")
+    s.text(X(B.LP1 + 1.3) + 2.4, yb + 8.6, "(zu bemessen)", 2.3, "start", "#444")
     I_sym(X(0) + 4.0, Y(5.6), rot=True)
     s.text(X(0) + 6.2, Y(5.6) + 1.0, "Pos. 3", 2.75, "start", C_S, "bold")
     s.text(X(0) + 2.0, Y(5.6) + 4.6, "HEM 600, S355", 2.5, "start")
@@ -215,10 +226,11 @@ def fig_system():
     s.arrow(X(0) + 1.5, yb + 12.5, X(0) + 13.0, yb + 12.5, "#333", 0.3, 1.2)
     s.text(X(0) + 13.6, yb + 13.4, "x", 2.8, "start", "#333", italic=True)
     # Bemassung
-    s.dim_h([X(0), X(B.xQ), X(B.L1), X(B.LP1), X(B.LT)], 7.5, ["10,00", "8,30", "6,80", "8,10"], 2.7)
-    s.dim_h([X(0), X(B.L1), X(B.LT)], Y0 + 11.5, ["18,30", "14,90"], 2.7)
-    s.dim_h([X(0), X(B.LT)], Y0 + 18.5, ["33,20"], 2.7)
-    s.dim_v([yb, Y(0)], X(B.LT) + 5.0, ["10,60"], 2.7, side=1)
+    s.dim_h([X(0), X(B.xQ), X(B.L1), X(B.LP1), X(B.LT)], 7.5,
+            [de(B.xQ), de(B.L1 - B.xQ), de(B.a), de(B.L2)], 2.7)
+    s.dim_h([X(0), X(B.L1), X(B.LT)], Y0 + 11.5, [de(B.L1), de(B.a + B.L2)], 2.7)
+    s.dim_h([X(0), X(B.LT)], Y0 + 18.5, [de(B.LT)], 2.7)
+    s.dim_v([yb, Y(0)], X(B.LT) + 5.0, [de(B.h)], 2.7, side=1)
     return s.svg()
 
 
@@ -235,8 +247,8 @@ def fig_schnitte():
             s.line(x - 3.6, yy - 2.0, x - 3.6, yy + 2.0, C_S, 0.35)
         s.text(x - 14, 3.2, titel, 2.7, "start", C_S, "bold")
         s.text(x + 3.0, 20.5, lcr, 2.5, "start", "#333")
-    stuetze(16, [6.4], "Schnitt A–A: Pos. 3", "L_{cr,z} = 10,60 m")
-    stuetze(66, [6.4, 18.7], "Schnitt B–B: Pos. 4", "L_{cr,z} = 10,60/2 = 5,30 m")
+    stuetze(16, [6.4], "Schnitt A–A: Pos. 3", f"L_{{cr,z}} = {de(B.h)} m")
+    stuetze(66, [6.4, 18.7], "Schnitt B–B: Pos. 4", f"L_{{cr,z}} = {de(B.h)}/2 = {de(B.h / 2)} m")
     s.text(69, 15.0, "Querfesthaltung mittig", 2.3, "start", "#555")
     # Querschnittsorientierung (Draufsicht)
     x0, y0 = 124, 18
@@ -359,7 +371,7 @@ def fig_lastfall(titel, L, notiz, c_last):
     for k, tt in enumerate(t):
         s.text(X(1.0), yb + 4.6 + 3.1 * k, tt, 2.2, "start", C_R)
     for k, tt in enumerate(notiz):
-        s.text(X(19.2), yb + 5.0 + 3.1 * k, tt, 2.1, "start", "#333")
+        s.text(X(B.L1) + 1.4, yb + 5.0 + 3.1 * k, tt, 2.1, "start", "#333")
     # ---------- rechts: M-Linie
     X = lambda x: X0b + sc * x
     Y = lambda y: Y0 - sc * y
@@ -387,7 +399,7 @@ def fig_lastfall(titel, L, notiz, c_last):
 
 # =================================================================== b) V- und M-Linie KF3
 def fig_b():
-    d = B.R["KF"]["KF3"]
+    d = B.R["KF"][B.R["b_k"]]
     W, H = 156, 118
     s = SVG(W, H)
     sc = 5.2
@@ -402,26 +414,26 @@ def fig_b():
     s.poly([(X(B.L1), yb + 0.4), (X(B.L1) - 2.2, yb + 3.8), (X(B.L1) + 2.2, yb + 3.8)], fill="#fff", sw=0.3)
     s.circle(X(B.LP1), yb, 0.9)
     streckenlast(s, X(0), X(B.LP1), 13.0, 3.0, C_G, C_GF, n=12, y_tip=yb - 0.4,
-                 label="g_{1,d} = 1,35·7,4 = 9,99 kN/m", lsize=2.45)
+                 label=f"g_{{1,d}} = 1,35·{de(B.g1k, 1)} = {fe(d['g1'])} kN/m", lsize=2.45, avoid=X(B.xQ))
     streckenlast(s, X(0), X(B.L1), 6.0, 3.0, C_Q, C_QF, n=9, y_tip=12.6,
-                 label="q_{d} = 1,5·0,7·8,40 = 8,82 kN/m (nur Feld)", lsize=2.45)
+                 label=f"q_{{d}} = 1,5·0,7·{de(B.q1k)} = {fe(d['qF'])} kN/m (nur Feld)", lsize=2.45, avoid=X(B.xQ))
     s.arrow(X(B.xQ), 1.5, X(B.xQ), yb - 0.4, C_P, 0.55, 1.8)
-    s.text(X(B.xQ) + 1.4, 4.2, "Q_{2,d} = 1,5·0,8·75 = 90,0 kN", 2.45, "start", C_P, "bold", bg="#fff")
+    s.text(X(B.xQ) + 1.4, 4.2, f"Q_{{2,d}} = 1,5·0,8·{de(B.Q2k, 0)} = {de(d['Q'], 1)} kN", 2.45, "start", C_P, "bold", bg="#fff")
     s.arrow(X(B.LP1), 10.5, X(B.LP1), yb - 1.0, C_R, 0.5, 1.6)
-    s.text(X(B.LP1) - 1.2, 9.2, "R_{G,d} = 62,33 kN (aus Pos. 2)", 2.4, "end", C_R, bg="#fff")
+    s.text(X(B.LP1) - 1.2, 9.2, f"R_{{G,d}} = {de(d['RG'])} kN (aus Pos. 2)", 2.4, "end", C_R, bg="#fff")
     for k in range(3):
         yy = yb + 3 + 4 * k
         s.arrow(X(0) - 6, yy, X(0) - 0.4, yy, C_W, 0.3, 1.1)
     s.text(1.0, yb + 15.5, "w_{d} =", 2.4, "start", C_W)
-    s.text(1.0, yb + 18.6, "15,12 kN/m", 2.4, "start", C_W)
-    s.text(X(0) + 1.5, yb + 7.5, "M_{E,d} = 849,44 kNm", 2.4, "start", C_M)
-    s.text(X(0) + 1.5, yb + 10.8, "A_{v,d} = 130,73 kN", 2.4, "start", C_R)
+    s.text(1.0, yb + 18.6, f"{fe(d['w'])} kN/m", 2.4, "start", C_W)
+    s.text(X(0) + 1.5, yb + 7.5, f"M_{{E,d}} = {de(d['ME'])} kNm", 2.4, "start", C_M)
+    s.text(X(0) + 1.5, yb + 10.8, f"A_{{v,d}} = {de(d['Av'])} kN", 2.4, "start", C_R)
     s.text(X(B.L1) + 2.0, yb + 4.0, "B", 2.6, "start", C_R, "bold")
     s.text(X(B.LP1) - 1.0, yb + 3.8, "G", 2.6, "end", C_R, "bold")
     s.text(X(0) - 1.0, yb - 1.0, "E", 2.6, "end", C_R, "bold")
     # --- Querkraftlinie
     y0v = 56.0
-    fv = 8.0 / 310.0
+    fv = 8.0 / max(abs(d["Av"]), abs(d["Av"] - (d["g1"] + d["qF"]) * B.L1 - d["Q"]))
     pts = []
     xs = [B.L1 * k / 200 for k in range(201)]
     p = d["g1"] + d["qF"]
@@ -450,7 +462,7 @@ def fig_b():
     s.text(X(x0) + 0.8, y0v - 6.0, "V = 0", 2.3, "start", "#333")
     # --- Momentenlinie
     y0m = 81.0
-    fm = 22.0 / 1350.0
+    fm = 22.0 / max(d["Mmax"], abs(B.M_krag(B.L1, d)))
     xs = sorted(set([B.LP1 * k / 500 for k in range(501)] + [B.xQ, B.L1]))
     Mf = lambda x: B.M_field(x, d) if x <= B.L1 else B.M_krag(x, d)
     pts = [(X(x), y0m + fm * Mf(x)) for x in xs]
@@ -461,12 +473,12 @@ def fig_b():
     mlab = [(X(0) + 0.8, y0m + fm * d["ME"] + 3.4, de(d["ME"]), "start"),
             (X(x0), y0m + fm * d["Mmax"] + 3.6, "max M = " + de(d["Mmax"]), "middle"),
             (X(B.xQ) + 1.0, y0m + fm * d["M_xQ"] + 3.4, de(d["M_xQ"]), "start"),
-            (X(B.L1) + 0.8, y0m + fm * MB - 1.0, de(MB), "start")]
+            (X(B.L1) + 0.8, y0m + fm * MB - 1.0, de(d.get("MB_hand", MB)), "start")]
     for (x, y, t, an) in mlab:
         s.text(x, y, t, 2.35, an, C_M, "bold" if "max" in t else "normal", bg="#fff")
     s.dim_h([X(0), X(x0)], 114.0, ["x_{0} = " + de(x0, 3) + " m"], 2.6)
     s.dim_h([X(x0), X(B.xQ), X(B.L1), X(B.LP1)], 114.0,
-            [de(B.xQ - x0, 2), "8,30", "6,80"], 2.4)
+            [de(B.xQ - x0, 2), de(B.L1 - B.xQ), de(B.a)], 2.4)
     return s.svg()
 
 
@@ -497,9 +509,9 @@ def fig_c_fb():
     s.line(X(0), yb, X(B.a), yb, C_S, 0.9)
     s.line(X(0), yb - 7, X(0), yb + 7, "#777", 0.3, dash="1,0.7")
     streckenlast(s, X(0), X(B.a), 13.0, 3.0, C_Q, C_QF, n=6, y_tip=yb - 0.4,
-                 label="g_{1,d}+q_{d} = 22,59 kN/m", lsize=2.4)
+                 label=f"g_{{1,d}}+q_{{d}} = {fe(KS['g1'] + KS['qK'])} kN/m", lsize=2.4)
     s.arrow(X(B.a), 6.0, X(B.a), yb - 0.4, C_R, 0.5, 1.5)
-    s.text(X(B.a) - 1.0, 7.0, "R_{G,d} = " + de(KS["RG"]) + " kN", 2.4, "end", C_R, "bold")
+    s.text(X(B.a) - 1.0, 7.0, "R_{G,d} = " + fe(KS["RG"], 3) + " kN", 2.4, "end", C_R, "bold")
     s.circle(X(B.a), yb, 0.9)
     s.arrow(X(0) + 1.6, yb + 10.5, X(0) + 1.6, yb + 0.6, C_V, 0.5, 1.4)
     s.text(X(0) + 2.8, yb + 10.0, "V_{B,r} = " + de(B.R["c_VBr"]) + " kN", 2.4, "start", C_V)
@@ -508,18 +520,18 @@ def fig_c_fb():
     s.text(X(0) - 6.2, yb + 4.3, "= " + de(B.R["c_MB"]) + " kNm", 2.4, "end", C_M)
     s.text(X(0) - 1.0, yb - 1.3, "B", 2.6, "end", C_R, "bold")
     s.text(X(B.a), yb + 4.5, "G", 2.6, "middle", C_R, "bold")
-    s.dim_h([X(0), X(B.a)], 41.0, ["a = 6,80 m"], 2.4)
+    s.dim_h([X(0), X(B.a)], 41.0, [f"a = {de(B.a)} m"], 2.4)
     # Pos. 2
     x2 = X(B.a) + 12.0
     X2 = lambda u: x2 + sc * 0.95 * u
     s.line(X2(0), yb, X2(B.L2), yb, C_S, 0.9)
     streckenlast(s, X2(0), X2(B.L2), 13.0, 3.0, C_Q, C_QF, n=7, y_tip=yb - 0.4,
-                 label="g_{2,d}+q_{d} = 15,39 + 12,60 = 27,99 kN/m", lsize=2.4)
+                 label=f"g_{{2,d}}+q_{{d}} = {fe(KS['g2'])} + {fe(KS['qP2'])} = {fe(KS['g2'] + KS['qP2'])} kN/m", lsize=2.4)
     for xx in (X2(0), X2(B.L2)):
         s.arrow(xx, yb + 9.5, xx, yb + 0.6, C_R, 0.5, 1.4)
-    s.text(X2(0) + 1.2, yb + 9.0, "R_{G,d} = 27,99·8,10/2 = " + de(KS["RG"]) + " kN", 2.3, "start", C_R)
+    s.text(X2(0) + 1.2, yb + 9.0, f"R_{{G,d}} = {fe(KS['g2'] + KS['qP2'])}·{de(B.L2)}/2 = " + fe(KS["RG"], 3) + " kN", 2.3, "start", C_R)
     s.text(X2(B.L2), yb + 13.0, "C_{v,d}", 2.3, "middle", C_R)
-    s.dim_h([X2(0), X2(B.L2)], 41.0, ["L_{2} = 8,10 m (Pos. 2)"], 2.4)
+    s.dim_h([X2(0), X2(B.L2)], 41.0, [f"L_{{2}} = {de(B.L2)} m (Pos. 2)"], 2.4)
     s.text(0.5, 3.0, "Kragarm B–G (Pos. 1)", 2.6, "start", C_S, "bold")
     s.text(x2, 3.0, "eingehängter Träger Pos. 2", 2.6, "start", C_S, "bold")
     return s.svg()
@@ -561,7 +573,7 @@ def fig_c():
     s.dim_v([top, bot], cx - bb / 2 - 7.5, ["h = 450"], 2.3, side=-1)
     # --- sigma
     sx0 = 88.0
-    fs = 13.0 / 36.42
+    fs = 13.0 / R["c_sig_I"]
     so = R["c_sig_I"]
     s.line(sx0, top - 2, sx0, bot + 2, C_S, 0.3)
     s.poly([(sx0, top), (sx0 + fs * so, top), (sx0 - fs * so, bot), (sx0, bot)], fill=C_MF, stroke=C_M, sw=0.35)
@@ -574,10 +586,10 @@ def fig_c():
     s.text(sx0 + fs * s1 + 0.8, cy - z1 + 3.0, "σ_{1} = +" + de(s1), 2.3, "start", "#b3261e")
     s.text(sx0 - fs * s1 - 0.8, cy + z1 - 1.2, "σ_{1'} = −" + de(s1), 2.3, "end", "#b3261e")
     s.text(sx0, 3.5, "σ_{x} [kN/cm²]", 2.6, "middle", C_M, "bold")
-    s.text(sx0, 6.9, "M_{y,d} = −1293,13 kNm", 2.25, "middle", "#333")
+    s.text(sx0, 6.9, f"M_{{y,d}} = {de(R['c_MB'])} kNm", 2.25, "middle", "#333")
     # --- tau
     tx0 = 131.0
-    ft = 10.0 / 6.31
+    ft = 10.0 / R["c_tau"]
     s.line(tx0, top - 2, tx0, bot + 2, C_S, 0.3)
     pts = []
     zw = P["h"] / 2 - P["tf"]
@@ -595,7 +607,7 @@ def fig_c():
     s.text(tx0 + ft * R["c_tau"] + 0.8, cy + 0.9, "τ_{max} = " + de(R["c_tau"]), 2.35, "start", C_V)
     s.text(tx0 + ft * R["c_tau1"] + 0.8, cy - z1 + 0.9, "τ_{1} = " + de(R["c_tau1"]), 2.3, "start", "#b3261e")
     s.text(tx0, 3.5, "τ_{xz} [kN/cm²]", 2.6, "middle", C_V, "bold")
-    s.text(tx0, 6.9, "V_{z,d} = 354,39 kN", 2.25, "middle", "#333")
+    s.text(tx0, 6.9, f"V_{{z,d}} = {de(R['c_V'])} kN", 2.25, "middle", "#333")
     return s.svg()
 
 
@@ -624,9 +636,9 @@ def fig_e():
         for k, u in enumerate(unter):
             s.text(x + 7, 22 + 3.6 * k, u, 2.35, "start", "#333")
     stab(22, 12, 58, 1, "Knicken um y–y (in Rahmenebene)",
-         ["Eulerfall 2: β = 1,0", "L_{cr,y} = 1,0 · 10,60 = 10,60 m"])
+         ["Eulerfall 2: β = 1,0", f"L_{{cr,y}} = 1,0 · {de(B.h)} = {de(B.h)} m"])
     stab(98, 12, 58, 2, "Knicken um z–z (quer zur Ebene)",
-         ["Querfesthaltung in Stützenmitte", "L_{cr,z} = 10,60/2 = 5,30 m"], halte_mitte=True)
+         ["Querfesthaltung in Stützenmitte", f"L_{{cr,z}} = {de(B.h)}/2 = {de(B.h / 2)} m"], halte_mitte=True)
     s.text(22 + 1.5, 9.8, "N_{c,Ed}", 2.3, "start", C_P)
     s.text(98 + 1.5, 9.8, "N_{c,Ed}", 2.3, "start", C_P)
     return s.svg()

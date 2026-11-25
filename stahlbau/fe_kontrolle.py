@@ -263,9 +263,9 @@ def kontrolle():
     for lf in ("LF1", "LF2", "LF3", "LF4", "LF5"):
         o = ergebnisse(lasten_char(lf))
         res[lf] = o
-    o_b = ergebnisse(lasten_aus(R["KF"]["KF3"]))
+    o_b = ergebnisse(lasten_aus(R["KF"][R["b_k"]]))
     o_c = ergebnisse(lasten_aus(R["KS"]))
-    o_e = ergebnisse(lasten_aus(R["KN"]["KN1"]))
+    o_e = ergebnisse(lasten_aus(R["KN"][R["e_k"]]))
     res["b"], res["c"], res["e"] = o_b, o_c, o_e
     res["alpha"] = {}
     for k, d in R["KP"].items():
