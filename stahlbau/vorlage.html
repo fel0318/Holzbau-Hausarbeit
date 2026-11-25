@@ -1,0 +1,371 @@
+<!--PAGE: a) Baustatische Systemskizze-->
+<h2>a) Baustatische Systemskizze</h2>
+<p class="unter">Maßstab 1 : 250 (1 cm ≙ 2,50 m) · Maße in m · Lasten charakteristisch · Ursprung von <i>x</i> in der Achse von Pos. 3</p>
+<div class="fig">[[svg_system]]</div>
+<div class="fig">[[svg_schnitte]]</div>
+<table class="tab">
+<tr><th>Pos.</th><th>Bauteil</th><th>Querschnitt</th><th>Werkstoff</th><th>statische Funktion</th></tr>
+<tr><td class="c">1</td><td>Träger E–G</td><td>HEB 450</td><td>S355</td><td>Rahmenriegel: Feld E–B (18,30 m) + Kragarm B–G (6,80 m)</td></tr>
+<tr><td class="c">2</td><td>Träger G–C</td><td>Walzprofil (→ d)</td><td>S460</td><td>eingehängter Einfeldträger, L = 8,10 m (Gerbergelenk G)</td></tr>
+<tr><td class="c">3</td><td>Stütze links</td><td>HEM 600</td><td>S355</td><td>Rahmenstiel, unten gelenkig (A), oben biegesteif (Ecke E)</td></tr>
+<tr><td class="c">4</td><td>Stütze Mitte</td><td>HEB 200</td><td>S235</td><td>Pendelstütze h = 10,60 m (Auflager B von Pos. 1)</td></tr>
+<tr><td class="c">–</td><td>Stütze rechts</td><td>–</td><td>–</td><td>Pendelstütze (Auflager C von Pos. 2)</td></tr>
+</table>
+<div class="hinweis">Flächenlasten × Einflussbreite 4,20 m: Nutzlast Kat. D1 (DIN EN 1991-1-1/NA, Tab. 6.1DE: Verkaufsräume ≤ 50 m²) <b>q<sub>k</sub> = 2,0 kN/m²</b> → q<sub>1,k</sub> = 8,40 kN/m; Wind w<sub>k</sub> = 2,40 kN/m² → 10,08 kN/m (nur in vorgegebener Richtung). Eigengewichte sind nur für die Träger vorgegeben (g<sub>1,k</sub>, g<sub>2,k</sub>); das Eigengewicht der Stützen wird nicht angesetzt.</div>
+
+<!--PAGE: Vorbemerkungen-->
+<h2>Vorbemerkungen</h2>
+<h3>1 Statisches System und Bestimmtheit</h3>
+<p>Das System besteht aus vier starren Scheiben: (1) Rahmen aus Stütze Pos. 3 und Träger Pos. 1 (biegesteife Ecke E), (2) Pendelstütze Pos. 4, (3) eingehängter Träger Pos. 2, (4) rechte Pendelstütze. Lagerkräfte: drei gelenkige Fußpunkte mit je 2 Komponenten; Zwischenreaktionen: Gelenke B (Pos. 4/Pos. 1), G (Pos. 1/Pos. 2) und C (Pos. 2/Stütze) mit je 2 Komponenten.</p>
+<div class="f">\( n = a + z - 3\,p = (2+2+2) + (2+2+2) - 3\cdot 4 = 0 \quad\Rightarrow\quad \text{statisch bestimmt}\ok \)</div>
+<p><b>Folgerungen für die Berechnung:</b></p>
+<ul>
+<li>Die Pendelstützen (Pos. 4 und rechts) erhalten nur Normalkräfte: \(N_4 = -B_v\), \(N_r = -C_v\).</li>
+<li>Einzige horizontale Lagerkraft ist \(A_h\): aus \(\sum H = 0\) folgt \(A_h = -W\) (nur Wind). Pos. 1 und Pos. 2 sind <b>normalkraftfrei</b> (\(N = 0\)).</li>
+<li>Vertikallasten: Pos. 1 wirkt wie ein Einfeldträger E–B (L<sub>1</sub> = 18,30 m) mit Kragarm B–G (a = 6,80 m); Pos. 2 (L<sub>2</sub> = 8,10 m) gibt in G die Auflagerkraft \(R_G = C_v\) an den Kragarm ab. Pos. 3 erhält dann nur \(N_3 = -A_v\) (wegen \(A_h = 0\) kein Moment).</li>
+<li>Wind auf Pos. 3 erzeugt an der Rahmenecke das Moment \(M_E = w\,h^2/2\) (Zug innen). Es wird in Pos. 1 weitergeleitet und klingt im Feld linear bis B ab: \(M(x) = M_E\,(1 - x/L_1)\) → <b>Wind vergrößert das Feldmoment!</b></li>
+</ul>
+<h3>2 Werkstoffe (DIN EN 1993-1-1/NA, Tab. 3.1)</h3>
+<table class="tab">
+<tr><th>Stahlsorte</th><th>Bauteil</th><th class="c">\(f_y\) [kN/cm²] (t ≤ 40 mm)</th><th class="c">\(\varepsilon = \sqrt{235/f_y}\)</th><th class="c">\(\lambda_1 = 93{,}9\,\varepsilon\)</th></tr>
+<tr><td>S235</td><td>Pos. 4</td><td class="c">23,5</td><td class="c">1,000</td><td class="c">93,9</td></tr>
+<tr><td>S355</td><td>Pos. 1, Pos. 3</td><td class="c">35,5</td><td class="c">0,814</td><td class="c">76,4</td></tr>
+<tr><td>S460</td><td>Pos. 2</td><td class="c">46,0</td><td class="c">0,715</td><td class="c">–</td></tr>
+</table>
+<p>\(E = 21\,000\kNcmq\), \(\gamma_{M0} = 1{,}0\) (Querschnitt), \(\gamma_{M1} = 1{,}1\) (Stabilität, DIN EN 1993-1-1/NA).</p>
+<h3>3 Querschnittswerte (Schneider Bautabellen)</h3>
+<table class="tab kl">
+<tr><th>Profil</th><th class="c">h / b / t<sub>w</sub> / t<sub>f</sub> / r [mm]</th><th class="c">A [cm²]</th><th class="c">I<sub>y</sub> [cm⁴]</th><th class="c">W<sub>el,y</sub> [cm³]</th><th class="c">W<sub>pl,y</sub> [cm³]</th><th class="c">S<sub>y</sub> [cm³]</th><th class="c">A<sub>vz</sub> [cm²]</th><th class="c">i<sub>y</sub> / i<sub>z</sub> [cm]</th></tr>
+<tr><td>HEB 450 (Pos. 1)</td><td class="c">450 / 300 / 14 / 26 / 27</td><td class="c">218,0</td><td class="c">79 890</td><td class="c">3551</td><td class="c">3982</td><td class="c">1991</td><td class="c">79,66</td><td class="c">19,14 / 7,33</td></tr>
+<tr><td>HEM 600 (Pos. 3)</td><td class="c">620 / 305 / 21 / 40 / 27</td><td class="c">363,7</td><td class="c">237 400</td><td class="c">7660</td><td class="c">8772</td><td class="c">4386</td><td class="c">164,9</td><td class="c">25,55 / 7,22</td></tr>
+<tr><td>HEB 200 (Pos. 4)</td><td class="c">200 / 200 / 9 / 15 / 18</td><td class="c">78,1</td><td class="c">5696</td><td class="c">569,6</td><td class="c">642,5</td><td class="c">321,3</td><td class="c">24,83</td><td class="c">8,54 / 5,07</td></tr>
+</table>
+<p class="klein">HEM 600 zusätzlich: I<sub>z</sub> = 18 980 cm⁴, I<sub>T</sub> = 1564 cm⁴, I<sub>w</sub> = 15 910 000 cm⁶ (für f).</p>
+
+<!--PAGE: Einwirkungen und Lastfälle-->
+<h3>4 Einwirkungen, Teilsicherheits- und Kombinationsbeiwerte</h3>
+<table class="tab">
+<tr><th>Einwirkung</th><th>Art (DIN EN 1990/NA, Tab. NA.A.1.1)</th><th class="c">char. Wert</th><th class="c">γ</th><th class="c">ψ<sub>0</sub></th><th class="c">Bem.-Wert leitend</th><th class="c">begleitend (ψ<sub>0</sub>)</th></tr>
+<tr><td>g<sub>1,k</sub> (Pos. 1)</td><td>ständig</td><td class="c">7,40 kN/m</td><td class="c">1,35</td><td class="c">–</td><td class="c" colspan="2">g<sub>1,d</sub> = 9,99 kN/m</td></tr>
+<tr><td>g<sub>2,k</sub> (Pos. 2)</td><td>ständig</td><td class="c">11,40 kN/m</td><td class="c">1,35</td><td class="c">–</td><td class="c" colspan="2">g<sub>2,d</sub> = 15,39 kN/m</td></tr>
+<tr><td>q<sub>1,k</sub> (Kat. D1)</td><td>Nutzlast Kat. D (Verkaufsflächen)</td><td class="c">8,40 kN/m</td><td class="c">1,50</td><td class="c">0,7</td><td class="c">12,60 kN/m</td><td class="c">8,82 kN/m</td></tr>
+<tr><td>Q<sub>2,k</sub></td><td>sonstige veränderliche Einwirkung</td><td class="c">75,0 kN</td><td class="c">1,50</td><td class="c">0,8</td><td class="c">112,50 kN</td><td class="c">90,00 kN</td></tr>
+<tr><td>w<sub>k</sub> (Pos. 3)</td><td>Windlast</td><td class="c">10,08 kN/m</td><td class="c">1,50</td><td class="c">0,6</td><td class="c">15,12 kN/m</td><td class="c">9,072 kN/m</td></tr>
+</table>
+<div class="f">\( E_d = \gamma_G \cdot G_k + \gamma_Q \cdot Q_{k,1} + \sum \gamma_Q \cdot \psi_{0,i} \cdot Q_{k,i} \)<span class="klein">&nbsp;&nbsp;(Grundkombination GZT)</span></div>
+<ul class="klein">
+<li>g<sub>1</sub> und g<sub>2</sub> stammen aus einer Quelle (Eigengewicht) → einheitlich γ<sub>G</sub> = 1,35, da die Gesamtwirkung jeweils ungünstig ist.</li>
+<li>Nutzlast <b>feldweise ungünstig</b>: Feld E–B bzw. Kragarm B–G + Pos. 2. Günstig wirkende veränderliche Lasten werden nicht angesetzt.</li>
+</ul>
+<h3>5 Charakteristische Lastfälle – Auflagerkräfte (Frage 4)</h3>
+<p class="klein">Vorgehen: \(A_v\) aus \(\sum M_B = 0\) am linken Rahmen (Pos. 3 + Pos. 1), \(B_v\) aus \(\sum V = 0\); Pos. 2: \(C_v = R_G = q\,L_2/2\). Reaktionskraft nach oben positiv.</p>
+<p class="lf">LF 1 – Eigengewicht g<sub>1,k</sub> = 7,4 kN/m auf Pos. 1 (0 ≤ x ≤ 25,10 m)</p>
+<div class="f">\( \sum M_B = 0:\; A_v\cdot 18{,}30 - 7{,}4\cdot\dfrac{18{,}30^2}{2} + 7{,}4\cdot\dfrac{6{,}80^2}{2} = 0 \)</div>
+<div class="f">\( \Rightarrow\; A_v = \dfrac{7{,}4\,(167{,}445 - 23{,}12)}{18{,}30} = \)<span class="e1">\([[LF1_Av]]\kN\)</span><span class="tag">Online 4.1</span></div>
+<div class="f">\( B_v = 7{,}4\cdot 25{,}10 - [[LF1_Av]] = [[LF1_Bv]]\kN; \qquad M_B = -7{,}4\cdot 6{,}80^2/2 = [[LF1_MB]]\kNm \)</div>
+<p class="lf">LF 2 – Eigengewicht g<sub>2,k</sub> = 11,4 kN/m auf Pos. 2</p>
+<div class="f">\( C_v = R_G = 11{,}4\cdot 8{,}10/2 = [[LF2_RG]]\kN \)</div>
+<div class="f">\( \sum M_B = 0:\; A_v\cdot 18{,}30 + [[LF2_RG]]\cdot 6{,}80 = 0 \;\Rightarrow\; A_v = \)<span class="e1">\([[LF2_Av]]\kN\)</span><span class="tag">Online 4.2</span></div>
+<div class="f">\( B_v = [[LF2_RG]] + [[LF2_Avabs]] = [[LF2_Bv]]\kN; \qquad M_B = -[[LF2_RG]]\cdot 6{,}80 = [[LF2_MB]]\kNm \)</div>
+<p class="lf">LF 3 – Nutzlast q<sub>1,k</sub> = 8,40 kN/m voll (0 ≤ x ≤ 33,20 m)</p>
+<div class="f">\( C_v = R_G = 8{,}40\cdot 8{,}10/2 = [[LF3_RG]]\kN \)</div>
+<div class="f">\( \sum M_B = 0:\; A_v = \dfrac{8{,}40\,(167{,}445 - 23{,}12) - [[LF3_RG]]\cdot 6{,}80}{18{,}30} = \dfrac{[[LF3_z1]] - [[LF3_z2]]}{18{,}30} = \)<span class="e1">\([[LF3_Av]]\kN\)</span><span class="tag">Online 4.3</span></div>
+<div class="f">\( B_v = 8{,}40\cdot 25{,}10 + [[LF3_RG]] - [[LF3_Av]] = [[LF3_Bv]]\kN; \quad M_B = -8{,}40\cdot \dfrac{6{,}80^2}{2} - [[LF3_RG]]\cdot 6{,}80 = [[LF3_MB]]\kNm \)</div>
+<div class="f klein">feldweise: <b>LF 3a</b> (nur Feld E–B): \(A_v = B_v = 8{,}40\cdot 18{,}30/2 = [[LF3a_Av]]\kN\); &nbsp; <b>LF 3b</b> (Kragarm + Pos. 2): \(A_v = [[LF3_Av]] - [[LF3a_Av]] = [[LF3b_Av]]\kN\), \(B_v = [[LF3b_Bv]]\kN\)</div>
+
+<!--PAGE: Charakteristische Lastfälle-->
+<p class="lf">LF 4 – Einzellast Q<sub>2,k</sub> = 75 kN bei x = 10,00 m</p>
+<div class="f">\( \sum M_B = 0:\; A_v = \dfrac{75\cdot 8{,}30}{18{,}30} = \)<span class="e1">\([[LF4_Av]]\kN\)</span><span class="tag">Online 4.4</span>\(\qquad B_v = 75 - [[LF4_Av]] = [[LF4_Bv]]\kN\)</div>
+<p class="lf">LF 5 – Wind w<sub>k</sub> = 10,08 kN/m auf Pos. 3 (von links)</p>
+<div class="f">\( W = w_k\cdot h = 10{,}08\cdot 10{,}60 = [[LF5_W]]\kN \) (Resultierende in h/2 = 5,30 m über A)</div>
+<div class="f">\( \sum H = 0:\; A_h = -W = [[LF5_HA]]\kN \) (nach links)</div>
+<div class="f">\( \sum M_A = 0:\; B_v\cdot 18{,}30 - W\cdot 5{,}30 = 0 \;\Rightarrow\; B_v = \dfrac{[[LF5_W]]\cdot 5{,}30}{18{,}30} = [[LF5_Bv]]\kN \)</div>
+<div class="f">\( \sum V = 0:\; A_v = -B_v = \)<span class="e1">\([[LF5_Av]]\kN\)</span><span class="tag">Online 4.5</span> (Zug in Pos. 3)</div>
+<div class="f">Eckmoment: \( M_E = -A_h\cdot h - W\cdot\dfrac{h}{2} = \dfrac{w_k\,h^2}{2} = \dfrac{10{,}08\cdot 10{,}60^2}{2} = [[LF5_ME]]\kNm \)</div>
+<div class="f klein">(Zug an der Stützeninnenseite → in Pos. 1 Zug unten, also positives Moment)</div>
+<div class="f">Pos. 1 im Feld: \( M(x) = M_E + A_v\,x = [[LF5_ME]] - [[LF5_Bv]]\,x \;\Rightarrow\; M(0) = [[LF5_ME]]\kNm,\; M_B = 0 \)</div>
+<h3>Zusammenstellung der charakteristischen Lagerkräfte</h3>
+<table class="tab">
+<tr><th>Lastfall</th><th class="r">A<sub>v</sub> [kN]</th><th class="r">B<sub>v</sub> = N<sub>4</sub> [kN]</th><th class="r">C<sub>v</sub> [kN]</th><th class="r">A<sub>h</sub> [kN]</th><th class="r">M<sub>B</sub> [kNm]</th><th>Kontrolle ΣV = Σ Last</th><th>Online</th></tr>
+[[tab_lf]]
+</table>
+<p class="klein">Alle Gleichgewichtskontrollen ΣV = 0 und ΣH = 0 sind erfüllt (Pendelstützen ohne Horizontalkräfte). Die Momentenlinien der Lastfälle zeigt die folgende Seite.</p>
+<div class="hinweis"><b>Wirkung der Lastfälle (aus den M<sub>k</sub>-Linien, nächste Seite):</b><br>
+• <b>Feldmoment E–B:</b> ungünstig: g<sub>1</sub>, q im Feld (LF 3a), Q<sub>2</sub>, <b>Wind</b> (Eckmoment); entlastend: g<sub>2</sub>, q auf Kragarm/Pos. 2 (LF 3b).<br>
+• <b>Stützmoment B:</b> nur Lasten rechts von B: g<sub>1</sub> (Kragarm), g<sub>2</sub>, q auf Kragarm + Pos. 2; Q<sub>2</sub> und Wind ohne Einfluss.<br>
+• <b>Normalkraft Pos. 4 (B<sub>v</sub>):</b> alle Lastfälle ungünstig (auch Wind: B<sub>v,w</sub> = +30,95 kN).<br>
+• <b>Normalkraft Pos. 3 (A<sub>v</sub>):</b> g<sub>1</sub>, q im Feld, Q<sub>2</sub> belastend; g<sub>2</sub>, q auf Kragarm/Pos. 2 und Wind entlastend (Wind erzeugt aber das einzige Stützenmoment).</div>
+
+<!--PAGE: Momentenlinien der Lastfälle-->
+<h3>Momentenlinien der charakteristischen Lastfälle (Plausibilität / Lastfallwirkung)</h3>
+<p class="klein">Links Belastung mit Lagerkräften (kN), rechts M<sub>k</sub>-Linie auf das System gezeichnet: positive Momente (Zug unten bzw. innen) unterhalb des Trägers bzw. innen an der Stütze.</p>
+<div class="lfgrid">
+[[svg_lf]]
+</div>
+
+<!--PAGE: b) Feldmoment Pos. 1-->
+<h2>b) Querschnittsnachweis Pos. 1 – maximales Feldmoment im linken Feld</h2>
+<h3>Maßgebende Lastfallkombination</h3>
+<p>Für das Feldmoment E–B wird die Nutzlast nur im Feld angesetzt (LF 3a); Q<sub>2</sub> und Wind wirken ungünstig. Da drei veränderliche Einwirkungen beteiligt sind, wird jede einmal als Leiteinwirkung untersucht. In allen Kombinationen gilt für Pos. 2 (ohne Nutzlast): \(R_{G,d} = 1{,}35\cdot 11{,}4\cdot 8{,}10/2 = [[RGd_F]]\kN\).</p>
+<table class="tab">
+<tr><th>Kombination</th><th class="c">q<sub>d</sub> Feld [kN/m]</th><th class="c">Q<sub>2,d</sub> [kN]</th><th class="c">w<sub>d</sub> [kN/m]</th><th class="c">A<sub>v,d</sub> [kN]</th><th class="c">M<sub>E,d</sub> [kNm]</th><th class="c">x<sub>0</sub> [m]</th><th class="c">max M<sub>y,d</sub> [kNm]</th></tr>
+[[tab_kf]]
+</table>
+<h3>Ausführliche Berechnung der maßgebenden Kombination KF3 (Wind leitend)</h3>
+<div class="f">\( E_d = 1{,}35\,(g_{1,k} + g_{2,k}) + 1{,}5\,w_k + 1{,}5\cdot 0{,}7\,q_{1,k}^{\,\text{Feld}} + 1{,}5\cdot 0{,}8\,Q_{2,k} \)</div>
+<div class="f">\( g_{1,d} = 9{,}99\kNpm;\quad q_d = 8{,}82\kNpm\ (\text{nur Feld});\quad Q_{2,d} = 90{,}00\kN \)</div>
+<div class="f">\( w_d = 15{,}12\kNpm;\quad R_{G,d} = [[RGd_F]]\kN\ (\text{aus Pos. 2, nur } g_2) \)</div>
+<div class="f">Eckmoment: \( M_{E,d} = \dfrac{w_d\,h^2}{2} = \dfrac{15{,}12\cdot 10{,}60^2}{2} = [[KF3_ME]]\kNm \)</div>
+<div class="f">\( \sum M_B = 0:\; A_{v,d}\cdot 18{,}30 = 9{,}99\Big(\dfrac{18{,}30^2}{2} - \dfrac{6{,}80^2}{2}\Big) + 8{,}82\cdot\dfrac{18{,}30^2}{2} + 90{,}00\cdot 8{,}30 - [[RGd_F]]\cdot 6{,}80 - [[KF3_ME]] \)</div>
+<div class="f">\( \phantom{\sum M_B = 0:\;} A_{v,d}\cdot 18{,}30 = [[KF3_t1]] + [[KF3_t2]] + 747{,}00 - [[KF3_t4]] - [[KF3_ME]] = [[KF3_sum]]\kNm \)</div>
+<div class="f">\( \Rightarrow\; A_{v,d} = \dfrac{[[KF3_sum]]}{18{,}30} = \)<span class="e1">\([[KF3_Av]]\kN\)</span><span class="tag">Online 5.5</span></div>
+<p>Querkraftverlauf im Feld vor der Einzellast (0 ≤ x &lt; 10,00 m):</p>
+<div class="f">\( V(x) = A_{v,d} - (g_{1,d} + q_d)\,x = [[KF3_Av]] - 18{,}81\,x; \qquad V(10{,}00^-) = [[KF3_Av]] - 188{,}10 = [[KF3_VxQ]]\kN \lt 0 \)</div>
+<p>→ Der Nulldurchgang der Querkraft (= Stelle des maximalen Moments) liegt <b>vor</b> der Einzellast:</p>
+<div class="f">\( V(x_0) = 0:\quad x_0 = \dfrac{[[KF3_Av]]}{18{,}81} = \)<span class="e1">\([[KF3_x0]]\m\)</span><span class="tag">Online 5.3</span>\(\quad\text{zugehörig: } V_{z,Ed}(x_0) = \)<span class="e1">\(0\kN\)</span><span class="tag">Online 5.4</span></div>
+<div class="f">\( \max M_{y,Ed} = M_{E,d} + A_{v,d}\,x_0 - (g_{1,d} + q_d)\dfrac{x_0^2}{2} = [[KF3_ME]] + [[KF3_Av]]\cdot [[KF3_x0]] - 18{,}81\cdot\dfrac{[[KF3_x0]]^2}{2} \)</div>
+<div class="f">\( \phantom{\max M_{y,Ed}} = [[KF3_ME]] + [[KF3_t5]] - [[KF3_t6]] = \)<span class="e2">\([[KF3_M]]\kNm\)</span><span class="tag">Online 5.1</span><span class="tag">(b.1)</span></div>
+<div class="hinweis klein">Kontrollen: M(10,00) = [[KF3_MxQ]] kNm &lt; max M; Momentenmaximum bei x<sub>0</sub> = [[KF3_x0]] m (b.2). Die Vergleichskombinationen KF1 und KF2 werden auf der nächsten Seite gezeigt.</div>
+
+<!--PAGE: b) Feldmoment Pos. 1-->
+<h3>Vergleichskombinationen</h3>
+<div class="f">KF1 (q leitend): \( A_{v,d} = \tfrac{1}{18{,}30}\big(9{,}99\cdot 144{,}325 + 12{,}60\cdot 167{,}445 + 90{,}00\cdot 8{,}30 - [[RGd_F]]\cdot 6{,}80 - [[KF1_ME]]\big) \)</div>
+<div class="f">\( \phantom{\text{KF1 (q leitend): }} A_{v,d} = [[KF1_Av]]\kN \)</div>
+<div class="f">\( \phantom{\text{KF1 (q leitend): }} x_0 = \tfrac{[[KF1_Av]]}{9{,}99 + 12{,}60} = [[KF1_x0]]\m;\quad \max M = [[KF1_ME]] + \tfrac{[[KF1_Av]]\cdot [[KF1_x0]]}{2} = [[KF1_M]]\kNm \)</div>
+<div class="f">KF2 (Q<sub>2</sub> leitend): \( A_{v,d} = \tfrac{1}{18{,}30}\big([[KF3_t1]] + [[KF3_t2]] + 112{,}50\cdot 8{,}30 - [[KF2_t4]] - [[KF2_ME]]\big) = [[KF2_Av]]\kN \)</div>
+<div class="f">\( \phantom{\text{KF2 (Q}_2\text{ leitend): }} x_0 = \tfrac{[[KF2_Av]]}{18{,}81} = [[KF2_x0]]\m;\quad \max M = [[KF2_ME]] + \tfrac{[[KF2_Av]]\cdot [[KF2_x0]]}{2} = [[KF2_M]]\kNm \)</div>
+<p class="klein">(Im Scheitelpunkt gilt \(A_{v,d}\,x_0 - p\,x_0^2/2 = A_{v,d}\,x_0/2\).) &nbsp;→ <b>KF3 ist maßgebend</b> (1303,74 &gt; 1258,09 &gt; 1185,94 kNm).</p>
+<div class="fig">[[svg_b]]</div>
+<h3>Querschnittsklasse HEB 450, S355 (reine Biegung, N = 0)</h3>
+<div class="f">\( \varepsilon = \sqrt{235/355} = 0{,}814 \)</div>
+<div class="f">Flansch: \( c = \dfrac{b - t_w - 2r}{2} = \dfrac{300 - 14 - 54}{2} = 116\mm;\quad \dfrac{c}{t_f} = \dfrac{116}{26} = 4{,}46 \le 9\,\varepsilon = 7{,}32 \;\Rightarrow\; \text{QK 1} \)</div>
+<div class="f">Steg: \( c = h - 2t_f - 2r = 450 - 52 - 54 = 344\mm;\quad \dfrac{c}{t_w} = \dfrac{344}{14} = 24{,}57 \le 72\,\varepsilon = 58{,}58 \;\Rightarrow\; \text{QK 1} \)</div>
+<p>→ <b>Querschnittsklasse 1 → plastischer Nachweis</b>. An der Stelle x<sub>0</sub> ist V = 0 und N = 0 → keine Interaktion.</p>
+<div class="f">\( M_{pl,y,Rd} = \dfrac{W_{pl,y}\cdot f_y}{\gamma_{M0}} = \dfrac{3982\cdot 35{,}5}{1{,}0} = 141\,361\kNcm = [[Mpl450]]\kNm \)</div>
+<div class="nw">\( \eta_M = \dfrac{M_{y,Ed}}{M_{pl,y,Rd}} = \dfrac{[[KF3_M]]}{[[Mpl450]]} = \)<span class="e2">\([[b_eta]]\)</span>\( \le 1{,}0 \)<span class="ok"> ✓ Nachweis erfüllt</span><span class="tag">Online 5.2</span><span class="tag">(b.3)</span></div>
+
+<!--PAGE: c) Pos. 1 über dem Auflager B-->
+<h2>c) Querschnittsnachweise Pos. 1 über dem mittleren Auflager B</h2>
+<h3>Maßgebende Kombination für das Stützmoment</h3>
+<p>Das Stützmoment M<sub>B</sub> folgt allein aus den Lasten rechts von B (Kragarm B–G und Auflagerkraft R<sub>G</sub> aus Pos. 2). Q<sub>2</sub> (Feld) und Wind (Pos. 3) haben <b>keinen Einfluss</b> auf M<sub>B</sub> → Nutzlast als Leiteinwirkung auf Kragarm und Pos. 2:</p>
+<div class="f">\( \text{KS: } E_d = 1{,}35\,(g_{1,k}+g_{2,k}) + 1{,}5\,q_{1,k} \;\big[+\,1{,}5\cdot 0{,}8\,Q_{2,k} + 1{,}5\cdot 0{,}6\,w_k\big] \)<span class="klein">&nbsp; [ ] nur für die zugehörige Querkraft</span></div>
+<div class="fig">[[svg_c_fb]]</div>
+<div class="f">\( R_{G,d} = (g_{2,d} + q_d)\dfrac{L_2}{2} = (15{,}39 + 12{,}60)\cdot\dfrac{8{,}10}{2} = [[KS_RG]]\kN \)</div>
+<div class="f">\( M_{B,d} = -(g_{1,d} + q_d)\dfrac{a^2}{2} - R_{G,d}\cdot a = -22{,}59\cdot\dfrac{6{,}80^2}{2} - [[KS_RG]]\cdot 6{,}80 \)</div>
+<div class="f">\( \phantom{M_{B,d}} = -[[KS_t1]] - [[KS_t2]] = \)<span class="e2">\([[c_MB]]\kNm\)</span><span class="tag">Online 6.1</span><span class="tag">(c.1)</span></div>
+<div class="f klein">Vergleich Q<sub>2</sub> bzw. Wind leitend (q mit ψ<sub>0</sub> = 0,7): \( M_{B,d} = -18{,}81\cdot 23{,}12 - (15{,}39 + 8{,}82)\cdot 4{,}05\cdot 6{,}80 = [[KS2_MB]]\kNm \) → kleiner.</div>
+<h3>Zugehörige (und maximale) Querkraft</h3>
+<div class="f">rechts von B: \( V_{B,r} = (g_{1,d} + q_d)\cdot a + R_{G,d} = 22{,}59\cdot 6{,}80 + [[KS_RG]] = [[c_VBr]]\kN \)</div>
+<p>Links von B hängt die Querkraft von den Feldlasten ab, die M<sub>B</sub> nicht verändern. Nach den Eingabehinweisen ist dann der betragsmäßig größte zugehörige Wert maßgebend: Nutzlast zusätzlich im Feld (also voll), Q<sub>2</sub> und Wind begleitend (beide vergrößern |V<sub>B,l</sub>|, Wind über A<sub>v,w</sub> &lt; 0).</p>
+<div class="f">\( \sum M_B = 0:\; A_{v,d}\cdot 18{,}30 = 22{,}59\cdot 144{,}325 + 90{,}00\cdot 8{,}30 - [[KS_RG]]\cdot 6{,}80 - 9{,}072\cdot\dfrac{10{,}60^2}{2} \)</div>
+<div class="f">\( \phantom{\sum M_B = 0:\;} A_{v,d}\cdot 18{,}30 = [[KS_t3]] + 747{,}00 - [[KS_t2]] - [[KS_t4]] = [[KS_sum]] \;\Rightarrow\; A_{v,d} = [[KS_Av]]\kN \)</div>
+<div class="f">links von B: \( V_{B,l} = A_{v,d} - (g_{1,d} + q_d)\cdot 18{,}30 - Q_{2,d} = [[KS_Av]] - 413{,}40 - 90{,}00 = [[c_VBl]]\kN \)</div>
+<div class="nw">\( |V_{z,Ed}| = \)<span class="e2">\([[c_V]]\kN\)</span><span class="tag">Online 6.2 / 6.3 / 7.3</span><span class="tag">(c.2)</span>\(\;\) (zugleich Maximalwert; Q<sub>2</sub> bzw. Wind leitend: [[KS2_Vabs]] / [[KS3_Vabs]] kN)</div>
+<p class="klein">Bemessungsschnittgrößen im Schnitt über B (links): \(M_{y,Ed} = [[c_MB]]\kNm\), \(V_{z,Ed} = [[c_V]]\kN\), \(N_{Ed} = 0\).</p>
+
+<!--PAGE: c1) Elastischer Spannungsnachweis-->
+<h3>c1) Elastischer Spannungsnachweis (HEB 450, S355)</h3>
+<div class="fig">[[svg_c]]</div>
+<p><b>Randspannungen</b> (\(z\) nach unten positiv, \(M_{y,Ed} = -129\,313\kNcm\)):</p>
+<div class="f">\( \sigma_o = \dfrac{M_{y,Ed}}{I_y}\cdot z_o = \dfrac{-129\,313}{79\,890}\cdot(-22{,}5) = \)<span class="e1">\(+[[c_sig]]\kNcmq\)</span>\(\;\)(Zug)<span class="tag">Online 6.4</span></div>
+<div class="f">\( \sigma_u = \dfrac{M_{y,Ed}}{I_y}\cdot z_u = \dfrac{-129\,313}{79\,890}\cdot(+22{,}5) = \)<span class="e1">\(-[[c_sig]]\kNcmq\)</span>\(\;\)(Druck)<span class="tag">Online 6.5</span></div>
+<div class="f klein">Kontrolle: \( |\sigma| = M_{y,Ed}/W_{el,y} = 129\,313/3551 = [[c_sig]]\kNcmq \)</div>
+<div class="nw">\( \dfrac{|\sigma|}{f_y/\gamma_{M0}} = \dfrac{[[c_sig]]}{35{,}50} = [[c_eta_sig]] > 1{,}0 \)<span class="nok"> ✗ elastischer Randspannungsnachweis nicht erfüllt</span></div>
+<p class="klein">Laut Aufgabenstellung kann ein nicht erfüllter Nachweis für Pos. 1 richtig sein: Die Randspannung überschreitet f<sub>y</sub> um 2,6 %; die plastische Tragreserve wird in c2) nachgewiesen.</p>
+<p><b>Schubspannung</b> (Maximum in der Schwerachse):</p>
+<div class="f">\( \tau_{max} = \dfrac{V_{z,Ed}\cdot S_y}{I_y\cdot t_w} = \dfrac{[[c_V]]\cdot 1991}{79\,890\cdot 1{,}4} = [[c_tau]]\kNcmq \)</div>
+<div class="f">\( \tau_{max} = [[c_tau]] \le \tau_{Rd} = \dfrac{f_y}{\sqrt{3}\,\gamma_{M0}} = \dfrac{35{,}5}{\sqrt 3} = 20{,}50\kNcmq \quad(\eta = [[c_eta_tau]])\ok \)</div>
+<p><b>Vergleichsspannung im Steg</b> – maßgebender Punkt 1 am Ausrundungsbeginn (großes σ und τ gleichzeitig):</p>
+<div class="f">\( d = h - 2t_f - 2r = 45{,}0 - 5{,}2 - 5{,}4 = 34{,}4\cm \;\Rightarrow\; z_1 = d/2 = 17{,}2\cm \)</div>
+<div class="f">\( \sigma_1 = \dfrac{129\,313}{79\,890}\cdot 17{,}2 = [[c_sig1]]\kNcmq; \qquad S_1 = S_y - t_w\dfrac{z_1^2}{2} = 1991 - 1{,}4\cdot\dfrac{17{,}2^2}{2} = [[c_S1]]\cmk \)</div>
+<div class="f">\( \tau_1 = \dfrac{V_{z,Ed}\cdot S_1}{I_y\cdot t_w} = \dfrac{[[c_V]]\cdot [[c_S1]]}{79\,890\cdot 1{,}4} = [[c_tau1]]\kNcmq \)</div>
+<div class="f">\( \sigma_{v,w,Ed} = \sqrt{\sigma_1^2 + 3\,\tau_1^2} = \sqrt{[[c_sig1]]^2 + 3\cdot [[c_tau1]]^2} = \)<span class="e2">\([[c_sigv]]\kNcmq = [[c_sigv_Nmm]]\Nmmq\)</span><span class="tag">Online 6.6</span><span class="tag">(c.3)</span></div>
+<div class="nw">\( \dfrac{\sigma_{v,w,Ed}}{f_y/\gamma_{M0}} = \dfrac{[[c_sigv]]}{35{,}50} = [[c_eta_sigv]] \le 1{,}0 \)<span class="ok"> ✓ erfüllt</span></div>
+<p class="klein">Zum Vergleich in der Schwerachse: σ = 0, τ = 6,31 → σ<sub>v</sub> = √3 · 6,31 = 10,93 kN/cm² &lt; 29,51 kN/cm² → Punkt 1 ist maßgebend.</p>
+
+<!--PAGE: c2) Plastischer Querschnittsnachweis-->
+<h3>c2) Plastischer Querschnittsnachweis (unabhängig von der Querschnittsklasse)</h3>
+<p><b>Querkraft:</b></p>
+<div class="f">\( A_{vz} = 79{,}66\cmq \;\ge\; \eta\,h_w\,t_w = 1{,}0\cdot 39{,}8\cdot 1{,}4 = 55{,}72\cmq \)</div>
+<div class="f">\( V_{pl,z,Rd} = \dfrac{A_{vz}\cdot f_y}{\sqrt{3}\cdot\gamma_{M0}} = \dfrac{79{,}66\cdot 35{,}5}{\sqrt 3\cdot 1{,}0} = [[Vpl450]]\kN \)</div>
+<div class="nw">\( \eta_{V} = \dfrac{V_{z,Ed}}{V_{pl,z,Rd}} = \dfrac{[[c_V]]}{[[Vpl450]]} = \)<span class="e2">\([[c_etaV]]\)</span>\( \le 0{,}5 \)<span class="ok"> ✓ → keine Abminderung von M<sub>pl</sub></span><span class="tag">Online 7.4</span><span class="tag">(c.4)</span></div>
+<p class="klein">Schubbeulen: \(h_w/t_w = 39{,}8/1{,}4 = 28{,}4 \le 72\,\varepsilon/\eta = 72\cdot 0{,}814/1{,}2 = 48{,}8\) → kein Beulnachweis erforderlich.</p>
+<p><b>Biegung:</b></p>
+<div class="f">\( M_{pl,y,Rd} = [[Mpl450]]\kNm \;\;(\text{s. b)}) \)</div>
+<div class="nw">\( \eta_M = \dfrac{|M_{y,Ed}|}{M_{pl,y,Rd}} = \dfrac{[[c_MBabs]]}{[[Mpl450]]} = \)<span class="e2">\([[c_etaM]]\)</span>\( \le 1{,}0 \)<span class="ok"> ✓ Nachweis erfüllt</span><span class="tag">Online 7.1 / 7.2</span><span class="tag">(c.5)</span></div>
+<div class="hinweis"><b>Fazit c):</b> Elastisch ist die Randspannung über B um 2,6 % überschritten (η = [[c_eta_sig]]); Schub- und Vergleichsspannungsnachweis sind erfüllt. Plastisch (QK 1) ist der Querschnitt mit η<sub>M</sub> = [[c_etaM]] und η<sub>V</sub> = [[c_etaV]] ausreichend.</div>
+
+<h2 style="margin-top:6mm">d) Bemessung des eingehängten Trägers Pos. 2 (S460)</h2>
+<p>System: Einfeldträger G–C, L<sub>2</sub> = 8,10 m (Gerbergelenk G, Pendelstütze C). Auf Pos. 2 wirken nur g<sub>2</sub> und die Nutzlast (Q<sub>2</sub> und Wind nicht) → Nutzlast leitend.</p>
+<div class="f">\( q_d = 1{,}35\cdot 11{,}4 + 1{,}5\cdot 8{,}40 = 15{,}39 + 12{,}60 = 27{,}99\kNpm \)</div>
+<div class="f">\( M_{y,Ed} = \dfrac{q_d\cdot L_2^2}{8} = \dfrac{27{,}99\cdot 8{,}10^2}{8} = \)<span class="e2">\([[d_M]]\kNm\)</span><span class="tag">Online 1.1</span><span class="tag">(d.1)</span>\(\qquad V_{z,Ed} = \dfrac{q_d\,L_2}{2} = [[d_V]]\kN\)</div>
+<div class="f">\( \text{erf } W_{pl,y} = \dfrac{M_{y,Ed}\cdot\gamma_{M0}}{f_y} = \dfrac{22\,955}{46{,}0} = [[d_Werf]]\cmk \quad(\text{bei QK 1/2; bei QK 3 } W_{el,y}) \)</div>
+
+<h3>Profilwahl – kleinstes ausreichendes Profil je Reihe (S460: ε = 0,715)</h3>
+<table class="tab">
+<tr><th>Profil</th><th class="c">c/t<sub>f</sub></th><th class="c">c/t<sub>w</sub></th><th class="c">QK</th><th class="c">W [cm³]</th><th class="c">M<sub>Rd</sub> [kNm]</th><th class="c">η</th><th class="c">G [kg/m]</th><th>Bewertung</th></tr>
+[[tab_d]]
+</table>
+<p class="klein">QK-Grenzen S460: Flansch QK 1/2/3: 9ε = 6,43 / 10ε = 7,15 / 14ε = 10,01; Steg (Biegung) QK 1: 72ε = 51,46. Die HEA-Profile liegen in S460 in QK 3 → nur elastisch (W<sub>el,y</sub>).</p>
+<p>→ Das leichteste ausreichende Profil ist <b>IPE 300</b> (42,2 kg/m). Die IPE-Reihe ist für den reinen Biegeträger am wirtschaftlichsten.</p>
+<!--PAGE: d) Bemessung Pos. 2 / e) Pos. 4-->
+<h3>Nachweis IPE 300, S460</h3>
+<div class="f">Flansch: \( c = \dfrac{150 - 7{,}1 - 2\cdot 15}{2} = 56{,}45\mm;\; \dfrac{c}{t_f} = \dfrac{56{,}45}{10{,}7} = 5{,}28 \le 9\varepsilon = 6{,}43 \Rightarrow \text{QK 1} \)</div>
+<div class="f">Steg: \( c = 300 - 2\cdot 10{,}7 - 2\cdot 15 = 248{,}6\mm;\; \dfrac{c}{t_w} = \dfrac{248{,}6}{7{,}1} = 35{,}0 \le 72\varepsilon = 51{,}5 \Rightarrow \text{QK 1} \;\Rightarrow\; \textbf{plastisch} \)</div>
+<div class="f">\( M_{pl,y,Rd} = \dfrac{W_{pl,y}\, f_y}{\gamma_{M0}} = \dfrac{628{,}4\cdot 46{,}0}{1{,}0} = 28\,906\kNcm = [[d_Mpl300]]\kNm \)</div>
+<div class="nw">\( \eta = \dfrac{[[d_M]]}{[[d_Mpl300]]} = [[d_eta300]] \le 1{,}0 \)<span class="ok"> ✓</span></div>
+<div class="f">Querkraft (Auflager): \( V_{pl,z,Rd} = \dfrac{25{,}68\cdot 46{,}0}{\sqrt 3} = [[d_Vpl]]\kN;\;\; \eta_V = \dfrac{[[d_V]]}{[[d_Vpl]]} = [[d_etaV]] \ok\;\) (in Feldmitte V = 0 → keine Interaktion)</div>
+<div class="f">Kontrolle nächstkleineres Profil IPE 270: \( M_{pl,y,Rd} = 484{,}0\cdot 46{,}0 = 22\,264\kNcm = 222{,}64\kNm \lt [[d_M]]\kNm \;(\eta = 1{,}031)\) ✗</div>
+<div class="nw">Gewählt: <span class="e2"><b>IPE 300, S460</b></span> – plastisch bemessen (QK 1), η = [[d_eta300]]<span class="tag">Online 1.2: IPE · 1.3: 300 · 1.4: plastisch</span><span class="tag">(d.2)</span></div>
+
+<h2 style="margin-top:5mm">e) Stabilitätsnachweis der Mittelstütze Pos. 4 (HEB 200, S235)</h2>
+<p>Pendelstütze, oben und unten gelenkig, h = 10,60 m; nur Normalkraft \(N = -B_v\), <b>zugehöriges Moment M<sub>y,d</sub> = 0</b> (e.2). Quer zur Systemebene mittig gehalten (Schnitt B–B).</p>
+<p><b>Maximale Druckkraft</b> – alle Lastfälle erhöhen B<sub>v</sub>; Nutzlast voll:</p>
+<div class="f">KN1 (q leitend): \( 1{,}35\,(127{,}38 + 63{,}33) + 1{,}5\cdot 191{,}25 + 1{,}5\cdot 0{,}8\cdot 40{,}98 + 1{,}5\cdot 0{,}6\cdot 30{,}95 \)</div>
+<div class="f">\( \phantom{\text{KN1 (q leitend): }} = 257{,}45 + 286{,}88 + 49{,}18 + 27{,}85 = [[e_N]]\kN \)</div>
+<div class="f">KN2 (Q<sub>2</sub> leitend): \( 257{,}45 + 1{,}05\cdot 191{,}25 + 1{,}5\cdot 40{,}98 + 27{,}85 = [[KN2_N]]\kN \)</div>
+<div class="f">KN3 (Wind leitend): \( 257{,}45 + 200{,}82 + 49{,}18 + 1{,}5\cdot 30{,}95 = [[KN3_N]]\kN \)</div>
+<div class="nw">\( N_{c,Ed} = \max B_{v,d} = \)<span class="e2">\([[e_N]]\kN\)</span>\(\;\) (KN1, Druck)<span class="tag">Online 2.1</span><span class="tag">(e.1)</span></div>
+
+<div class="fig">[[svg_e]]</div>
+<!--PAGE: e) Stabilität Pos. 4 · f) Bonus-->
+<p><b>Querschnittsklasse</b> (Druck, ε = 1,0): Flansch \(c/t_f = 77{,}5/15 = 5{,}17 \le 9\); Steg \(c/t_w = 134/9 = 14{,}9 \le 33\) → QK 1.</p>
+<div class="f">\( N_{pl,Rk} = A\cdot f_y = 78{,}1\cdot 23{,}5 = 1835{,}35\kN; \qquad \lambda_1 = 93{,}9\,\varepsilon = 93{,}9 \)</div>
+<h3>Biegeknicken um y–y (in Rahmenebene)</h3>
+<div class="f">\( L_{cr,y} = 1{,}0\cdot 10{,}60 = 10{,}60\m; \qquad \bar\lambda_y = \dfrac{L_{cr,y}}{i_y\,\lambda_1} = \dfrac{1060}{8{,}54\cdot 93{,}9} = [[e_lamb_y]] \)</div>
+<div class="f">Knicklinie b (h/b = 1,0 ≤ 1,2; t<sub>f</sub> ≤ 100 mm): \( \alpha = 0{,}34 \)</div>
+<div class="f">\( \Phi = 0{,}5\,[1 + 0{,}34\,([[e_lamb_y]] - 0{,}2) + [[e_lamb_y]]^2] = [[e_phi_y]] \)</div>
+<div class="f">\( \chi_y = \dfrac{1}{\Phi + \sqrt{\Phi^2 - \bar\lambda_y^2}} = \dfrac{1}{[[e_phi_y]] + \sqrt{[[e_phi_y]]^2 - [[e_lamb_y]]^2}} = [[e_chi_y]] \)</div>
+<div class="f">\( N_{b,y,Rd} = \dfrac{\chi_y\,N_{pl,Rk}}{\gamma_{M1}} = \dfrac{[[e_chi_y]]\cdot 1835{,}35}{1{,}1} = \)<span class="e1">\([[e_Nby]]\kN\)</span><span class="tag">Online 2.2</span>\(\qquad \eta_y = \dfrac{[[e_N]]}{[[e_Nby]]} = [[e_eta_y]]\)</div>
+<h3>Biegeknicken um z–z (quer zur Systemebene)</h3>
+<div class="f">\( L_{cr,z} = 10{,}60/2 = 5{,}30\m; \qquad \bar\lambda_z = \dfrac{530}{5{,}07\cdot 93{,}9} = [[e_lamb_z]] \)</div>
+<div class="f">Knicklinie c: \( \alpha = 0{,}49; \quad \Phi = 0{,}5\,[1 + 0{,}49\,([[e_lamb_z]] - 0{,}2) + [[e_lamb_z]]^2] = [[e_phi_z]]; \quad \chi_z = [[e_chi_z]] \)</div>
+<div class="f">\( N_{b,z,Rd} = \dfrac{[[e_chi_z]]\cdot 1835{,}35}{1{,}1} = \)<span class="e1">\([[e_Nbz]]\kN\)</span><span class="tag">Online 2.3</span>\(\qquad \eta_z = \dfrac{[[e_N]]}{[[e_Nbz]]} = [[e_eta_z]]\)</div>
+<div class="nw">\( \max\eta = \max\,([[e_eta_y]];\ [[e_eta_z]]) = \)<span class="e2">\([[e_eta_y]]\)</span>\( \le 1{,}0 \)<span class="ok"> ✓ Knicken um y–y maßgebend</span><span class="tag">Online 2.4</span><span class="tag">(e.3)</span></div>
+
+<h2 style="margin-top:5mm">f) Bonus: Stabilitätsnachweis der Stütze Pos. 3 (HEM 600, S355)</h2>
+<p class="klein">Laut Merkblatt Bonusaufgabe (optional); Ergebnisse für die Ergebniszusammenfassung (f.1)–(f.4).</p>
+<h3>f1) Schnittgrößen und Kombinationen</h3>
+<p>Pos. 3 erhält aus Vertikallasten nur \(N = -A_v\). Ein Moment entsteht ausschließlich aus Wind: \(M(y) = w\,(h\,y - y^2/2)\), Maximum an der Ecke \(M_E = w\,h^2/2\) (Zug innen). Wind verringert zugleich die Druckkraft (\(A_{v,w} = -30{,}95\kN\)) → zwei Kombinationen; Nutzlast nur im Feld E–B (vergrößert A<sub>v</sub>):</p>
+<table class="tab">
+<tr><th>Kombination</th><th class="c">N<sub>Ed</sub> = A<sub>v,d</sub> [kN]</th><th class="c">M<sub>y,Ed</sub> = M<sub>E,d</sub> [kNm]</th></tr>
+<tr><td>K1 (max N): 1,35 G + 1,5 q<sub>Feld</sub> + 1,5·0,8 Q<sub>2</sub> (Wind entlastend → entfällt)</td><td class="c"><b>[[K1_N]]</b></td><td class="c">0</td></tr>
+<tr><td>K2: wie K1 + 1,5·0,6 w</td><td class="c">[[K2_N]]</td><td class="c">[[K2_M]]</td></tr>
+<tr><td>K3 (max M): 1,35 G + 1,5 w + 1,5·0,7 q<sub>Feld</sub> + 1,5·0,8 Q<sub>2</sub></td><td class="c">[[K3_N]]</td><td class="c"><b>[[K3_M]]</b></td></tr>
+</table>
+<div class="f">K1: \( N_{Ed} = 1{,}35\,(58{,}36 - 17{,}16) + 1{,}5\cdot 76{,}86 + 1{,}2\cdot 34{,}02 = 55{,}63 + 115{,}29 + 40{,}82 = \)<span class="e1">\([[K1_N]]\kN\)</span><span class="tag">(f.1)</span>\(\;\) zugeh. \(M_{y,d} = 0\)<span class="tag">(f.2)</span></div>
+<div class="f">K3: \( N_{Ed} = 55{,}63 + 1{,}05\cdot 76{,}86 + 1{,}2\cdot 34{,}02 - 1{,}5\cdot 30{,}95 = [[K3_N]]\kN; \quad M_{E,d} = 15{,}12\cdot 10{,}60^2/2 = [[K3_M]]\kNm \)</div>
+<p class="klein"><b>Querschnittsklasse</b> HEM 600, S355: Flansch \(c/t_f = 115/40 = 2{,}88 \le 9\varepsilon = 7{,}32\); Steg (ungünstig: reiner Druck) \(c/t_w = 486/21 = 23{,}1 \le 33\varepsilon = 26{,}9\) → QK 1. \(N_{pl,Rk} = 363{,}7\cdot 35{,}5 = 12\,911\kN\); \(M_{pl,y,Rk} = 8772\cdot 35{,}5 = 311\,406\kNcm = 3114{,}06\kNm\); \(\lambda_1 = 76{,}40\).</p>
+<!--PAGE: f) Bonus: Stütze Pos. 3-->
+<h3>f2) Knicklänge in Rahmenebene L<sub>cr,y</sub></h3>
+<div class="fig">[[svg_f_system]]</div>
+<p>Der Rahmen ist verschieblich: Stiel unten gelenkig, oben biegesteif mit dem Riegel Pos. 1 verbunden; der Riegel ist in B gelenkig gelagert → Drehfeder \(C_R = 3EI_R/L_R\). Die Pendelstützen (Pos. 4 und rechts, gleiche Höhe h) stützen sich über die Riegel horizontal am Rahmen ab und wirken destabilisierend.</p>
+<div class="f">\( c^{*} = \dfrac{C_R\,h}{EI_S} = \dfrac{3\,I_R\,h}{I_S\,L_R} = \dfrac{3\cdot 79\,890\cdot 10{,}60}{237\,400\cdot 18{,}30} = [[f_cstar]] \)</div>
+<div class="f">Knickbedingung Stiel ohne Pendelstützen (unten gelenkig, oben Drehfeder, verschieblich):</div>
+<div class="f">\( \kappa\,\tan\kappa = c^{*} \quad\text{mit}\quad \kappa = \pi/\beta_0 \;\Rightarrow\; \kappa = [[f_k0]] \;\Rightarrow\; \beta_0 = \pi/\kappa = [[f_beta0]] \)<span class="klein">&nbsp; (Iteration: κ = 0,69 → 0,569; κ = 0,70 → 0,590)</span></div>
+<div class="f klein">Grenzfall-Kontrolle: Riegel starr (\(c^{*}\to\infty\)) → κ = π/2 → β<sub>0</sub> = 2,0 (Kragstütze); der vergleichsweise weiche Riegel liefert hier β<sub>0</sub> = [[f_beta0]].</div>
+
+<div class="f">Pendelstützen (Stockwerksknicken, gleiche Höhen): \( \beta = \beta_0\sqrt{1 + n}, \qquad n = \dfrac{\sum N_{Pendel}}{N_{Stiel}} = \dfrac{B_{v,d} + C_{v,d}}{A_{v,d}} \)</div>
+<table class="tab">
+<tr><th>Kombination</th><th class="c">N<sub>Stiel</sub> [kN]</th><th class="c">B<sub>v,d</sub> [kN]</th><th class="c">C<sub>v,d</sub> [kN]</th><th class="c">n</th><th class="c">β = β<sub>0</sub>√(1+n)</th><th class="c">Kontrolle Stabwerk (Eigenwert)</th></tr>
+[[tab_f_beta]]
+</table>
+<div class="nw">ungünstigster Wert (K3) für alle Kombinationen: \( \beta = [[f_beta]] \;\Rightarrow\; L_{cr,y} = [[f_beta]]\cdot 10{,}60 = \)<span class="e2">\([[f_Lcry]]\m\)</span><span class="tag">(f.3)</span>\(;\quad L_{cr,z} = 10{,}60\m\) (Schnitt A–A)</div>
+<h3>f3) Biegeknicken</h3>
+<div class="f">y–y: \( \bar\lambda_y = \dfrac{[[f_Lcry_cm]]}{25{,}55\cdot 76{,}40} = [[f_lamb_y]] \); Knicklinie a (h/b = 2,03 &gt; 1,2; t<sub>f</sub> = 40 ≤ 40 mm): α = 0,21</div>
+<div class="f">\( \phantom{\text{y–y: }} \Phi = [[f_phi_y]];\quad \chi_y = [[f_chi_y]];\quad N_{b,y,Rd} = \dfrac{[[f_chi_y]]\cdot 12\,911}{1{,}1} = [[f_Nby]]\kN \)</div>
+<div class="f">z–z: \( \bar\lambda_z = \dfrac{1060}{7{,}22\cdot 76{,}40} = [[f_lamb_z]] \); Knicklinie b (α = 0,34): \( \Phi = [[f_phi_z]];\; \chi_z = [[f_chi_z]];\; N_{b,z,Rd} = [[f_Nbz]]\kN \)</div>
+<!--PAGE: f) Bonus: Stütze Pos. 3-->
+<h3>f4) Ideales Biegedrillknickmoment (DIN 18800-Formel, Gabellagerung oben/unten)</h3>
+<div class="fig">[[svg_f_mlinie]]</div>
+<div class="f">\( N_{cr,z} = \dfrac{\pi^2 E I_z}{L^2} = \dfrac{\pi^2\cdot 21\,000\cdot 18\,980}{1060^2} = [[f_Ncrz]]\kN \)</div>
+<div class="f">\( c^2 = \dfrac{I_w + 0{,}039\,L^2 I_T}{I_z} = \dfrac{15\,910\,000 + 0{,}039\cdot 1060^2\cdot 1564}{18\,980} = [[f_c2]]\cmq \)</div>
+<div class="f">\( z_p = -h/2 = -31{,}0\cm \) (Wind greift am äußeren, gedrückten Flansch an → destabilisierend)</div>
+<div class="f">\( \zeta = 1{,}12 \): Windmoment parabelförmig; Anteil des Gleichstreckenlastmoments \(w h^2/8\) an \(\max M = w h^2/2\) beträgt 25 % &gt; 15 % → nicht der Dreieckswert 1,77, sondern auf der sicheren Seite die fülligere Parabel (Zeile „Gleichstreckenlast").</div>
+<div class="f">\( M_{cr} = \zeta\,N_{cr,z}\big(\sqrt{c^2 + 0{,}25\,z_p^2} + 0{,}5\,z_p\big) = 1{,}12\cdot [[f_Ncrz]]\cdot\big(\sqrt{[[f_c2]] + 0{,}25\cdot 31{,}0^2} - 0{,}5\cdot 31{,}0\big) \)</div>
+<div class="f">\( \phantom{M_{cr}} = 1{,}12\cdot [[f_Ncrz]]\cdot (68{,}48 - 15{,}50) = \)<span class="e2">\([[f_Mcr]]\kNm\)</span><span class="tag">(f.4)</span></div>
+<div class="f">\( \bar\lambda_{LT} = \sqrt{\dfrac{M_{pl,y,Rk}}{M_{cr}}} = \sqrt{\dfrac{3114{,}06}{[[f_Mcr]]}} = [[f_lamb_LT]] \); gewalzt, h/b = 2,03 &gt; 2 → BDK-Linie c (α<sub>LT</sub> = 0,49), Verfahren 6.3.2.3 (λ̄<sub>LT,0</sub> = 0,4; β = 0,75):</div>
+<div class="f">\( \Phi_{LT} = 0{,}5\,[1 + 0{,}49\,([[f_lamb_LT]] - 0{,}4) + 0{,}75\cdot [[f_lamb_LT]]^2] = [[f_phi_LT]];\qquad \chi_{LT} = \dfrac{1}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - 0{,}75\,\bar\lambda_{LT}^2}} = [[f_chi_LT]] \)</div>
+<div class="f">\( M_{b,Rd} = \dfrac{\chi_{LT}\,M_{pl,y,Rk}}{\gamma_{M1}} = \dfrac{[[f_chi_LT]]\cdot 3114{,}06}{1{,}1} = [[f_Mb]]\kNm \)</div>
+
+<h3>f5) Nachweis Biegung und Druck (DIN EN 1993-1-1, 6.3.3 mit Anhang B, QK 1)</h3>
+<div class="f">\( \dfrac{N_{Ed}}{N_{b,y,Rd}} + k_{yy}\dfrac{M_{y,Ed}}{M_{b,Rd}} \le 1; \qquad \dfrac{N_{Ed}}{N_{b,z,Rd}} + k_{zy}\dfrac{M_{y,Ed}}{M_{b,Rd}} \le 1 \)</div>
+<div class="f">\( C_{my} = 0{,}9 \) (Knicken in Rahmenebene verschieblich); \( C_{mLT} = 0{,}2 + 0{,}8\,\alpha_s = 0{,}2 + 0{,}8\cdot 0{,}75 = 0{,}80 \) (ψ = 0; \(\alpha_s = M_s/M_h = 0{,}75\))</div>
+<div class="f">\( k_{yy} = C_{my}\big(1 + \min(\bar\lambda_y - 0{,}2;\,0{,}8)\cdot\tfrac{N_{Ed}}{N_{b,y,Rd}}\big); \qquad k_{zy} = 1 - \dfrac{0{,}1}{C_{mLT} - 0{,}25}\cdot\dfrac{N_{Ed}}{N_{b,z,Rd}} \;\;(\bar\lambda_z \ge 1) \)</div>
+<table class="tab">
+<tr><th>Komb.</th><th class="c">N<sub>Ed</sub></th><th class="c">M<sub>y,Ed</sub></th><th class="c">N/N<sub>b,y,Rd</sub></th><th class="c">N/N<sub>b,z,Rd</sub></th><th class="c">k<sub>yy</sub></th><th class="c">k<sub>zy</sub></th><th class="c">M/M<sub>b,Rd</sub></th><th class="c">η<sub>y</sub></th><th class="c">η<sub>z</sub></th></tr>
+[[tab_f_int]]
+</table>
+<div class="f">K3, y–y: \( \dfrac{[[K3_N]]}{[[f_Nby]]} + [[K3_kyy]]\cdot\dfrac{[[K3_M]]}{[[f_Mb]]} = [[K3_ny]] + [[K3_kyym]] = \)<span class="e2">\([[K3_eta_y]]\)</span>\( \le 1{,}0 \)<span class="ok"> ✓ (knapp) erfüllt</span></div>
+<div class="hinweis"><b>Beurteilung:</b> Die Stütze Pos. 3 muss als einziges aussteifendes Element auch die Pendelstützen stabilisieren (β ≈ 9,9!). Dadurch ist der Nachweis in Rahmenebene mit η = [[K3_eta_y]] voll ausgenutzt; quer zur Ebene besteht große Reserve (η<sub>z</sub> = [[K3_eta_z]]). Die Knicklänge ist durch eine Eigenwertberechnung am Stabwerk bestätigt (Abweichung 0,2 %). Wegen α<sub>cr</sub> = 3,46 &lt; 10 ist der Einfluss der Verformungen (Theorie II. Ordnung) wesentlich; im Ersatzstabverfahren wird er über die große Ersatzstablänge L<sub>cr,y</sub> = 104,52 m erfasst.</div>
+
+<!--PAGE: Eigenkontrolle-->
+<h2>Eigenkontrolle</h2>
+<p>Die Schnittgrößen wurden mit einer unabhängigen <b>Stabwerksberechnung</b> kontrolliert (ebenes Stabwerk, Biegestäbe Pos. 1–3, Pendelstäbe Pos. 4 und rechts, Gelenk in G; Knicklänge über Eigenwert α<sub>cr</sub>):</p>
+<table class="tab kl">
+<tr><th>Größe</th><th class="r">Handrechnung</th><th class="r">Stabwerk</th><th class="r">Abw.</th><th>Größe</th><th class="r">Handrechnung</th><th class="r">Stabwerk</th><th class="r">Abw.</th></tr>
+[[tab_kontrolle]]
+</table>
+<p class="klein">Alle Werte stimmen überein (Abweichung der Knicklänge 0,2 %: Näherung β<sub>0</sub>√(1+n) gegenüber exaktem Eigenwert).</p>
+<h3>Rechnerische Gegenproben (Handrechnung)</h3>
+<div class="f">Stützmoment KF3 von links und von rechts (muss gleich sein):</div>
+<div class="f">\( M_B^{\text{links}} = M_{E,d} + A_{v,d}\,L_1 - 18{,}81\,\dfrac{L_1^2}{2} - Q_{2,d}\,(L_1 - 10{,}00) = [[KF3_ME]] + [[KF3_AvL1]] - [[KF3_pL1]] - 747{,}00 = [[KF3_MBl]]\kNm \)</div>
+<div class="f">\( M_B^{\text{rechts}} = -9{,}99\cdot\dfrac{6{,}80^2}{2} - [[RGd_F]]\cdot 6{,}80 = -230{,}97 - [[KF3_t4]] = [[KF3_MBr]]\kNm \ok \)</div>
+<div class="f">ΣV für KS (Bemessungswerte): \( A_{v,d} + B_{v,d} + C_{v,d} = [[KS_Av]] + [[KS_Bv]] + [[KS_RG]] = [[KS_sumV]]\kN = 22{,}59\cdot 25{,}10 + 27{,}99\cdot 8{,}10 + 90{,}00 = [[KS_sumL]]\kN \ok \)</div>
+<div class="f">Wind: Eckmoment = Moment der Windresultierenden um den Fußpunkt: \( M_E = W\cdot h/2 = [[LF5_W]]\cdot 5{,}30 = [[LF5_ME]]\kNm \ok \)</div>
+<p class="klein">Zusätzlich sind die Gleichgewichtskontrollen ΣV und ΣH für alle Lastfälle erfüllt (Tabelle in Abschnitt 5) und die Momentenlinien plausibel (Seite 9).</p>
+
+<!--PAGE: Ergebniszusammenfassung und Online-Eingaben-->
+<h2>Ergebniszusammenfassung (Übertrag auf Aufgabenblatt Seite 4)</h2>
+<table class="tab erg">
+<tr><th colspan="2">zu b) Feldmoment, linkes Feld, Pos. 1</th><th colspan="2">zu c) Nachweis über Mittelstütze, Pos. 1</th></tr>
+<tr><td>(b.1) max. Feldmoment</td><td class="r"><b>[[KF3_M]] kNm</b></td><td>(c.1) max. Stützmoment M<sub>y,d</sub></td><td class="r"><b>[[c_MB]] kNm</b></td></tr>
+<tr><td>(b.2) bei x<sub>0</sub></td><td class="r"><b>[[KF3_x0]] m</b></td><td>(c.2) zugeh. V<sub>z,d</sub></td><td class="r"><b>[[c_V]] kN</b></td></tr>
+<tr><td>(b.3) Ausnutzung η<sub>M</sub></td><td class="r"><b>[[b_eta]]</b></td><td>(c.3) max. σ<sub>V,w,d</sub> im Steg</td><td class="r"><b>[[c_sigv_Nmm]] N/mm²</b></td></tr>
+<tr><td colspan="2"></td><td>(c.4) η<sub>Vz</sub> / (c.5) η<sub>M</sub></td><td class="r"><b>[[c_etaV]] / [[c_etaM]]</b></td></tr>
+<tr><th colspan="2">zu d) Bemessung Pos. 2</th><th colspan="2">zu e) Stabilitätsnachweis Mittelstütze Pos. 4</th></tr>
+<tr><td>(d.1) max. Feldmoment M<sub>y,d</sub></td><td class="r"><b>[[d_M]] kNm</b></td><td>(e.1) max. Drucknormalkraft N<sub>d</sub></td><td class="r"><b>[[e_N]] kN (Druck)</b></td></tr>
+<tr><td>(d.2) gewähltes Profil</td><td class="r"><b>IPE 300, S460 (plastisch)</b></td><td>(e.2) zugeh. M<sub>y,d</sub></td><td class="r"><b>0 kNm</b> (Pendelstütze)</td></tr>
+<tr><td colspan="2"></td><td>(e.3) η<sub>Knicken</sub></td><td class="r"><b>[[e_eta_y]]</b> (y–y)</td></tr>
+<tr><th colspan="4">zu f) Bonus: Stabilitätsnachweis Stütze Pos. 3</th></tr>
+<tr><td>(f.1) max. Drucknormalkraft N<sub>d</sub></td><td class="r"><b>[[K1_N]] kN (Druck)</b></td><td>(f.2) zugeh. M<sub>y,d</sub></td><td class="r"><b>0 kNm</b> (max M: [[K3_M]] kNm bei N = [[K3_N]] kN)</td></tr>
+<tr><td>(f.3) Knicklänge L<sub>cr,y</sub></td><td class="r"><b>[[f_Lcry]] m</b> (β = [[f_beta]])</td><td>(f.4) M<sub>cr,k</sub></td><td class="r"><b>[[f_Mcr]] kNm</b></td></tr>
+</table>
+<h3>Online-Abfrage „Erster Schritt" (Fragen 4 – 7)</h3>
+<div class="zwei">
+<table class="tab kl">
+<tr><th>Frage</th><th>Größe</th><th class="r">Eingabe</th></tr>
+<tr><td>4.1</td><td>A<sub>v</sub> LF g<sub>1,k</sub> [kN]</td><td class="r">[[LF1_Av]]</td></tr>
+<tr><td>4.2</td><td>A<sub>v</sub> LF g<sub>2,k</sub> [kN]</td><td class="r">[[LF2_Av]]</td></tr>
+<tr><td>4.3</td><td>A<sub>v</sub> LF q<sub>1,k</sub> voll [kN]</td><td class="r">[[LF3_Av]]</td></tr>
+<tr><td>4.4</td><td>A<sub>v</sub> LF Q<sub>2,k</sub> [kN]</td><td class="r">[[LF4_Av]]</td></tr>
+<tr><td>4.5</td><td>A<sub>v</sub> LF w<sub>k</sub> [kN]</td><td class="r">[[LF5_Av]]</td></tr>
+<tr><td>5.1</td><td>max. Feldmoment M<sub>y,Ed</sub> [kNm]</td><td class="r">[[KF3_M]]</td></tr>
+<tr><td>5.2</td><td>Ausnutzung |M<sub>y,Ed</sub>|/M<sub>y,Rd</sub></td><td class="r">[[b_eta]]</td></tr>
+<tr><td>5.3</td><td>x<sub>0</sub> (von Pos. 3 nach rechts) [m]</td><td class="r">[[KF3_x0]]</td></tr>
+<tr><td>5.4</td><td>zugeh. |V<sub>z,Ed</sub>| [kN]</td><td class="r">0</td></tr>
+<tr><td>5.5</td><td>zugeh. Auflagerkraft links (d) [kN]</td><td class="r">[[KF3_Av]]</td></tr>
+</table>
+<table class="tab kl">
+<tr><th>Frage</th><th>Größe</th><th class="r">Eingabe</th></tr>
+<tr><td>6.1</td><td>max. Stützmoment M<sub>y,Ed</sub> [kNm]</td><td class="r">[[c_MB]]</td></tr>
+<tr><td>6.2</td><td>zugeh. |V<sub>z,Ed</sub>| (max.) [kN]</td><td class="r">[[c_V]]</td></tr>
+<tr><td>6.3</td><td>max. |V<sub>z,Ed</sub>| [kN]</td><td class="r">[[c_V]]</td></tr>
+<tr><td>6.4</td><td>max. Spannung oben σ<sub>Ed</sub> [kN/cm²]</td><td class="r">+[[c_sig]]</td></tr>
+<tr><td>6.5</td><td>max. Spannung unten σ<sub>Ed</sub> [kN/cm²]</td><td class="r">−[[c_sig]]</td></tr>
+<tr><td>6.6</td><td>max. σ<sub>v,w,Ed</sub> im Steg [kN/cm²]</td><td class="r">[[c_sigv]]</td></tr>
+<tr><td>7.1</td><td>max. Nachweismoment M<sub>y,Ed</sub> [kNm]</td><td class="r">[[c_MB]]</td></tr>
+<tr><td>7.2</td><td>Ausnutzung M<sub>y,Ed</sub>/M<sub>y,Rd</sub></td><td class="r">[[c_etaM]]</td></tr>
+<tr><td>7.3</td><td>zugeh. max. V<sub>z,Ed</sub> [kN]</td><td class="r">[[c_V]]</td></tr>
+<tr><td>7.4</td><td>Ausnutzung |V<sub>z,Ed</sub>|/V<sub>z,Rd</sub></td><td class="r">[[c_etaV]]</td></tr>
+</table>
+</div>
+<h3>Online-Abfrage „Zweiter Schritt" (Fragen 1 – 2)</h3>
+<table class="tab kl" style="width:100%">
+<tr><th>Frage</th><th>Größe</th><th class="r">Eingabe</th><th>Frage</th><th>Größe</th><th class="r">Eingabe</th></tr>
+<tr><td>1.1</td><td>max. Bemessungsmoment M<sub>y,Ed</sub> [kNm]</td><td class="r">[[d_M]]</td><td>2.1</td><td>max. Drucknormalkraft N<sub>c,Ed</sub> [kN]</td><td class="r">[[e_N]]</td></tr>
+<tr><td>1.2</td><td>Profilreihe</td><td class="r">IPE</td><td>2.2</td><td>N<sub>b,y,Rd</sub> [kN]</td><td class="r">[[e_Nby]]</td></tr>
+<tr><td>1.3</td><td>Profilnenngröße</td><td class="r">300</td><td>2.3</td><td>N<sub>b,z,Rd</sub> [kN]</td><td class="r">[[e_Nbz]]</td></tr>
+<tr><td>1.4</td><td>Bemessung</td><td class="r">plastisch</td><td>2.4</td><td>größter Nachweiswert</td><td class="r">[[e_eta_y]]</td></tr>
+</table>
+<p class="klein">Eingabehinweise: Ausnutzungen als Dezimalzahl; „maximal" = betragsmäßig größter Wert; Spannungen mit Vorzeichen (Zug +, Druck −).</p>

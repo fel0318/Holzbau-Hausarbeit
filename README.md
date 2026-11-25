@@ -35,3 +35,12 @@ Blatt 15/16 dienen als maßstäbliche Vorlage zum Abzeichnen. Abgabe im Klarsich
   bzw. bei Stütze 1 **G + Schnee**
 - Decke als Zweifeldträger → Mittelauflagerkraft 1,25 · w · ℓ → g = 12,5 + 0,6 = 13,1 kN/m,
   q = 10,0 kN/m auf den Unterzug; mittige Einzellast aus Stütze 1 (G = 10,25; S = 13; W = 2 kN)
+
+---
+
+# Hausübung Grundlagen Stahlbau 2026/27 (Matrikelnummer 3909852)
+
+**`Hausuebung_Stahlbau_3909852.pdf`** – vollständige Ausarbeitung a) bis f) (Seiten 5–20,
+Fortsetzung der Aufgabenstellung) inkl. Eigenkontrolle per Stabwerksberechnung,
+Ergebniszusammenfassung und allen Werten für beide Online-Abfragen.
+Details und Quellcode: [`stahlbau/README.md`](stahlbau/README.md).
