@@ -611,6 +611,178 @@ def fig_c():
     return s.svg()
 
 
+# =================================================================== d) Pos. 2: System, Schnittgroessen, Querschnitt
+def _loslager(s, x, y, sc=1.0, r=0.9):
+    """Verschiebliches Gelenklager (Dreieck, Rollenspalt, Schraffur)."""
+    s.circle(x, y, r * sc)
+    s.poly([(x, y + r * sc), (x - 2.6 * sc, y + 4.2 * sc), (x + 2.6 * sc, y + 4.2 * sc)], fill="#fff", sw=0.3)
+    yl = y + 5.1 * sc
+    s.line(x - 3.8 * sc, yl, x + 3.8 * sc, yl, C_S, 0.35)
+    for k in range(6):
+        xx = x - 3.6 * sc + k * 1.4 * sc
+        s.line(xx + 1.0 * sc, yl, xx, yl + 1.3 * sc, C_S, 0.22)
+
+
+def _mm(v):
+    if abs(v - round(v)) < 1e-9:
+        return de(v, 0)
+    return de(v, 1) if abs(v * 10 - round(v * 10)) < 1e-9 else de(v, 2)
+
+
+def fig_d_system():
+    W, H = 156, 49
+    s = SVG(W, H)
+    # --- links: Lage von Pos. 2 im Gesamtsystem
+    sc1 = 58.0 / B.LT
+    X = lambda u: 4.0 + sc1 * u
+    Y0 = 38.0
+    Y = lambda v: Y0 - sc1 * v
+    yb = Y(B.h)
+    s.text(1.0, 3.5, "Lage im Gesamtsystem", 2.6, "start", C_S, "bold")
+    _system_klein(s, X, Y, yb, grau=True)
+    s.line(X(B.LP1), yb, X(B.LT), yb, C_R, 1.3)
+    s.circle(X(B.LP1), yb, 0.75, stroke=C_R)
+    s.text(0.5 * (X(B.LP1) + X(B.LT)), yb - 2.0, "Pos. 2", 2.5, "middle", C_R, "bold")
+    s.text(0.5 * (X(0) + X(B.L1)), yb - 2.0, "Pos. 1", 2.3, "middle", "#8a8a8a")
+    s.text(X(B.LP1), yb + 4.2, "G", 2.4, "middle", C_R, "bold")
+    s.text(X(B.LT) + 1.3, yb + 4.2, "C", 2.4, "start", C_R, "bold")
+    # --- rechts: herausgeloester Einfeldtraeger mit charakteristischen Lasten
+    X2 = lambda u: 80.0 + 66.0 / B.L2 * u
+    yb2 = 26.5
+    s.text(70.0, 3.5, "Statisches System Pos. 2 (charakteristische Lasten)", 2.6, "start", C_S, "bold")
+    streckenlast(s, X2(0), X2(B.L2), 6.5, 3.4, C_Q, C_QF, n=9, y_tip=15.2,
+                 label=f"q_{{1,k}} = {de(B.qA, 1)} · {de(B.eB)} = {de(B.q1k)} kN/m (Nutzlast Kat. D1)", lsize=2.3)
+    streckenlast(s, X2(0), X2(B.L2), 15.8, 3.4, C_G, C_GF, n=9, y_tip=yb2 - 0.5,
+                 label=f"g_{{2,k}} = {de(B.g2k, 1)} kN/m (Eigengewicht Pos. 2)", lsize=2.3)
+    s.line(X2(0), yb2, X2(B.L2), yb2, C_S, 0.9)
+    s.gelenklager(X2(0), yb2, 0.8)
+    _loslager(s, X2(B.L2), yb2, 0.8)
+    s.text(X2(0) - 3.6, yb2 + 2.6, "G", 2.6, "end", C_R, "bold")
+    s.text(X2(B.L2) + 3.6, yb2 + 2.6, "C", 2.6, "start", C_R, "bold")
+    s.text(X2(0) - 3.5, yb2 + 9.6, "Gerbergelenk (Kragarmende Pos. 1)", 2.1, "start", "#444")
+    s.text(X2(B.L2) + 3.5, yb2 + 9.6, "Pendelstütze", 2.1, "end", "#444")
+    s.dim_h([X2(0), X2(B.L2)], 46.5, [f"L_{{2}} = {de(B.L2)} m"], 2.4)
+    return s.svg()
+
+
+def fig_d_schnitt(v):
+    """Bemessungslast, Auflagerkraefte, V- und M-Verlauf von Pos. 2 (v: notierte Handwerte)."""
+    W, H = 156, 81
+    s = SVG(W, H)
+    L = B.L2
+    X = lambda u: 31.0 + 102.0 / L * u
+    yb = 17.0
+    streckenlast(s, X(0), X(L), 5.0, 3.4, C_Q, C_QF, n=12, y_tip=yb - 0.5,
+                 label=f"q_{{d}} = 1,35 · {de(B.g2k, 1)} + 1,5 · {de(B.q1k)} = {fe(v['qd'])} kN/m", lsize=2.4)
+    s.line(X(0), yb, X(L), yb, C_S, 0.9)
+    s.circle(X(0), yb, 0.8)
+    s.circle(X(L), yb, 0.8)
+    for xx in (X(0), X(L)):
+        s.arrow(xx, yb + 8.0, xx, yb + 1.0, C_R, 0.5, 1.4)
+    s.text(X(0) - 1.4, yb + 7.2, f"G_{{v,d}} = {de(v['Vd'])} kN", 2.35, "end", C_R)
+    s.text(X(L) + 1.4, yb + 7.2, f"C_{{v,d}} = {de(v['Vd'])} kN", 2.35, "start", C_R)
+    s.text(X(0) - 1.4, yb - 0.8, "G", 2.6, "end", C_R, "bold")
+    s.text(X(L) + 1.4, yb - 0.8, "C", 2.6, "start", C_R, "bold")
+    # Querkraft
+    y0v = 38.0
+    fv = 8.0 / v["Vd"]
+    s.text(1.0, y0v - 4.0, "V_{z,d} [kN]", 2.6, "start", C_V, "bold")
+    s.poly([(X(0), y0v), (X(0), y0v - fv * v["Vd"]), (X(L), y0v + fv * v["Vd"]), (X(L), y0v)],
+           fill=C_VF, stroke=C_V, sw=0.4)
+    s.line(X(0) - 2, y0v, X(L) + 2, y0v, C_S, 0.3)
+    s.text(X(0) + 1.0, y0v - fv * v["Vd"] - 0.8, "+" + de(v["Vd"]), 2.35, "start", C_V)
+    s.text(X(L) - 1.0, y0v + fv * v["Vd"] + 3.1, "−" + de(v["Vd"]), 2.35, "end", C_V)
+    # Moment (positiv nach unten wie in b))
+    y0m = 53.0
+    fm = 15.0 / v["Md"]
+    s.text(1.0, y0m - 3.0, "M_{y,d} [kNm]", 2.6, "start", C_M, "bold")
+    pts = []
+    for k in range(101):
+        x = L * k / 100
+        pts.append((X(x), y0m + fm * v["qd"] * x * (L - x) / 2))
+    s.poly([(X(0), y0m)] + pts + [(X(L), y0m)], fill=C_MF, stroke=C_M, sw=0.4)
+    s.line(X(0) - 2, y0m, X(L) + 2, y0m, C_S, 0.3)
+    for xx in (L / 4, 3 * L / 4):
+        yy = y0m + fm * v["M4"]
+        s.line(X(xx), y0m, X(xx), yy, C_M, 0.22, dash="0.8,0.6")
+        s.text(X(xx), yy + 3.4, de(v["M4"]), 2.3, "middle", C_M)
+    s.text(X(L / 2), y0m + 15.0 + 3.6, "max M = " + de(v["Md"]), 2.45, "middle", C_M, "bold")
+    s.line(X(L / 2), yb + 3.0, X(L / 2), y0m + 15.0, "#666", 0.25, dash="1.2,0.8")
+    s.text(X(L / 2) + 0.9, y0v - 1.4, "V = 0", 2.3, "start", "#333")
+    s.dim_h([X(0), X(L / 4), X(L / 2), X(3 * L / 4), X(L)], 77.5, [fe(L / 4, 3)] * 4, 2.35)
+    return s.svg()
+
+
+def fig_d_qs():
+    """Gewaehltes Profil: Querschnitt mit Massen und c-Werten, plastische Spannungsverteilung."""
+    w = B.R["d_wahl"]
+    W, H = 156, 73
+    s = SVG(W, H)
+    k = 54.0 / w["h"]
+    cx, cy = 42.0, 38.0
+    hh, bb, tw, tf, r = (w[n] * k for n in ("h", "b", "tw", "tf", "r"))
+    top, bot = cy - hh / 2, cy + hh / 2
+    Lx, Rx = cx - bb / 2, cx + bb / 2
+
+    def bogen(xc, yc, a0, a1, n=8):
+        return [(xc + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+                 yc + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    pts = [(Lx, top), (Rx, top), (Rx, top + tf)]
+    pts += bogen(cx + tw / 2 + r, top + tf + r, -90, -180)
+    pts += bogen(cx + tw / 2 + r, bot - tf - r, 180, 90)
+    pts += [(Rx, bot - tf), (Rx, bot), (Lx, bot), (Lx, bot - tf)]
+    pts += bogen(cx - tw / 2 - r, bot - tf - r, 90, 0)
+    pts += bogen(cx - tw / 2 - r, top + tf + r, 0, -90)
+    pts += [(Lx, top + tf)]
+    s.poly(pts, fill="#d9d9d9", stroke=C_S, sw=0.35)
+    s.line(Lx - 3, cy, Rx + 3, cy, "#555", 0.2, dash="1.5,0.8")
+    s.text(Rx + 3.3, cy + 0.9, "y", 2.6, "start", "#333", italic=True)
+    s.text(1.0, 3.5, f"{w['ser']} {w['size']}, {B.STAHL2}", 2.7, "start", C_S, "bold")
+    # Masse
+    s.dim_v([top, bot], Lx - 6.5, [f"h = {_mm(w['h'])}"], 2.3, side=-1)
+    s.dim_h([Lx, Rx], bot + 5.5, [f"b = {_mm(w['b'])}"], 2.3)
+    xl = Rx + 7.0
+    s.line(Rx - 3.0, top + tf / 2, xl - 0.6, top + tf / 2, "#444", 0.2)
+    s.text(xl, top + tf / 2 + 0.8, f"t_{{f}} = {_mm(w['tf'])}", 2.3, "start", "#222")
+    s.line(cx + tw / 2, cy + 9.0, xl - 0.6, cy + 9.0, "#444", 0.2)
+    s.text(xl, cy + 9.8, f"t_{{w}} = {_mm(w['tw'])}", 2.3, "start", "#222")
+    fx, fy_ = cx + tw / 2 + r - r * math.cos(math.radians(45)), bot - tf - r + r * math.sin(math.radians(45))
+    s.line(fx, fy_, xl - 0.6, bot - tf - 3.0, "#444", 0.2)
+    s.text(xl, bot - tf - 2.2, f"r = {_mm(w['r'])}", 2.3, "start", "#222")
+    # c-Werte fuer die Klassifizierung (rot)
+    cr = "#b3261e"
+    yc = top - 2.4
+    x1, x2 = cx + tw / 2 + r, Rx
+    s.line(x1, yc, x2, yc, cr, 0.25)
+    for xx in (x1, x2):
+        s.line(xx, yc - 1.2, xx, top - 0.3, cr, 0.2)
+        s.line(xx - 0.7, yc + 0.7, xx + 0.7, yc - 0.7, cr, 0.35)
+    s.text(0.5 * (x1 + x2), yc - 0.9, f"c_{{f}} = {de(w['cf'], 2)}", 2.2, "middle", cr)
+    xw = cx - tw / 2 - 2.4
+    y1, y2 = top + tf + r, bot - tf - r
+    s.line(xw, y1, xw, y2, cr, 0.25)
+    for yy in (y1, y2):
+        s.line(xw - 1.2, yy, cx - tw / 2 - 0.2, yy, cr, 0.2)
+        s.line(xw - 0.7, yy + 0.7, xw + 0.7, yy - 0.7, cr, 0.35)
+    s.text(xw - 1.0, cy - 7.0, "c_{w} =", 2.2, "end", cr)
+    s.text(xw - 1.0, cy - 4.0, de(w["cw"], 1), 2.2, "end", cr)
+    # plastische Spannungsverteilung
+    sx, wb = 112.0, 15.0
+    fy = B.R["fy2"]
+    s.text(sx, 3.5, "σ_{x} bei M_{pl,y} (QK 1)", 2.6, "middle", C_S, "bold")
+    s.line(sx, top - 2.5, sx, bot + 2.5, C_S, 0.3)
+    s.rect(sx - wb, top, wb, hh / 2, fill=C_VF, stroke=C_V, sw=0.35)
+    s.rect(sx, cy, wb, hh / 2, fill=C_MF, stroke=C_M, sw=0.35)
+    s.line(sx - wb, top, sx + wb, bot, "#555", 0.3, dash="1.2,0.8")
+    s.line(cx + bb / 2 + 22, cy, sx + wb + 1.5, cy, "#555", 0.2, dash="1.5,0.8")
+    s.text(sx - 1.0, top - 1.4, f"−f_{{y}} = −{de(fy, 1)} kN/cm² (Druck)", 2.3, "end", C_V)
+    s.text(sx + 1.0, bot + 3.6, f"+f_{{y}} = +{de(fy, 1)} kN/cm² (Zug)", 2.3, "start", C_M)
+    s.text(sx + 1.5, top + 5.0, "– – elastisch (M_{el})", 2.1, "start", "#555")
+    s.text(sx + wb + 2.0, cy - 1.0, "Nulllinie", 2.1, "start", "#555")
+    s.text(sx + wb + 2.0, cy + 2.0, "= Schwerachse", 2.1, "start", "#555")
+    return s.svg()
+
+
 # =================================================================== e) Knickfiguren Pos. 4
 def fig_e():
     W, H = 156, 64

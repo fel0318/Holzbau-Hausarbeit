@@ -42,13 +42,14 @@ def kette(B, R, FER):
     wd, wa = rnd(1.5 * wk, 4), rnd(0.9 * wk, 4)
     p3, p1, q2 = rnd(g1d + qa, 4), rnd(g1d + qd, 4), rnd(g2d + qd, 4)
     fy2, e2 = R["fy2"], R["eps2"]
+    e4 = rnd(e2, 4)                      # epsilon wie notiert (4 Stellen); c/t-Grenzen daraus
 
     S.update(
         t_L1=fz(L1), t_a=fz(a), t_L2=fz(L2), t_h=fz(h), t_eB=fz(B.eB), t_LP1=fz(LP1), t_LT=fz(LT),
         t_xQ=fz(xQ), t_L1xQ=fz(L1 - xQ), t_h2=fz(h / 2), t_L2h=fe(L2 / 2),
         t_h_cm=fz(h * 100, 0), t_h2_cm=fz(h * 50, 0),
-        t_stahl2=B.STAHL2, t_fy2=fz(fy2, 1), t_eps2=fz(e2, 3),
-        t_e9=fz(9 * e2), t_e10=fz(10 * e2), t_e14=fz(14 * e2), t_e72=fz(72 * e2),
+        t_stahl2=B.STAHL2, t_fy2=fz(fy2, 1), t_fy2_N=fz(fy2 * 10, 0), t_eps2=fz(e4, 4),
+        t_e9=fz(9 * e4), t_e10=fz(10 * e4), t_e14=fz(14 * e4), t_e72=fz(72 * e4), t_e83=fz(83 * e4), t_e124=fz(124 * e4),
         t_qA=fz(B.qA, 1), t_q1k=fz(q), t_wA=fz(B.wA), t_wk=fz(wk),
         t_g1k=fz(g1k, 1), t_g1k2=fz(g1k), t_g2k=fz(g2k, 1), t_g2k2=fz(g2k),
         t_Q2k=fz(Q, 0), t_Q2k1=fz(Q, 1),
@@ -151,20 +152,75 @@ def kette(B, R, FER):
 
     # ------------------------------------------------------------ d) Pos. 2
     w, kl = R["d_wahl"], R["d_klein"]
-    Md = rnd(q2 * L2 ** 2 / 8, 2)
-    Vd = rnd(q2 * L2 / 2, 2)
+    L2q = rnd(L2 ** 2, 4)
+    Md = rnd(q2 * L2q / 8, 2)                     # q_d L^2 / 8
+    Vd = rnd(q2 * L2 / 2, 2)                      # q_d L / 2 = G_v = C_v
+    qL, V2 = rnd(q2 * L2, 2), rnd(2 * Vd, 2)      # Kontrolle Sigma V
+    assert abs(qL - V2) < 0.015, (qL, V2)
+    x4, x34 = L2 / 4, 3 * L2 / 4
+    M4 = rnd(q2 * x4 * x34 / 2, 2)                # M(L/4) = M(3L/4)
     Mdk = rnd(Md * 100, 0)
-    Mpl = rnd(w["Wpl"] * fy2 / 100, 2)
-    Avz = rnd(w["Avz"], 2)
-    Vpl = rnd(Avz * fy2 / math.sqrt(3), 1)
-    Mplk = rnd(kl["Wpl"] * fy2 / 100, 2)
-    H.update(d_M=Md, d_eta=rnd(Md / Mpl, 3))
+    Werf = rnd(Mdk / fy2, 1)
+
+    # c/t-Werte mit den notierten Grenzwerten (epsilon 4-stellig) -> dieselbe Klasse wie exakt
+    for r in R["d_rows"]:
+        kf = 1 if r["ctf"] <= rnd(9 * e4, 2) else (2 if r["ctf"] <= rnd(10 * e4, 2) else (3 if r["ctf"] <= rnd(14 * e4, 2) else 4))
+        kw = 1 if r["ctw"] <= rnd(72 * e4, 2) else (2 if r["ctw"] <= rnd(83 * e4, 2) else 3)
+        assert max(kf, kw) == r["qk"], (r["ser"], r["size"])
+
+    def prof(pr):
+        """Zahlenkette fuer ein Profil: Klassifizierung, M_pl, Querkraft (Masse in mm bzw. cm)."""
+        P = {}
+        P["cf"] = rnd((pr["b"] - pr["tw"] - 2 * pr["r"]) / 2, 2)
+        P["ctf"] = rnd(P["cf"] / pr["tf"], 2)
+        P["cw"] = rnd(pr["h"] - 2 * pr["tf"] - 2 * pr["r"], 2)
+        P["ctw"] = rnd(P["cw"] / pr["tw"], 1)
+        P["Mkncm"] = rnd(pr["Wpl"] * fy2, 0)
+        P["Mpl"] = rnd(P["Mkncm"] / 100, 2)
+        P["eta"] = rnd(Md / P["Mpl"], 3)
+        b_, tw_, tf_, r_, h_ = pr["b"] / 10, pr["tw"] / 10, pr["tf"] / 10, pr["r"] / 10, pr["h"] / 10
+        P["btf"] = rnd(2 * b_ * tf_, 2)
+        P["twr"] = rnd((tw_ + 2 * r_) * tf_, 2)
+        P["Avz"] = rnd(pr["A"] - P["btf"] + P["twr"], 2)
+        assert abs(P["Avz"] - pr["Avz"]) < 0.015, (P["Avz"], pr["Avz"])
+        P["hw"] = rnd(h_ - 2 * tf_, 2)
+        P["hwtw"] = rnd(P["hw"] * tw_, 2)
+        P["hw_mm"] = rnd(pr["h"] - 2 * pr["tf"], 1)
+        P["hw_tw"] = rnd(P["hw_mm"] / pr["tw"], 1)
+        P["Vpl"] = rnd(P["Avz"] * fy2 / math.sqrt(3), 1)
+        P["etaV"] = rnd(Vd / P["Vpl"], 3)
+        return P
+
+    PW, PK = prof(w), prof(kl)
+    beul = rnd(72 * e4 / 1.2, 1)
+    assert PW["hw_tw"] <= beul and PW["Avz"] >= PW["hwtw"] and PW["etaV"] <= 0.5 and PW["eta"] <= 1.0 < PK["eta"]
+    Mpl, Vpl, Mplk = PW["Mpl"], PW["Vpl"], PK["Mpl"]
+    H.update(d_M=Md, d_eta=PW["eta"], d_V=Vd, d_M4=M4, d_qd=q2)
+    def cm(v):                                    # 15,0 / 1,5 / 0,71 / 1,07
+        s_ = fz(v, 2)
+        return s_[:-1] if s_.endswith("0") else s_
+
+    def mm(v):                                    # Profilmasse wie in der Tabelle: 150 / 7,1 / 10,7
+        if abs(v - round(v)) < 1e-9:
+            return fz(v, 0)
+        return fz(v, 1) if abs(v * 10 - round(v * 10)) < 1e-9 else fz(v, 2)
     S.update(
-        d_M=fz(Md), d_V=fz(Vd), d_M_kNcm=fz(Mdk, 0), d_Werf=fz(Mdk / fy2, 1),
-        d_Wpl=fz(w["Wpl"], 1), d_Mpl_kNcm=fz(w["Wpl"] * fy2, 0), d_Mpl=fz(Mpl), d_eta=fz(Md / Mpl, 3),
-        d_Avz=fz(Avz), d_Vpl=fz(Vpl, 1), d_etaV=fz(Vd / Vpl, 3),
-        d_klein_Wpl=fz(kl["Wpl"], 1), d_klein_kNcm=fz(kl["Wpl"] * fy2, 0), d_klein_M=fz(Mplk),
-        d_klein_eta=fz(Md / Mplk, 3),
+        d_M=fz(Md), d_V=fz(Vd), d_M_kNcm=fz(Mdk, 0), d_Werf=fz(Werf, 1), d_L2q=fe(L2q),
+        d_qL=fz(qL), d_V2=fz(V2), d_x4=fe(x4, 3), d_x34=fe(x34, 3), d_xm=fe(L2 / 2, 3), d_M4=fz(M4),
+        d_Wpl=fz(w["Wpl"], 1), d_Wel=fz(w["Wel"], 1), d_A=fz(w["A"]), d_G=fz(w["G"], 1),
+        d_Mpl_kNcm=fz(PW["Mkncm"], 0), d_Mpl=fz(Mpl), d_eta=fz(PW["eta"], 3),
+        d_btf=fz(PW["btf"]), d_twr=fz(PW["twr"]), d_Avz=fz(PW["Avz"]), d_hw=fz(PW["hw"]), d_hwtw=fz(PW["hwtw"]),
+        d_hw_mm=fz(PW["hw_mm"], 1), d_hw_tw=fz(PW["hw_tw"], 1), d_beul=fz(beul, 1),
+        d_b_cm=cm(w["b"] / 10), d_tw_cm=cm(w["tw"] / 10), d_tf_cm=cm(w["tf"] / 10), d_r_cm=cm(w["r"] / 10),
+        d_h_cm=fz(w["h"] / 10, 1),
+        d_Vpl=fz(Vpl, 1), d_etaV=fz(PW["etaV"], 3),
+        d_h=mm(w["h"]), d_b=mm(w["b"]), d_tw=mm(w["tw"]), d_tf=mm(w["tf"]), d_r=mm(w["r"]),
+        d_cf=fz(PW["cf"]), d_ctf=fz(PW["ctf"]), d_cw=fz(PW["cw"], 1), d_ctw=fz(PW["ctw"], 1),
+        d_klein_h=mm(kl["h"]), d_klein_b=mm(kl["b"]), d_klein_tw=mm(kl["tw"]), d_klein_tf=mm(kl["tf"]),
+        d_klein_r=mm(kl["r"]), d_klein_cf=fz(PK["cf"]), d_klein_ctf=fz(PK["ctf"]), d_klein_cw=fz(PK["cw"], 1),
+        d_klein_ctw=fz(PK["ctw"], 1),
+        d_klein_Wpl=fz(kl["Wpl"], 1), d_klein_kNcm=fz(PK["Mkncm"], 0), d_klein_M=fz(Mplk),
+        d_klein_eta=fz(PK["eta"], 3),
     )
 
     # ------------------------------------------------------------ e) Pos. 4
@@ -222,7 +278,9 @@ def kette(B, R, FER):
     Ncr = rnd(math.pi ** 2 * 21000 * 18980 / hc ** 2, 2)
     c2 = rnd((15910000 + 0.039 * hc ** 2 * 1564) / 18980, 2)
     wz = rnd(math.sqrt(c2 + 0.25 * 31.0 ** 2), 3)
-    Mcr = rnd(1.77 * Ncr * (wz - 15.5) / 100, 2)
+    Mcr_kNcm = rnd(1.77 * Ncr * (wz - 15.5), 0)          # kNcm, dann /100 -> kNm (gleiches Rundungsraster)
+    Mcr = rnd(Mcr_kNcm / 100, 2)
+    assert Mcr == rnd(1.77 * Ncr * (wz - 15.5) / 100, 2)
     lLT = rnd(math.sqrt(3114.06 / Mcr), 3)
     pLT = rnd(0.5 * (1 + 0.49 * (lLT - 0.4) + 0.75 * lLT ** 2), 3)
     cLT = rnd(min(1.0, 1 / lLT ** 2, 1 / (pLT + math.sqrt(pLT ** 2 - 0.75 * lLT ** 2))), 4)
@@ -246,7 +304,7 @@ def kette(B, R, FER):
         f_beta=fz(beta), f_Lcry=fz(Lcr), f_Lcry_cm=fz(Lcm, 0),
         f_lamb_y=fz(lyf, 3), f_phi_y=fz(pyf, 3), f_chi_y=fz(cyf, 6), f_Nby=fz(Nbyf),
         f_lamb_z=fz(lzf, 3), f_phi_z=fz(pzf, 3), f_chi_z=fz(czf, 5), f_Nbz=fz(Nbzf),
-        f_Ncrz=fz(Ncr), f_c2=fz(c2), f_wurzel=fz(wz, 3), f_Mcr=fz(Mcr),
+        f_Ncrz=fz(Ncr), f_c2=fz(c2), f_wurzel=fz(wz, 3), f_Mcr=fz(Mcr), f_Mcr_kNcm=fz(Mcr_kNcm, 0),
         f_lamb_LT=fz(lLT, 3), f_phi_LT=fz(pLT, 3), f_chi_LT=fz(cLT, 4), f_Mb=fz(Mb),
         K3_kyy=fz(K3h["kyy"], 3), K3_ny=fz(K3h["ny"], 3), K3_kyym=fz(K3h["ty"], 3), K3_eta_y=fz(K3h["eta_y"], 3),
         K3_kzy=fz(K3h["kzy"], 3), K3_nz=fz(K3h["nz"], 3), K3_kzym=fz(K3h["tz"], 3), K3_eta_z=fz(K3h["eta_z"], 3),

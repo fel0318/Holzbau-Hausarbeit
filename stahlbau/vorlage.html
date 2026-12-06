@@ -182,7 +182,7 @@
 <div class="nw">\( \dfrac{\sigma_{v,w,Ed}}{f_y/\gamma_{M0}} = \dfrac{[[c_sigv]]}{35{,}50} = [[c_eta_sigv]] \le 1{,}0 \)<span class="ok"> ✓ erfüllt</span></div>
 <p class="klein">Zum Vergleich in der Schwerachse: σ = 0, τ = [[c_tau]] → σ<sub>v</sub> = √3 · [[c_tau]] = [[c_sigv_sa]] kN/cm² &lt; [[c_sigv]] kN/cm² → Punkt 1 ist maßgebend.</p>
 
-<!--PAGE: c2) Plastischer Querschnittsnachweis-->
+<!--PAGE: c2) Plastischer Nachweis Pos. 1 · d) Pos. 2-->
 <h3>c2) Plastischer Querschnittsnachweis (unabhängig von der Querschnittsklasse)</h3>
 <p><b>Querkraft:</b></p>
 <div class="f">\( A_{vz} = 79{,}66\cmq \;\ge\; \eta\,h_w\,t_w = 1{,}0\cdot 39{,}8\cdot 1{,}4 = 55{,}72\cmq \)</div>
@@ -194,28 +194,82 @@
 <div class="nw">\( \eta_M = \dfrac{|M_{y,Ed}|}{M_{pl,y,Rd}} = \dfrac{[[c_MBabs]]}{[[Mpl450]]} = \)<span class="e2">\([[c_etaM]]\)</span>\( \le 1{,}0 \)<span class="ok"> ✓ Nachweis erfüllt</span><span class="tag">Online 7.1 / 7.2</span><span class="tag">(c.5)</span></div>
 <div class="hinweis"><b>Fazit c):</b> [[c_fazit]]</div>
 
-<h2 style="margin-top:6mm">d) Bemessung des eingehängten Trägers Pos. 2 ([[t_stahl2]])</h2>
-<p>System: Einfeldträger G–C, L<sub>2</sub> = [[t_L2]] m (Gerbergelenk G, Pendelstütze C). Auf Pos. 2 wirken nur g<sub>2</sub> und die Nutzlast (Q<sub>2</sub> und Wind nicht) → Nutzlast leitend.</p>
-<div class="f">\( q_d = 1{,}35\cdot [[t_g2k]] + 1{,}5\cdot [[t_q1k]] = [[t_g2d]] + [[t_qd]] = [[t_g2d_qd]]\kNpm \)</div>
-<div class="f">\( M_{y,Ed} = \dfrac{q_d\cdot L_2^2}{8} = \dfrac{[[t_g2d_qd]]\cdot [[t_L2]]^2}{8} = \)<span class="e2">\([[d_M]]\kNm\)</span><span class="tag">Online 1.1</span><span class="tag">(d.1)</span>\(\qquad V_{z,Ed} = \dfrac{q_d\,L_2}{2} = [[d_V]]\kN\)</div>
-<div class="f">\( \text{erf } W_{pl,y} = \dfrac{M_{y,Ed}\cdot\gamma_{M0}}{f_y} = \dfrac{[[d_M_kNcm]]}{[[t_fy2]]} = [[d_Werf]]\cmk \quad(\text{bei QK 1/2; bei QK 3 } W_{el,y}) \)</div>
-
-<h3>Profilwahl – kleinstes ausreichendes Profil je Reihe ([[t_stahl2]]: ε = [[t_eps2]])</h3>
+<h2 style="margin-top:5mm">d) Bemessung des eingehängten Trägers Pos. 2 ([[t_stahl2]])</h2>
+<p class="unter">Aufgabe: Profilreihe (IPE, HEA, HEB oder HEM) wählen und das mindestens erforderliche Profil angeben. Laut Aufgabenstellung sind Pos. 1 und Pos. 2 seitlich ausreichend ausgesteift → <b>kein Biegedrillknicknachweis</b>, maßgebend ist der Querschnittsnachweis.</p>
+<h3>d1) Statisches System und Einwirkungen</h3>
+<p>Pos. 2 ist im Gerbergelenk G auf den Kragarm von Pos. 1 aufgelegt („eingehängt“) und rechts auf der Pendelstütze C gelagert. Das Gelenk G überträgt keine Momente, die Pendelstütze nur eine Normalkraft → Pos. 2 ist ein <b>statisch bestimmter Einfeldträger</b> mit der Stützweite L<sub>2</sub> = [[t_L2]] m (G: festes, C: verschiebliches Gelenklager).</p>
+<div class="fig">[[svg_d_system]]</div>
 <table class="tab">
-<tr><th>Profil</th><th class="c">c/t<sub>f</sub></th><th class="c">c/t<sub>w</sub></th><th class="c">QK</th><th class="c">W [cm³]</th><th class="c">M<sub>Rd</sub> [kNm]</th><th class="c">η</th><th class="c">G [kg/m]</th><th>Bewertung</th></tr>
+<tr><th>Einwirkung auf Pos. 2</th><th class="c">charakt. Wert</th><th class="c">γ</th><th class="c">Bemessungswert</th></tr>
+<tr><td>g<sub>2,k</sub> Eigengewicht (ständig) – wirkt im ganzen Feld ungünstig</td><td class="c">[[t_g2k]] kN/m</td><td class="c" style="white-space:nowrap">γ<sub>G,sup</sub> = 1,35</td><td class="c" style="white-space:nowrap">1,35 · [[t_g2k]] = [[t_g2d]] kN/m</td></tr>
+<tr><td>q<sub>1,k</sub> = [[t_qA]] kN/m² · [[t_eB]] m Nutzlast Kat. D1 (veränderlich), volle Feldlänge</td><td class="c">[[t_q1k]] kN/m</td><td class="c" style="white-space:nowrap">γ<sub>Q</sub> = 1,5</td><td class="c" style="white-space:nowrap">1,5 · [[t_q1k]] = [[t_qd]] kN/m</td></tr>
+<tr><td>Q<sub>2,k</sub> (auf Pos. 1) und w<sub>k</sub> (auf Pos. 3): erzeugen in Pos. 2 keine Schnittgrößen</td><td class="c">–</td><td class="c">–</td><td class="c">0</td></tr>
+</table>
+<p><b>Kombination</b> (DIN EN 1990, Gl. 6.10): Auf Pos. 2 wirkt nur <u>eine</u> veränderliche Einwirkung → die Nutzlast ist Leiteinwirkung, Kombinationsbeiwerte ψ<sub>0</sub> entfallen. Beide Lasten vergrößern M und V überall → γ<sub>G,sup</sub> = 1,35 und Nutzlast über die ganze Länge L<sub>2</sub>:</p>
+<div class="f">\( q_d = \gamma_{G,sup}\cdot g_{2,k} + \gamma_Q\cdot q_{1,k} = 1{,}35\cdot [[t_g2k]] + 1{,}5\cdot [[t_q1k]] = [[t_g2d]] + [[t_qd]] = [[t_g2d_qd]]\kNpm \)</div>
+
+<!--PAGE: d) Pos. 2: Schnittgrößen und Bemessungsansatz-->
+<h3>d2) Schnittgrößen (Einfeldträger unter Gleichstreckenlast)</h3>
+<div class="fig">[[svg_d_schnitt]]</div>
+<p><b>Auflagerkräfte</b> (symmetrisches System, symmetrische Last):</p>
+<div class="f">\( G_{v,d} = C_{v,d} = \dfrac{q_d\cdot L_2}{2} = \dfrac{[[t_g2d_qd]]\cdot [[t_L2]]}{2} = [[d_V]]\kN \)</div>
+<div class="f">Kontrolle \(\Sigma V = 0\): \( G_{v,d} + C_{v,d} = 2\cdot [[d_V]] = [[d_V2]]\kN \;=\; q_d\cdot L_2 = [[t_g2d_qd]]\cdot [[t_L2]] = [[d_qL]]\kN \;\ok \)</div>
+<p><b>Querkraft- und Momentenverlauf</b> (x ab Gelenk G):</p>
+<div class="f">\( V_z(x) = G_{v,d} - q_d\cdot x = [[d_V]] - [[t_g2d_qd]]\cdot x \quad\Rightarrow\quad V_z = 0 \;\text{ bei }\; x_0 = \dfrac{G_{v,d}}{q_d} = \dfrac{L_2}{2} = [[d_xm]]\m \)</div>
+<div class="f">\( M_y(x) = G_{v,d}\cdot x - \dfrac{q_d\cdot x^2}{2} = \dfrac{q_d\cdot x\cdot (L_2 - x)}{2} \)</div>
+<div class="f">\( M_y\!\left(\tfrac{L_2}{4}\right) = \dfrac{[[t_g2d_qd]]\cdot [[d_x4]]\cdot [[d_x34]]}{2} = [[d_M4]]\kNm \quad(\text{Zwischenwert für die Skizze}) \)</div>
+<div class="f">\( \max M_{y,Ed} = M_y\!\left(\tfrac{L_2}{2}\right) = \dfrac{q_d\cdot L_2^2}{8} = \dfrac{[[t_g2d_qd]]\cdot [[t_L2]]^2}{8} = \dfrac{[[t_g2d_qd]]\cdot [[d_L2q]]}{8} = \)<span class="e2">\([[d_M]]\kNm\)</span><span class="tag">Online 1.1</span><span class="tag">(d.1)</span></div>
+<div class="f">\( \max V_{z,Ed} = G_{v,d} = C_{v,d} = [[d_V]]\kN \quad(\text{an den Auflagern}) \)</div>
+<div class="hinweis">Das maximale Moment (Feldmitte) und die maximale Querkraft (Auflager) treten an verschiedenen Stellen auf: In Feldmitte ist V = 0, an den Auflagern M = 0. G<sub>v,d</sub> = [[d_V]] kN ist zugleich die Kraft, die Pos. 2 im Gelenk an den Kragarm von Pos. 1 abgibt (R<sub>G,d</sub> in c)).</div>
+
+<h3>d3) Werkstoff, Querschnittsklassen und Bemessungsansatz</h3>
+<div class="f">[[t_stahl2]] (t ≤ 40 mm, DIN EN 1993-1-1/NA, Tab. 3.1): \( f_y = [[t_fy2_N]]\Nmmq = [[t_fy2]]\kNcmq; \quad \gamma_{M0} = 1{,}0 \)</div>
+<div class="f">\( \varepsilon = \sqrt{\dfrac{235}{f_y\,[\mathrm{N/mm^2}]}} = \sqrt{\dfrac{235}{[[t_fy2_N]]}} = [[t_eps2]] \)</div>
+<table class="tab">
+<tr><th>c/t-Grenzwerte (DIN EN 1993-1-1, Tab. 5.2), [[t_stahl2]]</th><th class="c">QK 1</th><th class="c">QK 2</th><th class="c">QK 3</th></tr>
+<tr><td>Flansch, einseitig gestützt, Druck: c<sub>f</sub> = (b − t<sub>w</sub> − 2r)/2</td><td class="c">9ε = [[t_e9]]</td><td class="c">10ε = [[t_e10]]</td><td class="c">14ε = [[t_e14]]</td></tr>
+<tr><td>Steg, beidseitig gestützt, Biegung: c<sub>w</sub> = h − 2t<sub>f</sub> − 2r</td><td class="c">72ε = [[t_e72]]</td><td class="c">83ε = [[t_e83]]</td><td class="c">124ε = [[t_e124]]</td></tr>
+</table>
+<div class="f">QK 1 / 2 (plastisch): \( M_{c,Rd} = M_{pl,y,Rd} = \dfrac{W_{pl,y}\cdot f_y}{\gamma_{M0}} \qquad\) QK 3 (elastisch): \( M_{c,Rd} = M_{el,y,Rd} = \dfrac{W_{el,y}\cdot f_y}{\gamma_{M0}} \)</div>
+<div class="f">Aus \( M_{y,Ed} \le M_{c,Rd} \): \( \text{erf } W_y = \dfrac{M_{y,Ed}\cdot\gamma_{M0}}{f_y} = \dfrac{[[d_M_kNcm]]\cdot 1{,}0}{[[t_fy2]]} = [[d_Werf]]\cmk \)</div>
+<p class="klein">erf W gilt für W<sub>pl,y</sub> bei QK 1/2 bzw. W<sub>el,y</sub> bei QK 3. Einheiten: M<sub>y,Ed</sub> = [[d_M]] kNm = [[d_M_kNcm]] kNcm (· 100); mit f<sub>y</sub> in kN/cm² ergibt sich W in cm³.</p>
+
+<!--PAGE: d) Pos. 2: Profilwahl und Nachweis-->
+<h3>d4) Profilwahl – kleinstes ausreichendes Profil je Reihe</h3>
+<p>Vorgehen je Reihe: (1) Profil mit W ≥ erf W = [[d_Werf]] cm³ aus der Tabelle wählen, (2) Querschnittsklasse über c/t bestimmen, (3) bei QK 3 nur W<sub>el,y</sub> ansetzen (ggf. nächstgrößeres Profil), (4) zeigen, dass das nächstkleinere Profil nicht ausreicht. Tabelle: kleinstes ausreichendes Profil je Reihe und das jeweils nächstkleinere.</p>
+<table class="tab">
+<tr><th>Profil</th><th class="c">c/t<sub>f</sub></th><th class="c">c/t<sub>w</sub></th><th class="c">QK</th><th class="c">W [cm³]</th><th class="c">M<sub>c,Rd</sub> [kNm]</th><th class="c">η</th><th class="c">G [kg/m]</th><th>Bewertung</th></tr>
 [[tab_d]]
 </table>
-<p class="klein">QK-Grenzen [[t_stahl2]]: Flansch QK 1/2/3: 9ε = [[t_e9]] / 10ε = [[t_e10]] / 14ε = [[t_e14]]; Steg (Biegung) QK 1: 72ε = [[t_e72]]. [[d_hea_text]]</p>
-<p>→ Das leichteste ausreichende Profil ist <b>[[d_wahl]]</b> ([[d_wahl_G]] kg/m). Die IPE-Reihe ist für den reinen Biegeträger am wirtschaftlichsten.</p>
-<!--PAGE: d) Bemessung Pos. 2 / e) Pos. 4-->
-<h3>Nachweis [[d_wahl]], [[t_stahl2]]</h3>
-<div class="f">Flansch: \( c = \dfrac{[[d_b]] - [[d_tw]] - 2\cdot [[d_r]]}{2} = [[d_cf]]\mm;\; \dfrac{c}{t_f} = \dfrac{[[d_cf]]}{[[d_tf]]} = [[d_ctf]] \le 9\varepsilon = [[t_e9]] \Rightarrow \text{QK 1} \)</div>
-<div class="f">Steg: \( c = [[d_h]] - 2\cdot [[d_tf]] - 2\cdot [[d_r]] = [[d_cw]]\mm;\; \dfrac{c}{t_w} = \dfrac{[[d_cw]]}{[[d_tw]]} = [[d_ctw]] \le 72\varepsilon = [[t_e72]] \Rightarrow \text{QK 1} \)</div>
-<div class="f">QK 1 → plastisch: \( M_{pl,y,Rd} = \dfrac{W_{pl,y}\, f_y}{\gamma_{M0}} = \dfrac{[[d_Wpl]]\cdot [[t_fy2]]}{1{,}0} = [[d_Mpl_kNcm]]\kNcm = [[d_Mpl]]\kNm \)</div>
-<div class="nw">\( \eta = \dfrac{[[d_M]]}{[[d_Mpl]]} = [[d_eta]] \le 1{,}0 \)<span class="ok"> ✓</span></div>
-<div class="f">Querkraft: \( V_{pl,z,Rd} = \dfrac{[[d_Avz]]\cdot [[t_fy2]]}{\sqrt 3} = [[d_Vpl]]\kN;\;\; \eta_V = \dfrac{[[d_V]]}{[[d_Vpl]]} = [[d_etaV]] \le 0{,}5 \ok \) (keine Abminderung)</div>
-<div class="f">Nächstkleineres Profil [[d_klein]]: \( M_{pl,y,Rd} = [[d_klein_Wpl]]\cdot [[t_fy2]] = [[d_klein_kNcm]]\kNcm = [[d_klein_M]]\kNm \lt [[d_M]]\kNm \) ✗</div>
-<div class="nw">Gewählt: <span class="e2"><b>[[d_wahl]], [[t_stahl2]]</b></span> – plastisch bemessen (QK 1), η = [[d_eta]]<span class="tag">Online 1.2: [[d_ser]] · 1.3: [[d_size]] · 1.4: plastisch</span><span class="tag">(d.2)</span></div>
+<p class="klein">M<sub>c,Rd</sub> = W · [[t_fy2]] / 100 [kNm]; η = [[d_M]] / M<sub>c,Rd</sub>. [[d_hea_text]]</p>
+<p>[[d_vergleich]]</p>
+
+<h3>d5) Nachweis des gewählten Profils [[d_wahl]], [[t_stahl2]]</h3>
+<div class="fig">[[svg_d_qs]]</div>
+<p><b>Querschnittswerte</b> [[d_wahl]] (Schneider Bautabellen): h = [[d_h]] mm, b = [[d_b]] mm, t<sub>w</sub> = [[d_tw]] mm, t<sub>f</sub> = [[d_tf]] mm, r = [[d_r]] mm; A = [[d_A]] cm², W<sub>el,y</sub> = [[d_Wel]] cm³, W<sub>pl,y</sub> = [[d_Wpl]] cm³, G = [[d_G]] kg/m.</p>
+<p><b>1. Querschnittsklasse</b> (reine Biegung um y, N = 0):</p>
+<div class="f">Flansch: \( c_f = \dfrac{b - t_w - 2r}{2} = \dfrac{[[d_b]] - [[d_tw]] - 2\cdot [[d_r]]}{2} = [[d_cf]]\mm; \quad \dfrac{c_f}{t_f} = \dfrac{[[d_cf]]}{[[d_tf]]} = [[d_ctf]] \le 9\varepsilon = [[t_e9]] \;\Rightarrow\; \text{QK 1} \)</div>
+<div class="f">Steg: \( c_w = h - 2t_f - 2r = [[d_h]] - 2\cdot [[d_tf]] - 2\cdot [[d_r]] = [[d_cw]]\mm \)</div>
+<div class="f">\( \phantom{\text{Steg: }} \dfrac{c_w}{t_w} = \dfrac{[[d_cw]]}{[[d_tw]]} = [[d_ctw]] \le 72\varepsilon = [[t_e72]] \;\Rightarrow\; \text{QK 1} \)</div>
+<p>→ Querschnitt in <b>QK 1</b> → plastische Bemessung mit W<sub>pl,y</sub> zulässig.</p>
+<p><b>2. Biegung</b> (Feldmitte):</p>
+<div class="f">\( M_{pl,y,Rd} = \dfrac{W_{pl,y}\cdot f_y}{\gamma_{M0}} = \dfrac{[[d_Wpl]]\cdot [[t_fy2]]}{1{,}0} = [[d_Mpl_kNcm]]\kNcm = [[d_Mpl]]\kNm \)</div>
+<div class="nw">\( \eta_M = \dfrac{M_{y,Ed}}{M_{pl,y,Rd}} = \dfrac{[[d_M]]}{[[d_Mpl]]} = [[d_eta]] \le 1{,}0 \)<span class="ok"> ✓ (W<sub>pl,y</sub> = [[d_Wpl]] cm³ ≥ erf W = [[d_Werf]] cm³)</span></div>
+
+<!--PAGE: d) Nachweis Pos. 2 (Forts.) · e) Pos. 4-->
+<p><b>3. Querkraft</b> (an den Auflagern G und C):</p>
+<div class="f">\( A_{vz} = A - 2\,b\,t_f + (t_w + 2r)\,t_f = [[d_A]] - 2\cdot [[d_b_cm]]\cdot [[d_tf_cm]] + ([[d_tw_cm]] + 2\cdot [[d_r_cm]])\cdot [[d_tf_cm]] \)</div>
+<div class="f">\( \phantom{A_{vz}} = [[d_A]] - [[d_btf]] + [[d_twr]] = [[d_Avz]]\cmq \;\ge\; \eta\cdot h_w\cdot t_w = 1{,}0\cdot [[d_hw]]\cdot [[d_tw_cm]] = [[d_hwtw]]\cmq \)</div>
+<p class="klein">Maße in cm; h<sub>w</sub> = h − 2t<sub>f</sub> = [[d_h_cm]] − 2 · [[d_tf_cm]] = [[d_hw]] cm; η = 1,0 auf der sicheren Seite (DIN EN 1993-1-1, 6.2.6(3)).</p>
+<div class="f">\( V_{pl,z,Rd} = \dfrac{A_{vz}\cdot f_y}{\sqrt 3\cdot\gamma_{M0}} = \dfrac{[[d_Avz]]\cdot [[t_fy2]]}{\sqrt 3\cdot 1{,}0} = [[d_Vpl]]\kN \)</div>
+<div class="nw">\( \eta_V = \dfrac{V_{z,Ed}}{V_{pl,z,Rd}} = \dfrac{[[d_V]]}{[[d_Vpl]]} = [[d_etaV]] \le 1{,}0 \)<span class="ok"> ✓</span></div>
+<div class="f">Schubbeulen: \( \dfrac{h_w}{t_w} = \dfrac{[[d_hw_mm]]}{[[d_tw]]} = [[d_hw_tw]] \;\le\; \dfrac{72\,\varepsilon}{\eta} = \dfrac{72\cdot [[t_eps2]]}{1{,}2} = [[d_beul]] \) → kein Beulnachweis erforderlich</div>
+<p class="klein"><b>Interaktion M–V:</b> In Feldmitte (max M) ist V = 0, an den Auflagern (max V) ist M = 0; außerdem η<sub>V</sub> = [[d_etaV]] ≤ 0,5 → keine Abminderung von M<sub>pl,y,Rd</sub> (6.2.8). <b>Biegedrillknicken:</b> laut Aufgabenstellung seitlich ausreichend ausgesteift → kein Nachweis.</p>
+<p><b>4. Kontrolle: nächstkleineres Profil [[d_klein]]</b> (h = [[d_klein_h]], b = [[d_klein_b]], t<sub>w</sub> = [[d_klein_tw]], t<sub>f</sub> = [[d_klein_tf]], r = [[d_klein_r]] mm):</p>
+<div class="f">\( \dfrac{c_f}{t_f} = \dfrac{[[d_klein_cf]]}{[[d_klein_tf]]} = [[d_klein_ctf]] \le [[t_e9]]; \quad \dfrac{c_w}{t_w} = \dfrac{[[d_klein_cw]]}{[[d_klein_tw]]} = [[d_klein_ctw]] \le [[t_e72]] \;\Rightarrow\; \text{QK 1} \)</div>
+<div class="f">\( M_{pl,y,Rd} = [[d_klein_Wpl]]\cdot [[t_fy2]] = [[d_klein_kNcm]]\kNcm = [[d_klein_M]]\kNm \lt [[d_M]]\kNm \;\Rightarrow\; \eta = [[d_klein_eta]] \gt 1{,}0 \)<span class="nok"> ✗</span></div>
+<p>→ [[d_klein]] reicht nicht aus; <b>[[d_wahl]]</b> ist das mindestens erforderliche Profil der Reihe [[d_ser]].</p>
+<div class="nw">Gewählt: <span class="e2"><b>[[d_wahl]], [[t_stahl2]]</b></span> (QK 1, plastisch), η<sub>M</sub> = [[d_eta]]<span class="tag">Online 1.2: [[d_ser]] · 1.3: [[d_size]] · 1.4: plastisch</span><span class="tag">(d.2)</span></div>
 
 <h2 style="margin-top:5mm">e) Stabilitätsnachweis der Mittelstütze Pos. 4 (HEB 200, S235)</h2>
 <p>Pendelstütze, oben und unten gelenkig, h = [[t_h]] m; nur Normalkraft \(N = -B_v\), <b>zugehöriges Moment M<sub>y,d</sub> = 0</b> (e.2). Quer zur Systemebene mittig gehalten (Schnitt B–B).</p>
@@ -284,7 +338,7 @@
 <div class="f">\( z_p = -h/2 = -31{,}0\cm \) (Wind greift am äußeren, gedrückten Flansch an → destabilisierend)</div>
 <div class="f">\( \zeta = 1{,}77 \): Momentenlinie mit Maximum am Stabende (Ecke E) und Nullpunkt am Fuß, überwiegend dreiecksförmig (ψ = 0) → Tabellenwert für den dreiecksförmigen Verlauf.</div>
 <div class="f">\( M_{cr} = \zeta\,N_{cr,z}\big(\sqrt{c^2 + 0{,}25\,z_p^2} + 0{,}5\,z_p\big) = 1{,}77\cdot [[f_Ncrz]]\cdot\big(\sqrt{[[f_c2]] + 0{,}25\cdot 31{,}0^2} - 0{,}5\cdot 31{,}0\big) \)</div>
-<div class="f">\( \phantom{M_{cr}} = 1{,}77\cdot [[f_Ncrz]]\cdot ([[f_wurzel]] - 15{,}50) = \)<span class="e2">\([[f_Mcr]]\kNm\)</span><span class="tag">(f.4)</span></div>
+<div class="f">\( \phantom{M_{cr}} = 1{,}77\cdot [[f_Ncrz]]\cdot ([[f_wurzel]] - 15{,}50) = [[f_Mcr_kNcm]]\kNcm = \)<span class="e2">\([[f_Mcr]]\kNm\)</span><span class="tag">(f.4)</span></div>
 <div class="f">\( \bar\lambda_{LT} = \sqrt{\dfrac{M_{pl,y,Rk}}{M_{cr}}} = \sqrt{\dfrac{3114{,}06}{[[f_Mcr]]}} = [[f_lamb_LT]] \); gewalzt, h/b = 2,03 &gt; 2 → BDK-Linie c (α<sub>LT</sub> = 0,49), Verfahren 6.3.2.3 (λ̄<sub>LT,0</sub> = 0,4; β = 0,75):</div>
 <div class="f">\( \Phi_{LT} = 0{,}5\,[1 + 0{,}49\,([[f_lamb_LT]] - 0{,}4) + 0{,}75\cdot [[f_lamb_LT]]^2] = [[f_phi_LT]];\qquad \chi_{LT} = \dfrac{1}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - 0{,}75\,\bar\lambda_{LT}^2}} = [[f_chi_LT]] \)</div>
 <div class="f">\( M_{b,Rd} = \dfrac{\chi_{LT}\,M_{pl,y,Rk}}{\gamma_{M1}} = \dfrac{[[f_chi_LT]]\cdot 3114{,}06}{1{,}1} = [[f_Mb]]\kNm \)</div>

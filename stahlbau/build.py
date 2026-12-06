@@ -64,10 +64,16 @@ S.update(
     d_hea_text=(f"Die HEA-Profile liegen in {B.STAHL2} in QK 3 → nur elastisch (W<sub>el,y</sub>)."
                 if all(r["qk"] == 3 for r in hea) else ""),
     d_wahl=f"{w['ser']} {w['size']}", d_wahl_G=fz(w["G"], 1), d_ser=w["ser"], d_size=str(w["size"]),
-    d_b=fz(w["b"], 0), d_tw=fe(w["tw"], 2), d_r=fz(w["r"], 0), d_cf=fz(w["cf"]), d_tf=fe(w["tf"], 2),
-    d_ctf=fz(w["ctf"]), d_h=fz(w["h"], 0), d_cw=fe(w["cw"], 2), d_ctw=fz(w["ctw"], 1),
     d_klein=f"{kl['ser']} {kl['size']}",
 )
+assert w["qk"] == 1 and kl["qk"] == 1, "Text d5) setzt QK 1 fuer gewaehltes und naechstkleineres Profil voraus"
+_min = [next(r for r in R["d_rows"] if r["ser"] == s_ and r["eta"] <= 1.0) for s_ in ("IPE", "HEA", "HEB", "HEM")]
+S["d_vergleich"] = (
+    "→ Kleinste ausreichende Profile: " + ", ".join(f"{r['ser']} {r['size']} ({fz(r['G'], 1)} kg/m)" for r in _min)
+    + f". Am leichtesten und damit am wirtschaftlichsten ist <b>{w['ser']} {w['size']}</b>: Der hohe, schlanke "
+    "IPE-Querschnitt hat bei reiner Biegung um y das größte Widerstandsmoment je kg Stahl. Gewählt wird die Reihe "
+    f"{w['ser']}; mindestens erforderlich ist <b>{w['ser']} {w['size']}</b> (das nächstkleinere {kl['ser']} {kl['size']} "
+    "reicht nicht, s. d5)).")
 
 OK = '<span class="ok">✓</span>'
 
@@ -241,7 +247,9 @@ S.update(
     tab_lf=tab_lf(), tab_kf=tab_kf(), tab_d=tab_d(), tab_f_beta=tab_f_beta(), tab_f_int=tab_f_int(),
     tab_kontrolle=tab_kontrolle(), ref_block=ref_block(),
     svg_system=F.fig_system(), svg_schnitte=F.fig_schnitte(), svg_lf=svg_lf(), svg_b=F.fig_b(), svg_c=F.fig_c(),
-    svg_c_fb=F.fig_c_fb(), svg_e=F.fig_e(), svg_f_system=F.fig_f_system(), svg_f_mlinie=F.fig_f_mlinie(),
+    svg_c_fb=F.fig_c_fb(), svg_d_system=F.fig_d_system(),
+    svg_d_schnitt=F.fig_d_schnitt(dict(qd=H["d_qd"], Vd=H["d_V"], Md=H["d_M"], M4=H["d_M4"])),
+    svg_d_qs=F.fig_d_qs(), svg_e=F.fig_e(), svg_f_system=F.fig_f_system(), svg_f_mlinie=F.fig_f_mlinie(),
 )
 
 # ------------------------------------------------------------------ Vorlage fuellen
