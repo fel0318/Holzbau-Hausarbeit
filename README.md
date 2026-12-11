@@ -5,7 +5,7 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 
 ## Abgabedokument
 
-**`Hausarbeit_Holzbau_B3.pdf`** – fertiges Dokument (16 Seiten):
+**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung (14 Seiten A4):
 
 | Seite | Inhalt |
 |---|---|
@@ -17,16 +17,27 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 | 8–12 | Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Biegung η = 0,86, Schub η = 0,81, Kippen (k_crit = 1,0), Auflagerpressung η = 0,81, Durchbiegung η ≤ 0,53 |
 | 13 | Pos. 3 Stütze 2: **KVH C24 20/20 cm** – Knicken η = 0,26 (Größe aus Auflagerpressung) |
 | 14 | Zusammenfassung, Bauteilliste, Hinweise für den Architekten |
-| 15–16 | Zeichnungen (Ansicht M 1:50; Details/Querschnitte M 1:10 / 1:5) mit Plankopf |
 
-**Wichtig:** Laut Aufgabenstellung sind die Zeichnungen als **Handzeichnung** abzugeben –
-Blatt 15/16 dienen als maßstäbliche Vorlage zum Abzeichnen. Abgabe im Klarsichthefter A4.
+**`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer, M 1:50**:
+Vorderansicht, Seitenansicht und Draufsicht (Projektionsmethode 1, Blickrichtungen V und S) mit
+Achsen 1–3 / A, Bemaßung nach DIN 1356 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten
+(±0,00 / +2,60 / +3,28 / +7,28), Positionen und Querschnitten, Stahlteilen (Lagesicherung),
+Bauteilliste (1,190 m³ Holz), Allgemeinen Hinweisen für den Architekten, Legende, Maßstabsleiste und
+Plankopf nach dem Beispiel der Aufgabenstellung.
+
+**Wichtig:** Laut Aufgabenstellung ist die Zeichnung als **Handzeichnung mit Plankopf** abzugeben –
+das A3-Blatt dient als maßstäbliche Vorlage (Druck in A3 mit 100 %, nicht „an Seite anpassen“).
+Abgabe im Klarsichthefter A4: A3-Blatt an der Falzmarke (x = 210 mm) so falten, dass der Plankopf
+vorne liegt.
 
 ## Dateien
 
 - `statik/statische_berechnung.html` – Quelldokument (bearbeitbar, z. B. Name eintragen)
 - `statik/build_pdf.js` – erzeugt die PDF: `node statik/build_pdf.js` (benötigt Playwright/Chromium)
 - `statik/verifikation.py` – unabhängige Nachrechnung aller Zahlenwerte: `python3 statik/verifikation.py`
+- `zeichnung/zeichnung_a3.py` – erzeugt die A3-Zeichnung (alle Maße aus der Geometrie der Statik):
+  `python3 zeichnung/zeichnung_a3.py && node zeichnung/pdf_a3.js` – das PDF-Skript prüft zusätzlich,
+  dass sich keine Beschriftungen überdecken, keine Linie durch einen Text läuft und alles im Rahmen liegt
 
 ## Bemessungsgrundlagen (Kurzfassung)
 
