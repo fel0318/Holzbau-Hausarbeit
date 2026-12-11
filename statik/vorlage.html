@@ -1,0 +1,446 @@
+<!--PAGE: 1 Allgemeine Vorbemerkungen|–-->
+<h2>1&nbsp;&nbsp;Allgemeine Vorbemerkungen</h2>
+<h3>1.1&nbsp;&nbsp;Aufgabenstellung</h3>
+<p>Im Rahmen der Semesteraufgabe B3 („Konstruktion im Holzbau: Aufgabe 1 – Holzhaus“) ist das Tragwerk eines Holzhauses
+mit Unterzug und Stützen zu bemessen und zeichnerisch darzustellen. Auf dem Unterzug lagern die Deckenbalken der Decke
+über dem Erdgeschoss auf. Mittig auf dem Unterzug steht die Stütze&nbsp;1, die Lasten aus dem darüberliegenden Tragwerk
+(Dach) abträgt. Der Unterzug liegt beidseitig auf den Holzstützen&nbsp;2 auf.</p>
+<table class="tab">
+  <tr><th class="l" style="width:24mm">Bauteil</th><th class="l">Vorgaben der Aufgabenstellung</th><th style="width:17mm">Position</th></tr>
+  <tr><td><b>Stütze 1</b></td><td>Höhe 4,00&nbsp;m; Belastung: Eigenlast 10&nbsp;kN, Schnee 13&nbsp;kN (Standort &lt; 1000&nbsp;m&nbsp;ü.&nbsp;NN), Wind 2&nbsp;kN</td><td class="c">Pos. 1</td></tr>
+  <tr><td><b>Unterzug</b></td><td>Länge 6,50&nbsp;m; Belastung aus Stütze&nbsp;1 und aus der Decke: Eigenlast 2,5&nbsp;kN/m², Verkehrslast 2,0&nbsp;kN/m²;
+      die Decke spannt als Durchlaufträger (Zweifeldträger) mit Stützweiten von jeweils 4,00&nbsp;m</td><td class="c">Pos. 2</td></tr>
+  <tr><td><b>Stütze 2</b></td><td>Höhe 2,60&nbsp;m; Belastung aus dem darüberliegenden Tragwerk (Unterzug)</td><td class="c">Pos. 3</td></tr>
+</table>
+<p>Querschnitte und Festigkeitsklassen sind selbst zu wählen und zu bemessen. Nicht angegebene Angaben werden sinnvoll
+gewählt; sie sind in Kap.&nbsp;1.4 zusammengestellt. Die Situation wird in der Anlage (Zeichnung Blatt&nbsp;1, M&nbsp;1:50) mit
+Abmessungen, Querschnitten und den für den Architekten wichtigen Informationen dargestellt.</p>
+<div class="bild">[[sk_iso]]</div>
+<div class="bu"><b>Bild #:</b> Übersicht des Tragwerks (schematisch; Deckenbalken nur angedeutet)</div>
+<p>Bemessen werden die drei Positionen in der Reihenfolge des Lastabtrags: zuerst Pos.&nbsp;1 (Stütze&nbsp;1), deren
+Normalkraft als Einzellast auf den Unterzug wirkt, dann Pos.&nbsp;2 (Unterzug) und zuletzt Pos.&nbsp;3 (Stützen&nbsp;2), die
+die Auflagerkräfte des Unterzugs in die Fundamente weiterleiten.</p>
+
+<!--PAGE: 1 Allgemeine Vorbemerkungen|–-->
+<h3>1.2&nbsp;&nbsp;Tragwerksbeschreibung und statisches System</h3>
+<div class="bild">[[sk_system]]</div>
+<div class="bu"><b>Bild #:</b> Statisches System mit charakteristischen Lasten (Maße in m)</div>
+<ul>
+  <li><b>Pos. 1 – Stütze 1:</b> Pendelstütze (Kopf und Fuß gelenkig), Länge ℓ&nbsp;=&nbsp;4,00&nbsp;m, zentrisch belastet durch die
+      Lasten aus dem Dach. Der Stützenkopf wird durch die Dachkonstruktion horizontal gehalten.</li>
+  <li><b>Pos. 2 – Unterzug:</b> gelenkig gelagerter Einfeldträger mit der Stützweite ℓ&nbsp;=&nbsp;6,50&nbsp;m (Achsabstand der
+      Stützen&nbsp;2). Belastung: Gleichstreckenlast aus der Decke und Eigenlast sowie mittige Einzellast aus Stütze&nbsp;1.</li>
+  <li><b>Pos. 3 – Stützen 2:</b> zwei gleiche Pendelstützen (ℓ&nbsp;=&nbsp;2,60&nbsp;m), belastet durch die Auflagerkräfte des
+      Unterzugs. Die Fußpunkte stehen gelenkig auf den Fundamenten.</li>
+</ul>
+<p>Alle Anschlüsse werden gelenkig ausgebildet. Die horizontale Aussteifung des Gebäudes (Decken- und Dachscheibe,
+Wände) ist nicht Gegenstand dieser Aufgabe; die Stützenköpfe und der Unterzug gelten als horizontal unverschieblich gehalten.</p>
+<h3>1.3&nbsp;&nbsp;Lastabtrag</h3>
+<div class="bild">[[sk_lastabtrag]]</div>
+<div class="bu"><b>Bild #:</b> Lastabtrag vom Dach und von der Decke bis in die Fundamente</div>
+<p>Die Deckenbalken tragen die Deckenlasten als Zweifeldträger auf den Unterzug (Mittelauflager B) und auf die
+Auflager&nbsp;A und&nbsp;C (Wände) ab. Der Unterzug erhält zusätzlich die Normalkraft der Stütze&nbsp;1 und gibt alle Lasten über
+die Stützen&nbsp;2 an die Fundamente weiter.</p>
+
+<!--PAGE: 1 Allgemeine Vorbemerkungen|–-->
+<h3>1.4&nbsp;&nbsp;Annahmen und gewählte Werte</h3>
+<p>Für die in der Aufgabenstellung nicht angegebenen Werte werden folgende Annahmen getroffen:</p>
+<table class="tab kl">
+  <tr><th class="l" style="width:40mm">Thema</th><th class="l">Annahme / Begründung</th></tr>
+  <tr><td>Nutzungsklasse</td><td><b>NKL&nbsp;1</b> – alle Bauteile liegen im beheizten Innenraum des Wohnhauses.</td></tr>
+  <tr><td>Verkehrslast der Decke</td><td>Nutzlast <b>Kategorie&nbsp;A</b> (Wohn- und Aufenthaltsräume): KLED „mittel“, ψ<sub>0</sub>&nbsp;=&nbsp;0,7, ψ<sub>2</sub>&nbsp;=&nbsp;0,3.</td></tr>
+  <tr><td>Schneelast</td><td>Standort unter 1000&nbsp;m&nbsp;ü.&nbsp;NN: KLED „kurz“, ψ<sub>0</sub>&nbsp;=&nbsp;0,5, ψ<sub>2</sub>&nbsp;=&nbsp;0.</td></tr>
+  <tr><td>Windlast</td><td>Die angegebenen 2&nbsp;kN werden als drückende (vertikale) Last angesetzt: KLED „kurz/sehr kurz“,
+      ψ<sub>0</sub>&nbsp;=&nbsp;0,6, ψ<sub>2</sub>&nbsp;=&nbsp;0. Abhebende Windwirkung entlastet und ist nicht maßgebend.</td></tr>
+  <tr><td>Baustoffe</td><td>Stützen 1 und 2: Konstruktionsvollholz <b>KVH C24</b> (DIN EN 338); Unterzug: Brettschichtholz
+      <b>BSH GL24h</b> (DIN EN 14080), da Vollholz in der erforderlichen Höhe nicht erhältlich ist.</td></tr>
+  <tr><td>Eigenlast Holz</td><td>Wichte γ&nbsp;=&nbsp;4,2&nbsp;kN/m³ (C24 nach DIN EN 1991-1-1, Tab.&nbsp;A.3; für GL24h auf der sicheren Seite).</td></tr>
+  <tr><td>Deckenbalken</td><td>Achsabstand <b>e&nbsp;=&nbsp;62,5&nbsp;cm</b>, b/h&nbsp;=&nbsp;10/20&nbsp;cm (Bemessung in der Deckenstatik, nicht Teil
+      dieser Aufgabe). Wegen des geringen Abstands werden die Balkenlasten als Gleichstreckenlast auf den Unterzug angesetzt.</td></tr>
+  <tr><td>Lagerung</td><td>Stützen 1 und 2 als Pendelstützen (Eulerfall&nbsp;2, β&nbsp;=&nbsp;1,0); Unterzug als Einfeldträger.</td></tr>
+  <tr><td>Auflager Unterzug</td><td>Volle Auflagerung auf Stütze&nbsp;2 (20&nbsp;×&nbsp;20&nbsp;cm) mit <b>5&nbsp;cm Überstand</b> über die
+      Außenkante der Stütze → Gesamtlänge des Unterzugs 6,50&nbsp;+&nbsp;2&nbsp;×&nbsp;0,10&nbsp;+&nbsp;2&nbsp;×&nbsp;0,05&nbsp;=&nbsp;<b>6,80&nbsp;m</b>.</td></tr>
+  <tr><td>Höhen</td><td>±0,00 = OK Fußboden = Fußpunkt der Stützen&nbsp;2; UK Unterzug +2,60; OK Unterzug +3,28; OK Stütze&nbsp;1 +7,28.</td></tr>
+  <tr><td>Überhöhung</td><td>Keine Überhöhung des Unterzugs (w<sub>c</sub>&nbsp;=&nbsp;0).</td></tr>
+  <tr><td>Brandschutz</td><td>Keine Anforderungen angegeben → kein Nachweis nach DIN EN 1995-1-2.</td></tr>
+</table>
+<h3>1.5&nbsp;&nbsp;Normen und Unterlagen</h3>
+<ul>
+  <li>DIN EN 1990 mit NA – Grundlagen der Tragwerksplanung (Teilsicherheits- und Kombinationsbeiwerte)</li>
+  <li>DIN EN 1991-1-1 mit NA – Einwirkungen auf Tragwerke: Wichten, Eigengewicht, Nutzlasten im Hochbau</li>
+  <li>DIN EN 1995-1-1 mit NA (Eurocode 5) – Bemessung und Konstruktion von Holzbauten</li>
+  <li>DIN EN 338 (Bauholz) und DIN EN 14080 (Brettschichtholz) – Festigkeitsklassen</li>
+  <li>DIN 68800 – Holzschutz</li>
+  <li>Aufgabenstellung „Semesteraufgabe B3“, Vorlesung Holzbau, Prof. Dr.-Ing. J. Schmidt, TH Nürnberg</li>
+  <li>Formelsammlung und Tabellen zur Vorlesung F6.1 Grundlagen Holzbau (TH Nürnberg): Materialkennwerte, k<sub>mod</sub>,
+      Knickbeiwerte k<sub>c</sub> (Folie 121), Kippbeiwerte k<sub>crit</sub> (Folie 131), wirksame Kipplängen (Tabelle 6-1)</li>
+</ul>
+
+<!--PAGE: 1 Allgemeine Vorbemerkungen|–-->
+<h3>1.6&nbsp;&nbsp;Baustoffe und Materialkennwerte</h3>
+<p>Charakteristische Kennwerte nach DIN EN 338 und DIN EN 14080 (Werte der Formelsammlung):</p>
+<table class="tab">
+  <tr><th class="l">Kennwert</th><th>Symbol</th><th>KVH C24</th><th>BSH GL24h</th><th>Einheit</th></tr>
+  <tr><td>Biegefestigkeit</td><td class="c">\(f_{\mathrm{m,k}}\)</td><td class="c">24</td><td class="c">24</td><td class="c">N/mm²</td></tr>
+  <tr><td>Zugfestigkeit parallel / rechtwinklig zur Faser</td><td class="c">\(f_{\mathrm{t,0,k}}\) / \(f_{\mathrm{t,90,k}}\)</td><td class="c">14 / 0,4</td><td class="c">19,2 / 0,5</td><td class="c">N/mm²</td></tr>
+  <tr><td>Druckfestigkeit parallel zur Faser</td><td class="c">\(f_{\mathrm{c,0,k}}\)</td><td class="c">21</td><td class="c">24</td><td class="c">N/mm²</td></tr>
+  <tr><td>Druckfestigkeit rechtwinklig zur Faser</td><td class="c">\(f_{\mathrm{c,90,k}}\)</td><td class="c">2,5</td><td class="c">2,5</td><td class="c">N/mm²</td></tr>
+  <tr><td>Schubfestigkeit</td><td class="c">\(f_{\mathrm{v,k}}\)</td><td class="c">4,0</td><td class="c">3,5</td><td class="c">N/mm²</td></tr>
+  <tr><td>Rissbeiwert (\(k_{\mathrm{cr}} = 2{,}0/f_{\mathrm{v,k}}\) bzw. \(2{,}5/f_{\mathrm{v,k}}\))</td><td class="c">\(k_{\mathrm{cr}}\)</td><td class="c">0,5</td><td class="c">0,714</td><td class="c">–</td></tr>
+  <tr><td>Elastizitätsmodul parallel zur Faser (Mittelwert)</td><td class="c">\(E_{0,\mathrm{mean}}\)</td><td class="c">11&#8239;000</td><td class="c">11&#8239;500</td><td class="c">N/mm²</td></tr>
+  <tr><td>Elastizitätsmodul rechtwinklig zur Faser</td><td class="c">\(E_{90,\mathrm{mean}}\)</td><td class="c">370</td><td class="c">300</td><td class="c">N/mm²</td></tr>
+  <tr><td>Schubmodul (Mittelwert)</td><td class="c">\(G_{\mathrm{mean}}\)</td><td class="c">690</td><td class="c">650</td><td class="c">N/mm²</td></tr>
+  <tr><td>Rohdichte charakteristisch / Mittelwert</td><td class="c">\(\rho_{\mathrm{k}}\) / \(\rho_{\mathrm{mean}}\)</td><td class="c">350 / 420</td><td class="c">385 / 420</td><td class="c">kg/m³</td></tr>
+</table>
+<h3>1.7&nbsp;&nbsp;Teilsicherheits- und Kombinationsbeiwerte</h3>
+<div class="zwei">
+<div><table class="tab">
+  <tr><th class="l">Teilsicherheitsbeiwert</th><th>Symbol</th><th>Wert</th></tr>
+  <tr><td>ständige Einwirkungen (ungünstig)</td><td class="c">\(\gG\)</td><td class="c">1,35</td></tr>
+  <tr><td>veränderliche Einwirkungen</td><td class="c">\(\gQ\)</td><td class="c">1,50</td></tr>
+  <tr><td>Baustoff Holz (VH, BSH)</td><td class="c">\(\gM\)</td><td class="c">1,30</td></tr>
+</table></div>
+<div><table class="tab">
+  <tr><th class="l">Einwirkung</th><th>KLED</th><th>\(\psi_0\)</th><th>\(\psi_2\)</th></tr>
+  <tr><td>Eigenlast G</td><td class="c">ständig</td><td class="c">–</td><td class="c">–</td></tr>
+  <tr><td>Nutzlast Kat. A, Q</td><td class="c">mittel</td><td class="c">0,7</td><td class="c">0,3</td></tr>
+  <tr><td>Schnee (&lt; 1000 m), S</td><td class="c">kurz</td><td class="c">0,5</td><td class="c">0</td></tr>
+  <tr><td>Wind, W</td><td class="c">kurz/sehr kurz</td><td class="c">0,6</td><td class="c">0</td></tr>
+</table></div>
+</div>
+<p>Bemessungswert der Einwirkungen (Grundkombination, DIN EN 1990 Gl. 6.10):</p>
+\[ E_{\mathrm{d}} = \gG \cdot G_{\mathrm{k}} + \gQ \cdot Q_{\mathrm{k,1}} + \sum_{i>1} \psi_{0,i} \cdot \gQ \cdot Q_{\mathrm{k},i} \]
+<h3>1.8&nbsp;&nbsp;Modifikationsbeiwerte und Bemessungswerte der Festigkeit</h3>
+<table class="tab">
+  <tr><th class="l">KLED (Klasse der Lasteinwirkungsdauer)</th><th>ständig</th><th>lang</th><th>mittel</th><th>kurz</th><th>kurz/sehr kurz</th></tr>
+  <tr><td>\(\kmod\) für VH und BSH, NKL 1</td><td class="c">0,60</td><td class="c">0,70</td><td class="c">0,80</td><td class="c">0,90</td><td class="c">1,00</td></tr>
+</table>
+<p>Bemessungswert einer Festigkeit: \( f_{\mathrm{d}} = \dfrac{\kmod}{\gM} \cdot f_{\mathrm{k}} \). In einer Kombination
+mehrerer Einwirkungen gilt \(\kmod\) der Einwirkung mit der <b>kürzesten</b> Lasteinwirkungsdauer. Da \(\kmod\) die
+Festigkeit verändert, ist die Kombination mit dem <b>größten Verhältnis \(E_{\mathrm{d}}/\kmod\)</b> maßgebend.
+Verformungsbeiwert für das Kriechen: \(\kdef = 0{,}6\) (VH und BSH, NKL&nbsp;1).</p>
+<p class="klein">Alle Zahlenwerte sind Werte einer Handrechnung: Zwischenergebnisse werden gerundet notiert und mit dem
+notierten Wert weitergerechnet; so lässt sich jede Zeile mit dem Taschenrechner nachvollziehen.</p>
+
+<!--PAGE: 2 Lastannahmen|–-->
+<h2>2&nbsp;&nbsp;Lastannahmen</h2>
+<h3>2.1&nbsp;&nbsp;Flächenlasten der Decke</h3>
+<table class="tab schmal">
+  <tr><th class="l">Einwirkung (lt. Aufgabenstellung)</th><th>charakteristischer Wert</th><th>KLED</th></tr>
+  <tr><td>Eigenlast der Decke \(g_{\mathrm{k}}\)</td><td class="c">2,50 kN/m²</td><td class="c">ständig</td></tr>
+  <tr><td>Verkehrslast (Nutzlast Kat. A) \(q_{\mathrm{k}}\)</td><td class="c">2,00 kN/m²</td><td class="c">mittel</td></tr>
+</table>
+<h3>2.2&nbsp;&nbsp;Lastweiterleitung der Decke auf den Unterzug</h3>
+<p>Die Deckenbalken spannen als <b>Zweifeldträger</b> mit zwei gleichen Stützweiten ℓ&nbsp;=&nbsp;4,00&nbsp;m quer zum Unterzug.
+Der Unterzug bildet das <b>Mittelauflager&nbsp;B</b>. Für den Zweifeldträger unter Gleichstreckenlast \(w\) gilt
+(Durchlaufwirkung, Tabellenwerte):</p>
+<div class="bild">[[sk_zweifeld]]</div>
+<div class="bu"><b>Bild #:</b> Decke als Zweifeldträger – Auflagerkräfte unter Gleichstreckenlast</div>
+\[ A = C = 0{,}375 \cdot w \cdot \ell \qquad\quad B = 1{,}25 \cdot w \cdot \ell \]
+<p>Die größte Mittelauflagerkraft entsteht bei Belastung beider Felder; dies gilt auch für die Nutzlast. Je Meter
+Unterzug ergibt sich damit die <b>Einzugsbreite</b> (Lasteinzugsfläche, Bild unten):</p>
+\[ b_{\mathrm{E}} = 1{,}25 \cdot \ell = 1{,}25 \cdot 4{,}00\m = [[eUZ]]\m \]
+<p class="klein">Die Einzugsbreite ist um 25&nbsp;% größer als bei einer Lastaufteilung nach halben Stützweiten
+(2&nbsp;×&nbsp;2,00&nbsp;m&nbsp;=&nbsp;4,00&nbsp;m), weil die Durchlaufwirkung das Mittelauflager stärker belastet.</p>
+<div class="bild">[[sk_einzug]]</div>
+<div class="bu"><b>Bild #:</b> Grundriss mit Lasteinzugsfläche des Unterzugs (Maße in m)</div>
+
+<!--PAGE: 2 Lastannahmen|–-->
+<h3>2.3&nbsp;&nbsp;Linienlasten aus der Decke auf den Unterzug</h3>
+\[ g_{\mathrm{1,k}} = 2{,}50\kNqm \cdot [[eUZ]]\m = [[g1]]\kNpm \qquad \text{(ständig)} \]
+\[ q_{\mathrm{k}} = 2{,}00\kNqm \cdot [[eUZ]]\m = [[q]]\kNpm \qquad \text{(Nutzlast Kat. A, mittel)} \]
+<h3>2.4&nbsp;&nbsp;Eigenlasten der Bauteile</h3>
+<p>Die Eigenlasten werden mit den in Kap.&nbsp;3 bis 5 gewählten Querschnitten ermittelt (iterativ überprüft):</p>
+<div class="f">
+<p><b>Unterzug</b> GL24h 20/68: \( g_{\mathrm{2,k}} = 0{,}20 \cdot 0{,}68 \cdot 4{,}2 = [[g2_roh]]\kNpm \);
+mit den Trägerüberständen (Länge 6,80&nbsp;m statt 6,50&nbsp;m): \( [[g2_roh]] \cdot \tfrac{6{,}80}{6{,}50} = [[g2_ue]]\kNpm \)
+→ angesetzt <b>\( g_{\mathrm{2,k}} = [[g2]]\kNpm \)</b></p>
+<p><b>Stütze 1</b> C24 12/12: \( 0{,}12 \cdot 0{,}12 \cdot 4{,}00 \cdot 4{,}2 = [[eg_st1]]\kN \) → angesetzt <b>\([[eg_st1_a]]\kN\)</b></p>
+<p><b>Stütze 2</b> C24 20/20: \( 0{,}20 \cdot 0{,}20 \cdot 2{,}60 \cdot 4{,}2 = [[eg_st2]]\kN \) → angesetzt <b>\([[eg_st2_a]]\kN\)</b></p>
+</div>
+<p>Ständige Linienlast auf den Unterzug:</p>
+\[ g_{\mathrm{k}} = g_{\mathrm{1,k}} + g_{\mathrm{2,k}} = [[g1]] + [[g2]] = [[g]]\kNpm \]
+<h3>2.5&nbsp;&nbsp;Lasten aus dem Dach auf Stütze 1</h3>
+<p>Laut Aufgabenstellung wirken am Kopf der Stütze&nbsp;1: Eigenlast 10,0&nbsp;kN, Schnee 13,0&nbsp;kN und Wind 2,0&nbsp;kN.
+Mit der Eigenlast der Stütze ergibt sich am Stützenfuß (= Einzellast auf den Unterzug):</p>
+\[ G_{\mathrm{k}} = 10{,}00 + [[eg_st1_a]] = [[G1]]\kN \qquad S_{\mathrm{k}} = [[S1]]\kN \qquad W_{\mathrm{k}} = [[W1]]\kN \]
+<h3>2.6&nbsp;&nbsp;Zusammenstellung der charakteristischen Lasten</h3>
+[[tab_lastzus]]
+<p class="klein">Die Lasten auf Pos.&nbsp;3 sind die Auflagerkräfte des Unterzugs (Kap.&nbsp;4.2) zuzüglich der Eigenlast der
+Stütze&nbsp;2. Wegen der Symmetrie erhalten beide Stützen&nbsp;2 dieselben Lasten.</p>
+
+<!--PAGE: 3 Pos. 1 – Stütze 1|Pos. 1-->
+<h2 class="pos">3&nbsp;&nbsp;Pos. 1 – Stütze 1 (KVH C24, ℓ = 4,00 m)</h2>
+<h3>3.1&nbsp;&nbsp;System und Belastung</h3>
+<div class="bild">[[sk_pos1]]</div>
+<div class="bu"><b>Bild #:</b> Pos. 1 – System, Knickfigur und Querschnitt</div>
+<p>Die Stütze ist oben durch die Dachkonstruktion und unten durch den Unterzug horizontal gehalten und an beiden
+Enden gelenkig angeschlossen (Eulerfall&nbsp;2). Sie erhält eine zentrische Druckkraft aus
+\(G_{\mathrm{k}} = [[G1]]\kN\), \(S_{\mathrm{k}} = [[S1]]\kN\) und \(W_{\mathrm{k}} = [[W1]]\kN\).</p>
+<h3>3.2&nbsp;&nbsp;Maßgebende Lastkombination</h3>
+<p>Bemessungsanteile der einzelnen Einwirkungen (als Leiteinwirkung bzw. als Begleiteinwirkung mit \(\psi_0\)):</p>
+[[tab_p1_ant]]
+[[tab_p1_lk]]
+<p>Maßgebend ist <b>LF&nbsp;2 (G&nbsp;+&nbsp;S)</b> mit dem größten Wert \(E_{\mathrm{d}}/\kmod\):</p>
+\[ \Nd = 1{,}35 \cdot [[G1]] + 1{,}5 \cdot [[S1]] = [[p1_Nd]]\kN \qquad \kmod = [[p1_kmod]] \;\text{(kurz)} \]
+
+<!--PAGE: 3 Pos. 1 – Stütze 1|Pos. 1-->
+<h3>3.3&nbsp;&nbsp;Querschnittswahl</h3>
+<p>Für das Knicken um beide Achsen ist ein <b>quadratischer Querschnitt</b> günstig. Bemessungswert der Druckfestigkeit (LF&nbsp;2):</p>
+\[ \fcd = \frac{\kmod}{\gM} \cdot \fck = \frac{[[p1_kmod]]}{1{,}3} \cdot 21 = [[p1_fc0d]]\Nmmq \]
+<p><b>Kontrolle KVH 10/10</b> (nächstkleinere Abmessung): \(i = 0{,}289 \cdot 10 = [[p1v_i]]\cm\);
+\(\lambda = 400/[[p1v_i]] = [[p1v_lam]]\) → \(\kc = [[p1v_kc]]\) (Tabelle, zwischen λ&nbsp;=&nbsp;[[p1v_kc_a]] und [[p1v_kc_b]]);
+\(\sigcd = [[p1_Nd]]/100 \cdot 10 = [[p1v_sig]]\Nmmq\)</p>
+\[ \frac{\sigcd}{\kc \cdot \fcd} = \frac{[[p1v_sig]]}{[[p1v_kc]] \cdot [[p1_fc0d]]} = \frac{[[p1v_sig]]}{[[p1v_kcf]]} = [[p1v_eta]] > 1{,}0 \;\;\Rightarrow\;\; \text{nicht ausreichend} \]
+<p><b>Gewählt: KVH C24, b/h = 12/12 cm</b></p>
+\[ A = 12 \cdot 12 = [[p1_A]]\cmq \qquad i_y = i_z = 0{,}289 \cdot h = 0{,}289 \cdot 12 = [[p1_i]]\cm \]
+<h3>3.4&nbsp;&nbsp;Knicknachweis (GZT)</h3>
+<p class="schritt"><span class="nr">1.</span>Knicklänge (Eulerfall 2, β = 1,0)</p>
+\[ \lef = \beta \cdot \ell = 1{,}0 \cdot 400 = 400\cm \qquad \text{(für beide Achsen gleich)} \]
+<p class="schritt"><span class="nr">2.</span>Schlankheitsgrad</p>
+\[ \lambda = \frac{\lef}{i} = \frac{400}{[[p1_i]]} = [[p1_lam]] \]
+<p class="schritt"><span class="nr">3.</span>Knickbeiwert aus der Tabelle (C24, Folie 121), linear interpoliert</p>
+\[ \lambda = [[p1_kc_a]] \to \kc = [[p1_kc_ka]] \qquad \lambda = [[p1_kc_b]] \to \kc = [[p1_kc_kb]] \qquad\Rightarrow\qquad \kc = [[p1_kc]] \]
+<p class="schritt"><span class="nr">4.</span>Knickspannungsnachweis</p>
+\[ \sigcd = \frac{\Nd}{A} \cdot 10 = \frac{[[p1_Nd]]}{[[p1_A]]} \cdot 10 = [[p1_sig]]\Nmmq \]
+<div class="nw">\( \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p1_sig]]}{[[p1_kc]] \cdot [[p1_fc0d]]} = \dfrac{[[p1_sig]]}{[[p1_kcf]]} = [[p1_eta]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<p class="klein">Kontrolle LF&nbsp;4 (G&nbsp;+&nbsp;S&nbsp;+&nbsp;0,6·W, \(\kmod = 1{,}0\)): \(\sigcd = [[p1_N4]]/[[p1_A]] \cdot 10 = [[p1_sig4]]\Nmmq\),
+\(\fcd = [[p1_fc0d4]]\Nmmq\) → \(\eta = [[p1_sig4]]/([[p1_kc]] \cdot [[p1_fc0d4]]) = [[p1_sig4]]/[[p1_kcf4]] = [[p1_eta4]] < [[p1_eta]]\);
+LF&nbsp;2 bleibt maßgebend. Der reine Druck ohne Knicken ist mit \(\eta = [[p1_sig]]/[[p1_fc0d]] = [[p1_eta_d]]\)
+gering ausgenutzt – <b>das Knicken ist bemessungsmaßgebend</b>.</p>
+<div class="erg"><b class="t">Ergebnis Pos. 1:</b> Stütze 1 – <b>KVH C24, b/h = 12/12 cm</b>, ℓ = 4,00 m; Knicknachweis η = [[p1_eta]].
+Kopf und Fuß gelenkig mit konstruktiver Lagesicherung (verzinkte Stahlwinkel); die Normalkraft wird über
+Kontakt in den Unterzug eingeleitet (Querdrucknachweis in Kap.&nbsp;4.9).</div>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h2 class="pos">4&nbsp;&nbsp;Pos. 2 – Unterzug (BSH GL24h, ℓ = 6,50 m)</h2>
+<h3>4.1&nbsp;&nbsp;System und Belastung</h3>
+<div class="bild">[[sk_pos2_last]]</div>
+<div class="bu"><b>Bild #:</b> Pos. 2 – Einfeldträger mit charakteristischen Lasten (Maße in m)</div>
+<table class="tab">
+  <tr><th class="l">Einwirkung</th><th>Wert</th><th>KLED</th><th>\(\psi_0\)</th><th>\(\psi_2\)</th></tr>
+  <tr><td>Streckenlast ständig \(g_{\mathrm{k}}\) (Decke [[g1]] + Eigenlast [[g2]])</td><td class="c">[[g]] kN/m</td><td class="c">ständig</td><td class="c">–</td><td class="c">–</td></tr>
+  <tr><td>Streckenlast Nutzlast \(q_{\mathrm{k}}\) (Kat. A)</td><td class="c">[[q]] kN/m</td><td class="c">mittel</td><td class="c">0,7</td><td class="c">0,3</td></tr>
+  <tr><td>Einzellast in Feldmitte \(G_{\mathrm{k}}\) (aus Stütze 1)</td><td class="c">[[G1]] kN</td><td class="c">ständig</td><td class="c">–</td><td class="c">–</td></tr>
+  <tr><td>Einzellast in Feldmitte \(S_{\mathrm{k}}\) (Schnee)</td><td class="c">[[S1]] kN</td><td class="c">kurz</td><td class="c">0,5</td><td class="c">0</td></tr>
+  <tr><td>Einzellast in Feldmitte \(W_{\mathrm{k}}\) (Wind)</td><td class="c">[[W1]] kN</td><td class="c">kurz/sehr kurz</td><td class="c">0,6</td><td class="c">0</td></tr>
+</table>
+<h3>4.2&nbsp;&nbsp;Charakteristische Schnittgrößen</h3>
+<p>Das größte Moment der Streckenlast und das der mittigen Einzellast treten beide in Feldmitte auf und werden addiert;
+die größte Querkraft tritt am Auflager auf (= Auflagerkraft):</p>
+\[ M = \frac{w \cdot \ell^2}{8} + \frac{P \cdot \ell}{4} \qquad V = A = \frac{w \cdot \ell + P}{2} \qquad
+   \text{mit}\;\; \frac{\ell^2}{8} = [[l2_8]]\,\mathrm{m^2}, \;\; \frac{\ell}{4} = [[l_4]]\m, \;\; \frac{\ell}{2} = [[l_2]]\m \]
+[[tab_p2_mk]]
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h3>4.3&nbsp;&nbsp;Maßgebende Lastkombination</h3>
+<p>Bemessungsanteile der Einwirkungen für Moment und Querkraft (\(\gG = 1{,}35\), \(\gQ = 1{,}5\)):</p>
+[[tab_p2_ant]]
+<p>Die Kombinationen werden nach Kap.&nbsp;1.7 gebildet; \(\kmod\) richtet sich jeweils nach der Einwirkung mit der
+kürzesten Lasteinwirkungsdauer. Maßgebend ist das größte Verhältnis \(E_{\mathrm{d}}/\kmod\):</p>
+[[tab_p2_lk]]
+<p>Maßgebend ist für Moment und Querkraft <b>LF&nbsp;2 (G&nbsp;+&nbsp;Q)</b>:</p>
+\[ \Md = 1{,}35 \cdot [[MGk]] + 1{,}5 \cdot [[MQk]] = [[p2_Md]]\kNm \qquad \Vd = 1{,}35 \cdot [[VGk]] + 1{,}5 \cdot [[VQk]] = [[p2_Vd]]\kN \qquad \kmod = [[p2_kmod]] \]
+<p class="klein">Kombinationen mit Schnee und Wind ergeben zwar größere Schnittgrößen (z.&nbsp;B. LF&nbsp;7 mit
+\(\Md = [[p2_Md7]]\kNm\)). Wegen der kürzeren Lasteinwirkungsdauer ist dort aber auch \(\kmod\) und damit die
+Festigkeit größer, sodass die Ausnutzung kleiner bleibt als bei LF&nbsp;2.</p>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h3>4.4&nbsp;&nbsp;Bemessungsschnittgrößen (LF 2)</h3>
+<p>Bemessungslasten für LF&nbsp;2 (Streckenlast und Einzellast in Feldmitte):</p>
+\[ q_{\mathrm{d}} = 1{,}35 \cdot [[g]] + 1{,}5 \cdot [[q]] = [[p2_qd]]\kNpm \qquad P_{\mathrm{d}} = 1{,}35 \cdot [[G1]] = [[p2_Pd]]\kN \]
+<p class="klein">Kontrolle der Schnittgrößen aus Kap.&nbsp;4.3 mit den Bemessungslasten (Unterschiede nur aus Rundung):</p>
+\[ \Md = \frac{q_{\mathrm{d}} \cdot \ell^2}{8} + \frac{P_{\mathrm{d}} \cdot \ell}{4} = [[p2_qd]] \cdot [[l2_8]] + [[p2_Pd]] \cdot [[l_4]] = [[p2_Md_k]]\kNm \approx [[p2_Md]]\kNm \]
+\[ \Vd = \frac{q_{\mathrm{d}} \cdot \ell + P_{\mathrm{d}}}{2} = \frac{[[p2_qd]] \cdot 6{,}50 + [[p2_Pd]]}{2} = [[p2_Vd_k]]\kN \approx [[p2_Vd]]\kN \]
+<div class="bild">[[sk_pos2_mv]]</div>
+<div class="bu"><b>Bild #:</b> Momenten- und Querkraftverlauf für LF 2 (Bemessungswerte)</div>
+<h3>4.5&nbsp;&nbsp;Querschnittswahl</h3>
+<p class="schritt">Vordimensionierung</p>
+\[ \fmd = \frac{\kmod}{\gM} \cdot \fmk = \frac{[[p2_kmod]]}{1{,}3} \cdot 24 = [[p2_fmd]]\Nmmq \qquad
+   \mathrm{erf}\,W = \frac{\Md}{\fmd} \cdot 1000 = \frac{[[p2_Md]]}{[[p2_fmd]]} \cdot 1000 = [[p2_erfW]]\cmk \]
+\[ b = 20\cm: \quad \mathrm{erf}\,h = \sqrt{\frac{6 \cdot \mathrm{erf}\,W}{b}} = \sqrt{\frac{6 \cdot [[p2_erfW]]}{20}} = [[p2_erfh]]\cm
+   \qquad \text{(Faustwert}\;\; h \approx \ell/10 = [[p2_hfaust]]\cm) \]
+<p><b>Gewählt: BSH GL24h, b/h = 20/68 cm</b> (17 Lamellen à 40&nbsp;mm). Die Höhe wird mit Reserve über die erforderliche
+Höhe hinaus gewählt; sie ist ein Vielfaches der Lamellendicke. Die Breite von 20&nbsp;cm ermöglicht die volle Auflagerung
+auf den Stützen&nbsp;2 (Kap.&nbsp;4.9).</p>
+\[ A = 20 \cdot 68 = [[p2_A]]\cmq \qquad W_y = \frac{b \cdot h^2}{6} = \frac{20 \cdot 68^2}{6} = [[p2_W]]\cmk \qquad
+   I_y = \frac{b \cdot h^3}{12} = \frac{20 \cdot 68^3}{12} = [[p2_I]]\cmv \]
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<div class="bild">[[sk_pos2_qs]]</div>
+<div class="bu"><b>Bild #:</b> Querschnitt des Unterzugs mit Biege- und Schubspannungen (LF 2, Maße in cm)</div>
+<h3>4.6&nbsp;&nbsp;Biegenachweis (GZT)</h3>
+<p>Der Höhenbeiwert darf bei BSH nur für \(h \le 600\) mm angesetzt werden; hier ist \(h = 680\) mm → \(\kh = 1{,}0\).</p>
+\[ \sigmd = \frac{\Md}{W_y} \cdot 1000 = \frac{[[p2_Md]]}{[[p2_W]]} \cdot 1000 = [[p2_sig]]\Nmmq \]
+<div class="nw">\( \dfrac{\sigmd}{\kh \cdot \fmd} = \dfrac{[[p2_sig]]}{1{,}0 \cdot [[p2_fmd]]} = [[p2_eta_m]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<h3>4.7&nbsp;&nbsp;Schubnachweis (GZT)</h3>
+<p>Größte Querkraft am Auflager \(\Vd = [[p2_Vd]]\kN\) (auf der sicheren Seite ohne Abminderung von Lasten in Auflagernähe).
+Für den Rechteckquerschnitt gilt mit dem Rissbeiwert \(\kcr = 0{,}714\) (BSH):</p>
+\[ \fvd = \frac{\kmod}{\gM} \cdot \fvk = \frac{[[p2_kmod]]}{1{,}3} \cdot 3{,}5 = [[p2_fvd]]\Nmmq \]
+\[ \taud = 1{,}5 \cdot \frac{\Vd}{\kcr \cdot A} \cdot 10 = \frac{1{,}5 \cdot [[p2_Vd]]}{0{,}714 \cdot [[p2_A]]} \cdot 10
+   = \frac{[[p2_15V]]}{[[p2_kcrA]]} \cdot 10 = [[p2_tau]]\Nmmq \]
+<div class="nw">\( \dfrac{\taud}{\fvd} = \dfrac{[[p2_tau]]}{[[p2_fvd]]} = [[p2_eta_v]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h3>4.8&nbsp;&nbsp;Kippnachweis (GZT)</h3>
+<p>Der gedrückte Obergurt des Unterzugs wird durch die aufliegenden <b>Deckenbalken im Abstand e = 62,5 cm</b> seitlich
+gehalten. Dazu werden die Deckenbalken an jedem Kreuzungspunkt zug- und druckfest an den Unterzug angeschlossen
+(z.&nbsp;B. Winkelverbinder). An den Auflagern ist der Träger gabelgelagert (Anschluss an Stütze&nbsp;2).</p>
+<div class="bild">[[sk_pos2_kipp]]</div>
+<div class="bu"><b>Bild #:</b> Seitliche Halterung durch die Deckenbalken und Kippverformung des Querschnitts</div>
+<p class="schritt"><span class="nr">1.</span>Wirksame Kipplänge (Tabelle 6-1, Fall 1b: seitliche Halterungen im Abstand e)</p>
+<p>Die Last greift am gedrückten Rand (Oberseite) an → Zuschlag \(+\,2 \cdot h\):</p>
+\[ \lef = 1{,}0 \cdot e + 2 \cdot h = 1{,}0 \cdot 62{,}5 + 2 \cdot 68 = [[p2_lef1]]\cm \]
+<p class="schritt"><span class="nr">2.</span>Kennwert (Einheiten in mm)</p>
+\[ \frac{\lef \cdot h}{b^2} = \frac{1985 \cdot 680}{200^2} = [[p2_kipp1]] \le 100 \]
+<p class="schritt"><span class="nr">3.</span>Kippbeiwert aus der Tabelle (GL24h, Folie 131): \(\lef \cdot h/b^2 \le 100\) → <b>\(\kcrit = 1{,}0\)</b></p>
+<p class="klein">Kontrolle ohne Ansatz der Deckenbalken (Fall 2, Gleichstreckenlast, Last oben):
+\(\lef = 0{,}9 \cdot \ell + 2 \cdot h = 0{,}9 \cdot 650 + 2 \cdot 68 = [[p2_lef2]]\cm\);
+\(\lef \cdot h/b^2 = 7210 \cdot 680/200^2 = [[p2_kipp2]]\) → nach Tabelle ebenfalls \(\kcrit = 1{,}0\) (GL24h bis 180).
+Der Unterzug ist mit h/b&nbsp;=&nbsp;[[p2_hb]] auch ohne Halterung kippsicher.</p>
+<p class="schritt"><span class="nr">4.</span>Kippspannungsnachweis</p>
+<div class="nw">\( \dfrac{\sigmd}{\kcrit \cdot \kh \cdot \fmd} = \dfrac{[[p2_sig]]}{1{,}0 \cdot 1{,}0 \cdot [[p2_fmd]]} = [[p2_eta_k]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<p class="klein">Mit \(\kcrit = 1{,}0\) entspricht der Kippnachweis dem Biegenachweis; ein Stabilitätsversagen ist nicht maßgebend.</p>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h3>4.9&nbsp;&nbsp;Querdruck (Druck rechtwinklig zur Faser, GZT)</h3>
+<p>Nachweis nach DIN EN 1995-1-1, Abschnitt 6.1.5: Die Aufstandslänge ℓ darf in Faserrichtung auf jeder Seite um
+30&nbsp;mm vergrößert werden, sofern das Holz dort weiterläuft (wirksame Länge \(\lef\), höchstens ℓ<sub>1</sub>/2). Der Beiwert
+\(\kcn\) darf bei Einzelauflagern von BSH mit 1,75 angesetzt werden, wenn \(\ell \le 400\) mm ist und der lichte Abstand
+ℓ<sub>1</sub> zur nächsten Lasteinleitung auf derselben Seite mindestens \(2 \cdot h\) beträgt; sonst gilt \(\kcn = 1{,}0\).</p>
+\[ \sigcnd = \frac{\Fd}{\Aef} \cdot 10 \;\le\; \kcn \cdot \fcnd \qquad\quad \Aef = \lef \cdot b \]
+<div class="bild">[[sk_querdruck]]</div>
+<div class="bu"><b>Bild #:</b> Lasteinleitung und wirksame Aufstandsflächen (M 1:10, Maße in mm)</div>
+<h4>a) Stütze 1 auf dem Unterzug (Feldmitte)</h4>
+<p>Aufstandsfläche 12&nbsp;×&nbsp;12&nbsp;cm (Stütze 1 auf der 20&nbsp;cm breiten Trägeroberseite); der Unterzug läuft beidseitig weiter.
+Die benachbarten Deckenbalken leiten im lichten Abstand \(\ell_1 = 312{,}5 - 50 - 60 = [[qd_l1]]\) mm \(< 2 \cdot h = 1360\) mm
+ebenfalls Lasten auf der Oberseite ein → <b>\(\kcn = 1{,}0\)</b>.</p>
+\[ \Fd = [[qd_a_F]]\kN \;\text{(LF 2 aus Pos. 1,}\;\kmod = [[p1_kmod]]) \qquad \lef = 120 + 2 \cdot 30 = [[qd_a_lef]]\mm \qquad
+   \Aef = 18{,}0 \cdot 12{,}0 = [[qd_a_A]]\cmq \]
+\[ \sigcnd = \frac{[[qd_a_F]]}{[[qd_a_A]]} \cdot 10 = [[qd_a_sig]]\Nmmq \qquad
+   \fcnd = \frac{[[p1_kmod]]}{1{,}3} \cdot 2{,}5 = [[qd_a_f]]\Nmmq \]
+<div class="nw">\( \dfrac{\sigcnd}{\kcn \cdot \fcnd} = \dfrac{[[qd_a_sig]]}{1{,}0 \cdot [[qd_a_f]]} = [[qd_a_eta]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h4>b) Auflager des Unterzugs auf Stütze 2</h4>
+<p>Aufstandsfläche 20&nbsp;×&nbsp;20&nbsp;cm (Stütze 2 = Trägerbreite), Auflagerlänge ℓ&nbsp;=&nbsp;200&nbsp;mm&nbsp;≤&nbsp;400&nbsp;mm.
+Der Träger steht <b>50&nbsp;mm über die Außenkante</b> der Stütze über (≥&nbsp;30&nbsp;mm) → die wirksame Länge darf beidseitig um
+30&nbsp;mm vergrößert werden. Auf der Unterseite folgt die nächste Lasteinleitung erst am anderen Auflager
+(ℓ<sub>1</sub>&nbsp;≥&nbsp;2·h) → Einzelauflager, BSH: <b>\(\kcn = 1{,}75\)</b>.</p>
+\[ \Fd = A_{\mathrm{d}} = [[qd_b_F]]\kN \;\text{(LF 2,}\;\kmod = [[p2_kmod]]) \qquad \lef = 30 + 200 + 30 = [[qd_b_lef]]\mm \qquad
+   \Aef = 26{,}0 \cdot 20{,}0 = [[qd_b_A]]\cmq \]
+\[ \sigcnd = \frac{[[qd_b_F]]}{[[qd_b_A]]} \cdot 10 = [[qd_b_sig]]\Nmmq \qquad
+   \fcnd = \frac{[[p2_kmod]]}{1{,}3} \cdot 2{,}5 = [[qd_b_f]]\Nmmq \]
+<div class="nw">\( \dfrac{\sigcnd}{\kcn \cdot \fcnd} = \dfrac{[[qd_b_sig]]}{1{,}75 \cdot [[qd_b_f]]} = \dfrac{[[qd_b_sig]]}{[[qd_b_kf]]} = [[qd_b_eta]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<div class="hinweis"><b>Wichtig für Architekt und Ausführung:</b> Der Unterzug muss mit der <b>vollen Breite von 20&nbsp;cm</b>
+auf der Stütze&nbsp;2 aufliegen und mindestens <b>3&nbsp;cm</b> (gewählt 5&nbsp;cm) über deren Außenkante überstehen. Ohne den Überstand
+(\(\lef = 230\) mm) wäre die Ausnutzung um 13&nbsp;% höher. Unter der Stütze&nbsp;1 darf keine zusätzliche Lasteinleitung
+(z.&nbsp;B. Wechsel) näher als die benachbarten Deckenbalken angeordnet werden.</div>
+<p class="klein">Die Auflagerpressung bestimmt die Mindestabmessung der Stütze&nbsp;2 (Kap.&nbsp;5.3).</p>
+<h3>4.10&nbsp;&nbsp;Durchbiegung (GZG)</h3>
+<p>Elastische Durchbiegung in Feldmitte mit \(E_{0,\mathrm{mean}} = 11\,500\Nmmq\) und
+\(I_y = [[p2_I]]\cmv = [[p2_Imm]] \cdot 10^9\,\mathrm{mm^4}\) (ℓ in mm). Wegen 1&nbsp;kN/m = 1&nbsp;N/mm ergibt
+\(w = k_{\mathrm{w}} \cdot q\) direkt die Durchbiegung in mm (q in kN/m bzw. P in kN):</p>
+\[ \text{Streckenlast:}\quad k_{\mathrm{w}} = \frac{5}{384} \cdot \frac{\ell^4}{E_{0,\mathrm{mean}} \cdot I} = \frac{5}{384} \cdot \frac{6500^4}{11\,500 \cdot [[p2_Imm]] \cdot 10^9}
+   = [[kw_q]]\,\mathrm{\tfrac{mm^2}{N}} \]
+\[ \text{Einzellast in Feldmitte:}\quad k_{\mathrm{w,P}} = \frac{\ell^3}{48 \cdot E_{0,\mathrm{mean}} \cdot I} = \frac{6500^3}{48 \cdot 11\,500 \cdot [[p2_Imm]] \cdot 10^9} \cdot 1000
+   = [[kw_P]]\,\mathrm{\tfrac{mm}{kN}} \]
+<p class="schritt">\(\winst\) – charakteristische Kombination \( \sum G_{\mathrm{k}} + Q_{\mathrm{k,1}} + \sum \psi_{0,i} \cdot Q_{\mathrm{k},i} \) (Spalten = Leiteinwirkung)</p>
+[[tab_winst]]
+\[ \max \Sigma\winst = [[w_inst]]\mm \qquad \text{(Nutzlast als Leiteinwirkung)} \]
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<p class="schritt">\(\wqs\) – quasi-ständige Kombination \( \sum G_{\mathrm{k}} + \sum \psi_{2,i} \cdot Q_{\mathrm{k},i} \)</p>
+[[tab_wqs]]
+\[ \Sigma\wqs = [[w_qs]]\mm \qquad \text{Kriechanteil:}\;\; \wcreep = \kdef \cdot \Sigma\wqs = 0{,}6 \cdot [[w_qs]] = [[w_creep]]\mm \]
+<p class="schritt">Nachweis 1a – elastische Anfangsdurchbiegung</p>
+<div class="nw">\( \Sigma\winst = [[w_inst]]\mm \;\le\; \dfrac{\ell}{300} = \dfrac{6500}{300} = [[l300]]\mm \qquad \eta = [[eta_w1]] \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<p class="schritt">Nachweis 1b – Enddurchbiegung \( \Sigma w_{\mathrm{fin}} = \Sigma\winst + \kdef \cdot \Sigma\wqs \)</p>
+<div class="nw">\( \Sigma w_{\mathrm{fin}} = [[w_inst]] + [[w_creep]] = [[w_fin]]\mm \;\le\; \dfrac{\ell}{200} = \dfrac{6500}{200} = [[l200]]\mm \qquad \eta = [[eta_w2]] \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<p class="schritt">Nachweis 2 – Enddurchbiegung abzüglich Überhöhung \( w_{\mathrm{net,fin}} = \Sigma\wqs + \kdef \cdot \Sigma\wqs - w_{\mathrm{c}} \) mit \(w_{\mathrm{c}} = 0\)</p>
+<div class="nw">\( w_{\mathrm{net,fin}} = [[w_qs]] + [[w_creep]] - 0 = [[w_net]]\mm \;\le\; \dfrac{\ell}{300} = \dfrac{6500}{300} = [[l300]]\mm \qquad \eta = [[eta_w3]] \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<div class="bild">[[sk_pos2_w]]</div>
+<div class="bu"><b>Bild #:</b> Verformungsanteile in Feldmitte (Werte in mm)</div>
+<p>Die Durchbiegungen sind gering; eine Überhöhung des Unterzugs ist nicht erforderlich.</p>
+<div class="erg"><b class="t">Ergebnis Pos. 2:</b> Unterzug – <b>BSH GL24h, b/h = 20/68 cm</b>, Stützweite 6,50 m, Gesamtlänge
+[[LU]] m. Ausnutzungen: Biegung η = [[p2_eta_m]], Schub η = [[p2_eta_v]], Kippen η = [[p2_eta_k]]
+(\(\kcrit = 1{,}0\)), Querdruck unter Stütze 1 η = [[qd_a_eta]], Auflagerpressung auf Stütze 2 η = [[qd_b_eta]],
+Durchbiegung η ≤ [[eta_w3]]. Die Deckenbalken sind zug- und druckfest anzuschließen (Kippsicherung).</div>
+
+<!--PAGE: 5 Pos. 3 – Stütze 2|Pos. 3-->
+<h2 class="pos">5&nbsp;&nbsp;Pos. 3 – Stütze 2 (KVH C24, ℓ = 2,60 m, 2 Stück)</h2>
+<h3>5.1&nbsp;&nbsp;System und Belastung</h3>
+<div class="bild">[[sk_pos3]]</div>
+<div class="bu"><b>Bild #:</b> Pos. 3 – System, Knickfigur, Querschnitt und Fußpunkt</div>
+<p>Pendelstütze (Eulerfall&nbsp;2), oben durch den Unterzug und die Deckenscheibe gehalten. Belastung aus der
+Auflagerkraft des Unterzugs (Kap.&nbsp;4.2) und der Eigenlast der Stütze:</p>
+\[ G_{\mathrm{k}} = [[VGk]] + [[eg_st2_a]] = [[G3]]\kN \qquad Q_{\mathrm{k}} = [[VQk]]\kN \qquad S_{\mathrm{k}} = [[VSk]]\kN \qquad W_{\mathrm{k}} = [[VWk]]\kN \]
+<h3>5.2&nbsp;&nbsp;Maßgebende Lastkombination</h3>
+[[tab_p3_ant]]
+[[tab_p3_lk]]
+<p>Maßgebend ist <b>LF&nbsp;2 (G&nbsp;+&nbsp;Q)</b> mit dem größten Wert \(E_{\mathrm{d}}/\kmod\):</p>
+\[ \Nd = 1{,}35 \cdot [[G3]] + 1{,}5 \cdot [[VQk]] = [[p3_Nd]]\kN \qquad \kmod = [[p3_kmod]] \;\text{(LF 2, mittel)} \]
+
+<!--PAGE: 5 Pos. 3 – Stütze 2|Pos. 3-->
+<h3>5.3&nbsp;&nbsp;Querschnittswahl</h3>
+<p>Die Mindestgröße der Stütze ergibt sich aus der <b>Auflagerpressung des Unterzugs</b> (Kap.&nbsp;4.9 b):</p>
+\[ \mathrm{erf}\,\Aef = \frac{\Fd \cdot 10}{\kcn \cdot \fcnd} = \frac{[[qd_b_F]] \cdot 10}{[[qd_b_kf]]} = [[qd_b_erfA]]\cmq \]
+<p>Bei einer quadratischen Stütze mit der Seitenlänge b (Aufstandsbreite b, wirksame Länge b&nbsp;+&nbsp;2&nbsp;·&nbsp;3&nbsp;cm) muss gelten:</p>
+\[ b \cdot (b + 6) \ge [[qd_b_erfA]]\cmq \quad\Rightarrow\quad \mathrm{erf}\,b = \frac{-6 + \sqrt{36 + 4 \cdot [[qd_b_erfA]]}}{2} = [[qd_b_erfb]]\cm \]
+<p><b>Gewählt: KVH C24, b/h = 20/20 cm</b> – bündig mit der Unterzugbreite, volle Auflagerfläche und Reserve.</p>
+\[ A = 20 \cdot 20 = [[p3_A]]\cmq \qquad i = 0{,}289 \cdot 20 = [[p3_i]]\cm \]
+<h3>5.4&nbsp;&nbsp;Knicknachweis (GZT)</h3>
+<p class="schritt"><span class="nr">1.</span>Knicklänge: \(\lef = \beta \cdot \ell = 1{,}0 \cdot 260 = 260\cm\)</p>
+<p class="schritt"><span class="nr">2.</span>Schlankheitsgrad: \(\lambda = \lef / i = 260 / [[p3_i]] = [[p3_lam]]\)</p>
+<p class="schritt"><span class="nr">3.</span>Knickbeiwert (Tabelle C24, λ = 45): \(\kc = [[p3_kc]]\)</p>
+<p class="schritt"><span class="nr">4.</span>Knickspannungsnachweis</p>
+\[ \fcd = \frac{[[p3_kmod]]}{1{,}3} \cdot 21 = [[p3_fc0d]]\Nmmq \qquad \sigcd = \frac{\Nd}{A} \cdot 10 = \frac{[[p3_Nd]]}{[[p3_A]]} \cdot 10 = [[p3_sig]]\Nmmq \]
+<div class="nw">\( \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p3_sig]]}{[[p3_kc]] \cdot [[p3_fc0d]]} = \dfrac{[[p3_sig]]}{[[p3_kcf]]} = [[p3_eta]] \le 1{,}0 \)<span class="ok">✓ Nachweis erfüllt</span></div>
+<h3>5.5&nbsp;&nbsp;Fußpunkt und Lasten für die Gründung</h3>
+<p>Der Stützenfuß steht auf einer Sperrbahn (Feuchteschutz) und wird mit verzinkten Stahlwinkeln gegen Verschieben
+gesichert. Lasten je Stütze&nbsp;2 auf das Fundament:</p>
+[[tab_fund]]
+<p class="klein">Für die Bemessung der Gründung (nicht Holz) entfällt \(\kmod\); maßgebend ist das größte \(E_{\mathrm{d}}\):
+LF&nbsp;[[p3_NmaxF_lf]] mit \(\max \Nd = [[p3_NmaxF]]\kN\).</p>
+<div class="erg"><b class="t">Ergebnis Pos. 3:</b> Stütze 2 (2 Stück) – <b>KVH C24, b/h = 20/20 cm</b>, ℓ = 2,60 m;
+Knicknachweis η = [[p3_eta]]. Die Abmessung wird durch die Auflagerpressung des Unterzugs bestimmt (η = [[qd_b_eta]]).</div>
+
+<!--PAGE: 6 Zusammenfassung|–-->
+<h2>6&nbsp;&nbsp;Zusammenfassung</h2>
+<h3>6.1&nbsp;&nbsp;Bauteilliste</h3>
+[[tab_bauteile]]
+<p class="klein">¹⁾ Stützweite 6,50 m (Achsmaß) + 2 × 0,10 m (halbe Stützenbreite) + 2 × 0,05 m Überstand = 6,80 m.</p>
+<h3>6.2&nbsp;&nbsp;Übersicht der Nachweise</h3>
+[[tab_nachweise]]
+<p><b>Alle Nachweise im Grenzzustand der Tragfähigkeit (GZT) und der Gebrauchstauglichkeit (GZG) sind erfüllt.</b>
+Die größte Ausnutzung tritt beim Querdruck des Unterzugs unter der Stütze&nbsp;1 auf (η&nbsp;=&nbsp;[[qd_a_eta]]).</p>
+<h3>6.3&nbsp;&nbsp;Anlagen</h3>
+<ul>
+  <li>Zeichnung Blatt 1 (Format A3, M 1:50): Draufsicht, Vorderansicht und Seitenansicht mit Bemaßung, Höhenkoten,
+      Positionen, Querschnitten, Bauteilliste und Hinweisen für den Architekten</li>
+</ul>
+
+<!--PAGE: 6 Zusammenfassung|–-->
+<h3>6.4&nbsp;&nbsp;Hinweise für den Architekten und die Ausführung</h3>
+<ul>
+  <li><b>Höhen:</b> ±0,00 = OK Fußboden; UK Unterzug +2,60 m (lichte Durchgangshöhe unter dem Unterzug 2,60 m);
+      OK Unterzug +3,28 m; OK Stütze 1 +7,28 m.</li>
+  <li><b>Auflager des Unterzugs:</b> volle Aufstandsfläche 20 × 20 cm auf den Stützen 2; Überstand des Unterzugs mindestens
+      3 cm, gewählt <b>5 cm</b> über die Außenkante der Stütze (Gesamtlänge 6,80 m).</li>
+  <li><b>Kippsicherung:</b> Die Deckenbalken (e = 62,5 cm) sind an jedem Kreuzungspunkt zug- und druckfest an den Unterzug
+      anzuschließen (z. B. Winkelverbinder). An den Auflagern Gabellagerung durch den Anschluss an die Stützen 2.</li>
+  <li><b>Lasteinleitung Stütze 1:</b> mittig auf dem Unterzug zwischen zwei Deckenbalken; volle Aufstandsfläche 12 × 12 cm.</li>
+  <li><b>Anschlüsse:</b> alle Anschlüsse gelenkig und konstruktiv mit verzinkten Stahlteilen (Stahlwinkel, Lochbleche);
+      Lagesicherung gegen Verschieben und Abheben.</li>
+  <li><b>Fußpunkte:</b> Sperrbahn zwischen Stütze 2 und Fundament; Lasten je Fundament (charakteristisch):
+      G = [[G3]] kN, Q = [[VQk]] kN, S = [[VSk]] kN, W = [[VWk]] kN; größter Bemessungswert max N<sub>d</sub> = [[p3_NmaxF]] kN.</li>
+  <li><b>Holzschutz:</b> Nutzungsklasse 1, Gebrauchsklasse GK 0 nach DIN 68800 → kein chemischer Holzschutz;
+      Holzfeuchte beim Einbau 15 ± 3 %.</li>
+  <li><b>Durchbrüche:</b> keine Bohrungen, Durchbrüche oder Ausklinkungen im Unterzug ohne Rücksprache mit dem
+      Tragwerksplaner (insbesondere nicht an den Auflagern und in Feldmitte).</li>
+  <li><b>Material:</b> KVH und BSH in Sichtqualität möglich (Abstimmung mit dem Bauherrn). Andere Querschnitte oder
+      Festigkeitsklassen nur nach Rücksprache mit dem Tragwerksplaner.</li>
+</ul>
+<div class="hinweis" style="margin-top:6mm">
+Aufgestellt: Nürnberg, den ____________________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Unterschrift: _______________________________
+</div>

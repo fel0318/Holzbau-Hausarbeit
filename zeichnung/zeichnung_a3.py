@@ -410,10 +410,10 @@ def spalte_rechts(b):
     for j, (pos, bt, n, mat, qs, lg, a) in enumerate(zeilen):
         v = n * a * lg
         vsum += v
-        for (xc, _), wert in zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 3))):
+        for (xc, _), wert in zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 4))):
             b.text(xc + 0.6, yt + (j + 1) * rh + 3.3, wert, 2.3)
     b.text(NX0 + 0.6, yt + 4 * rh + 3.3, "Summe Holz", 2.3, "start", "bold")
-    b.text(NX0 + 90.6, yt + 4 * rh + 3.3, komma(vsum, 3), 2.3, "start", "bold")
+    b.text(NX0 + 90.6, yt + 4 * rh + 3.3, komma(vsum, 4), 2.3, "start", "bold")
     b.text(NX0, yt + 5 * rh + 3.4, "Längen = Systemlängen; Unterzug 6,50 + 2 × 0,10 + 2 × 0,05 = 6,80 m", 2.1)
 
     # ---------------------------------------------------------- Allgemeine Hinweise
@@ -438,7 +438,7 @@ def spalte_rechts(b):
         ["Keine Durchbrüche, Bohrungen oder Ausklinkungen im Unterzug ohne",
          "Rücksprache mit dem Tragwerksplaner."],
         ["Lasten je Stütze 2 in das Fundament (charakteristisch): G = 48,1 kN;",
-         "Q = 32,5 kN; S = 6,5 kN; W = 1,0 kN (Bemessungswert N_{d} ≈ 114 kN).",
+         "Q = 32,5 kN; S = 6,5 kN; W = 1,0 kN; max N_{d} = 119,5 kN (LF 7).",
          "Stütze 1 aus dem Dach: G = 10,0 kN; S = 13,0 kN; W = 2,0 kN."],
         ["Lichte Höhe unter dem Unterzug: 2,60 m."],
         ["Grundlage: Statische Berechnung zur Semesteraufgabe B3 (EC 5)."],

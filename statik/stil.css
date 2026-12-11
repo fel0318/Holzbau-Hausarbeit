@@ -1,0 +1,110 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.5pt; color: #111; line-height: 1.42; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.page:last-child { page-break-after: auto; }
+
+/* Kopfzeile (dreigeteilt, nach dem Beispiel der Aufgabenstellung) */
+.kopf { position: absolute; left: 22mm; width: 174mm; top: 9mm; height: 13.5mm; border: 0.3mm solid #222;
+        display: grid; grid-template-columns: 72mm 1fr 27mm; font-size: 7.8pt; line-height: 1.3; }
+.kopf > div { padding: 1.3mm 2.2mm; }
+.kopf > div + div { border-left: 0.3mm solid #222; }
+.kopf .k1 b { font-size: 9.4pt; letter-spacing: 0.2pt; }
+.kopf .k2 { color: #222; }
+.kopf .k2 .lbl { display: inline-block; width: 15mm; color: #555; }
+.kopf .k3 { text-align: right; }
+.kopf .k3 b { font-size: 11pt; }
+.inhalt { position: absolute; left: 22mm; width: 174mm; top: 27mm; bottom: 15mm; overflow: hidden; }
+.fuss { position: absolute; left: 22mm; width: 174mm; bottom: 8mm; border-top: 0.2mm solid #777; padding-top: 0.9mm;
+        font-size: 7.3pt; color: #444; display: flex; justify-content: space-between; }
+
+/* Überschriften */
+h2 { font-size: 12pt; background: #e4e4e4; padding: 1.2mm 2.5mm; margin: 0 0 2.4mm 0; }
+h2.pos { border-left: 1.4mm solid #1d3f73; }
+h3 { font-size: 10.4pt; color: #1d3f73; margin: 3.2mm 0 1.4mm 0; border-bottom: 0.25mm solid #9fb0c8; padding-bottom: 0.4mm; }
+h3:first-child, h2 + h3 { margin-top: 0.6mm; }
+h4 { font-size: 9.6pt; margin: 2.4mm 0 0.8mm 0; }
+p { margin: 1.0mm 0; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0.8mm 0 1.2mm 5.5mm; }
+li { margin: 0.6mm 0; text-align: justify; hyphens: auto; }
+.klein { font-size: 8.4pt; color: #222; }
+.grau { color: #555; }
+b.bl, .bl { color: #1d3f73; }
+
+/* Formeln */
+.f { margin: 1.1mm 0 1.1mm 4mm; }
+.f p { margin: 0.5mm 0; text-align: left; }
+.katex { font-size: 1.06em; }
+.katex-display { margin: 1.2mm 0 1.2mm 4mm; text-align: left; }
+.katex-display > .katex { text-align: left; }
+.schritt { font-weight: bold; margin: 2.2mm 0 0.4mm 0; }
+.schritt .nr { display: inline-block; width: 5mm; color: #1d3f73; }
+
+/* Nachweis- und Ergebniskästen (dunkelblau, keine Signalfarben) */
+.nw { display: block; width: fit-content; max-width: 170mm; border: 0.4mm solid #1d3f73; background: #eef2f8;
+      border-radius: 1.2mm; padding: 1.4mm 3mm; margin: 1.8mm 0 2.0mm 4mm; }
+.nw .ok { color: #1d3f73; font-weight: bold; margin-left: 2.5mm; white-space: nowrap; }
+.erg { border-left: 1.2mm solid #1d3f73; background: #f3f5f9; padding: 1.6mm 3mm; margin: 2.4mm 0; }
+.erg b.t { color: #1d3f73; }
+.hinweis { border: 0.25mm solid #9fb0c8; background: #fafbfd; padding: 1.4mm 2.8mm; margin: 2mm 0; font-size: 8.6pt; }
+
+/* Tabellen */
+table.tab { border-collapse: collapse; width: 100%; margin: 1.4mm 0 1.8mm 0; font-size: 8.6pt; line-height: 1.3; }
+table.tab th, table.tab td { border: 0.25mm solid #8a8a8a; padding: 0.75mm 1.6mm; vertical-align: middle; }
+table.tab th { background: #e9e9e9; font-weight: bold; text-align: center; }
+table.tab td.r, table.tab th.r { text-align: right; }
+table.tab td.c, table.tab th.c { text-align: center; }
+table.tab td.l, table.tab th.l { text-align: left; }
+table.tab tr.mg td { background: #e3e9f3; font-weight: bold; }
+table.tab tr.zw td { background: #f4f4f4; }
+table.tab.kl { font-size: 8.1pt; }
+table.tab.schmal { width: auto; }
+table.tab .katex { font-size: 1.0em; }
+.zwei { display: flex; gap: 5mm; align-items: flex-start; }
+.zwei > div { flex: 1; }
+
+/* Bilder */
+.bild { margin: 2.2mm 0 1.0mm 0; text-align: center; }
+.bild svg { display: block; margin: 0 auto; }
+.bu { text-align: center; font-size: 8.2pt; color: #333; margin: 0.6mm 0 2.4mm 0; }
+.bu b { color: #111; }
+
+/* Deckblatt */
+.db { position: absolute; left: 22mm; width: 174mm; top: 14mm; bottom: 14mm; display: flex; flex-direction: column; }
+.db-kopf { display: flex; justify-content: space-between; border-bottom: 0.35mm solid #222; padding-bottom: 3mm; font-size: 9pt; line-height: 1.45; }
+.db-kopf .lbl { font-size: 8pt; color: #555; }
+.db-titel { text-align: center; margin-top: 30mm; }
+.db-titel .t1 { font-size: 25pt; font-weight: bold; letter-spacing: 2pt; }
+.db-titel .t2 { font-size: 13pt; margin-top: 3mm; }
+.db-titel .t3 { font-size: 10.5pt; margin-top: 2mm; color: #333; }
+.db-info { margin-top: 22mm; }
+.db-info table { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
+.db-info td { padding: 2.4mm 2mm; vertical-align: top; border-bottom: 0.25mm solid #bbb; }
+.db-info td:first-child { width: 44mm; font-weight: bold; border-bottom: none; }
+.db-umfang { margin-top: 12mm; font-size: 9.5pt; line-height: 1.5; }
+.db-unterschrift { margin-top: auto; display: flex; gap: 10mm; font-size: 9pt; }
+.db-unterschrift > div { flex: 1; }
+.db-unterschrift .linie { border-top: 0.3mm solid #222; margin-top: 16mm; padding-top: 1mm; }
+
+/* Inhaltsverzeichnis */
+table.ivz { width: 100%; border-collapse: collapse; font-size: 9.4pt; line-height: 1.3; }
+table.ivz td { padding: 0.45mm 0.5mm; vertical-align: bottom; }
+table.ivz td.s { width: 8mm; text-align: right; }
+table.ivz tr.e1 td { font-weight: bold; padding-top: 2.0mm; }
+table.ivz tr.e2 td.t { padding-left: 8mm; }
+table.ivz .zl { display: flex; align-items: baseline; }
+table.ivz .zl .pt { flex: 1; border-bottom: 0.3mm dotted #888; margin: 0 1.5mm 0 1.8mm; }
+
+/* Ergänzungen: Lastkombinationstabellen, Nachweisübersicht, Deckblatt, Inhaltsverzeichnis */
+table.tab th .grau { font-weight: normal; font-size: 7.4pt; }
+table.tab th.titel { background: #f2f2f2; text-align: left; font-size: 8.4pt; color: #1d3f73; }
+table.tab.lk td.r { white-space: nowrap; }
+table.tab td.mgk, table.tab th.mgk { background: #e3e9f3; }
+.eta { display: inline-block; width: 42mm; height: 2.6mm; background: #eef0f4; border: 0.2mm solid #9fb0c8;
+       vertical-align: middle; position: relative; }
+.eta > span { position: absolute; left: 0; top: 0; bottom: 0; background: #1d3f73; }
+.db-ort { margin-top: 14mm; font-size: 10pt; }
+table.ivz span.n { display: inline-block; width: 11mm; flex: none; }
+table.ivz tr.e2 span.n { width: 10mm; }
+table.tab td.nwr { white-space: nowrap; }
