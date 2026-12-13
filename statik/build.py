@@ -89,21 +89,30 @@ def tab_anteile_mv(EM, EV, TM, TV):
     return f'<table class="tab">{k}{"".join(z)}</table>'
 
 
-def tab_lk(zeilen, mg, sym, einh, titel=None):
-    k = ""
-    if titel:
-        k += f'<tr><th class="l titel" colspan="6">{titel}</th></tr>'
-    k += (f'<tr><th>LF</th><th class="l">Kombination</th><th>{sym}<sub>d</sub> = Σ Anteile [{einh}]</th>'
-          f'<th>KLED<br><span class="grau">(kürzeste)</span></th><th>k<sub>mod</sub></th>'
-          f'<th>{sym}<sub>d</sub> / k<sub>mod</sub></th></tr>')
+def tab_lk(zeilen, mg, sym, einh):
+    k = (f'<tr><th>LF</th><th class="l">Kombination</th><th>k<sub>mod</sub></th>'
+         f'<th>{sym}<sub>d</sub> [{einh}]</th><th>{sym}<sub>d</sub> / k<sub>mod</sub></th></tr>')
     z = []
     for r in zeilen:
         ist = r["lf"] == mg["lf"]
-        summe = " + ".join(fz(s, 2) for s in r["summanden"])
-        rechn = f"{summe} = <b>{fz(r['Ed'], 2)}</b>" if len(r["summanden"]) > 1 else f"<b>{fz(r['Ed'], 2)}</b>"
         q = f"<b>{fz(r['quot'], 1)}</b> ← max" if ist else fz(r["quot"], 1)
-        z.append(f'<tr{" class=mg" if ist else ""}>' + zelle(str(r["lf"])) + zelle(r["name"], "l") + zelle(rechn, "r") +
-                 zelle(r["kled"]) + zelle(fz(r["kmod"], 1)) + zelle(q) + "</tr>")
+        z.append(f'<tr{" class=mg" if ist else ""}>' + zelle(str(r["lf"])) + zelle(r["name"], "l") +
+                 zelle(fz(r["kmod"], 1)) + zelle(fz(r["Ed"], 2)) + zelle(q) + "</tr>")
+    return f'<table class="tab lk">{k}{"".join(z)}</table>'
+
+
+def tab_lk_mv(zm, zv, mgm, mgv):
+    k = ('<tr><th>LF</th><th class="l">Kombination</th><th>k<sub>mod</sub></th>'
+         '<th>M<sub>d</sub> [kNm]</th><th>M<sub>d</sub> / k<sub>mod</sub></th>'
+         '<th>V<sub>d</sub> [kN]</th><th>V<sub>d</sub> / k<sub>mod</sub></th></tr>')
+    z = []
+    for m, v in zip(zm, zv):
+        assert m["lf"] == v["lf"] and m["kmod"] == v["kmod"]
+        im, iv = m["lf"] == mgm["lf"], v["lf"] == mgv["lf"]
+        qm = f"<b>{fz(m['quot'], 1)}</b> ← max" if im else fz(m["quot"], 1)
+        qv = f"<b>{fz(v['quot'], 1)}</b> ← max" if iv else fz(v["quot"], 1)
+        z.append(f'<tr{" class=mg" if (im or iv) else ""}>' + zelle(str(m["lf"])) + zelle(m["name"], "l") +
+                 zelle(fz(m["kmod"], 1)) + zelle(fz(m["Ed"], 2)) + zelle(qm) + zelle(fz(v["Ed"], 2)) + zelle(qv) + "</tr>")
     return f'<table class="tab lk">{k}{"".join(z)}</table>'
 
 
@@ -168,7 +177,7 @@ def tab_bauteile():
     k = ('<tr><th>Pos.</th><th class="l">Bauteil</th><th>Stück</th><th class="l">Material</th><th>b/h [cm]</th>'
          '<th>Länge [m]</th><th>Volumen [m³]</th></tr>')
     z = [("1", "Stütze 1", "1", "KVH C24 (DIN EN 338)", "12/12", "4,00", S["vol1"]),
-         ("2", "Unterzug", "1", "BSH GL24h (DIN EN 14080)", "20/68", S["LU"] + "<sup>1)</sup>", S["vol2"]),
+         ("2", "Unterzug", "1", "BSH GL24h (DIN EN 14080)", "20/68", S["LU"], S["vol2"]),
          ("3", "Stütze 2", "2", "KVH C24 (DIN EN 338)", "20/20", "2,60", S["vol3"])]
     zeilen = ["<tr>" + zelle(a) + zelle(f"<b>{b}</b>", "l") + zelle(c) + zelle(d, "l") + zelle(f"<b>{e}</b>") +
               zelle(f) + zelle(g) + "</tr>" for a, b, c, d, e, f, g in z]
@@ -185,16 +194,16 @@ def tab_nachweise():
          '<col></colgroup><tr><th class="l">Position</th><th class="l">Nachweis</th><th>Kap.</th><th>η</th>'
          '<th class="l">grafisch (volle Länge = 1,0)</th></tr>')
     gruppen = [
-        ("<b>Pos. 1</b> Stütze 1<br>KVH C24, 12/12 cm", [("Druck mit Knicken (GZT)", "3.4", "p1_eta")]),
+        ("<b>Pos. 1</b> Stütze 1<br>KVH C24, 12/12 cm", [("Druck mit Knicken (GZT)", "3", "p1_eta")]),
         ("<b>Pos. 2</b> Unterzug<br>BSH GL24h, 20/68 cm", [
-            ("Biegung (GZT)", "4.6", "p2_eta_m"), ("Schub (GZT)", "4.7", "p2_eta_v"),
-            ("Kippen, k<sub>crit</sub> = 1,0 (GZT)", "4.8", "p2_eta_k"),
-            ("Querdruck unter Stütze 1 (GZT)", "4.9 a", "qd_a_eta"),
-            ("Auflagerpressung auf Stütze 2 (GZT)", "4.9 b", "qd_b_eta"),
-            ("Durchbiegung w<sub>inst</sub> ≤ ℓ/300 (GZG)", "4.10", "eta_w1"),
-            ("Durchbiegung w<sub>fin</sub> ≤ ℓ/200 (GZG)", "4.10", "eta_w2"),
-            ("Durchbiegung w<sub>net,fin</sub> ≤ ℓ/300 (GZG)", "4.10", "eta_w3")]),
-        ("<b>Pos. 3</b> Stützen 2<br>KVH C24, 20/20 cm", [("Druck mit Knicken (GZT)", "5.4", "p3_eta")]),
+            ("Biegung (GZT)", "4.3", "p2_eta_m"), ("Schub (GZT)", "4.3", "p2_eta_v"),
+            ("Kippen, k<sub>crit</sub> = 1,0 (GZT)", "4.3", "p2_eta_k"),
+            ("Querdruck unter Stütze 1 (GZT)", "4.4 a", "qd_a_eta"),
+            ("Auflagerpressung auf Stütze 2 (GZT)", "4.4 b", "qd_b_eta"),
+            ("Durchbiegung w<sub>inst</sub> ≤ ℓ/300 (GZG)", "4.5", "eta_w1"),
+            ("Durchbiegung w<sub>fin</sub> ≤ ℓ/200 (GZG)", "4.5", "eta_w2"),
+            ("Durchbiegung w<sub>net,fin</sub> ≤ ℓ/300 (GZG)", "4.5", "eta_w3")]),
+        ("<b>Pos. 3</b> Stützen 2<br>KVH C24, 20/20 cm", [("Druck mit Knicken (GZT)", "5", "p3_eta")]),
     ]
     etamax = max(R[key] for _, liste in gruppen for _, _, key in liste)
     zeilen = []
@@ -222,8 +231,7 @@ S.update(
     tab_p2_mk=tab_p2_mk(),
     tab_p2_ant=tab_anteile_mv({"G": R["MGk"], "Q": R["MQk"], "S": R["MSk"], "W": R["MWk"]},
                               {"G": R["VGk"], "Q": R["VQk"], "S": R["VSk"], "W": R["VWk"]}, RC.TM, RC.TV),
-    tab_p2_lk=(tab_lk(RC.LK2M, RC.MG2, "M", "kNm", "Biegemoment in Feldmitte") +
-               tab_lk(RC.LK2V, RC.MG2V, "V", "kN", "Querkraft am Auflager (= Auflagerkraft)")),
+    tab_p2_lk=tab_lk_mv(RC.LK2M, RC.LK2V, RC.MG2, RC.MG2V),
     tab_winst=tab_winst(), tab_wqs=tab_wqs(),
     tab_p3_ant=tab_anteile({"G": R["G3"], "Q": R["VQk"], "S": R["VSk"], "W": R["VWk"]}, RC.T3, "kN", "N"),
     tab_p3_lk=tab_lk(RC.LK3, RC.MG3, "N", "kN"),

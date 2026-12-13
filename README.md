@@ -5,19 +5,18 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 
 ## Abgabedokument
 
-**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung: Deckblatt + 21 Seiten A4 mit 13 Skizzen
+**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung, kompakt: Deckblatt + 7 Seiten A4 mit 3 Skizzen
 (Deckblatt und Inhaltsverzeichnis nach dem Beispiel der Aufgabenstellung, Seitenkopf mit Kapitel/Position):
 
 | Seite | Inhalt |
 |---|---|
 | – | Deckblatt (Nachname, Datum und Unterschrift von Hand eintragen) |
 | 1 | Inhaltsverzeichnis |
-| 2–5 | Kap. 1: Aufgabe, Übersichtsskizze, statisches System, Lastabtrag, Annahmen, Normen, Baustoffe C24/GL24h, γ/ψ/KLED, k_mod |
-| 6–7 | Kap. 2: Lastannahmen – Decke als Zweifeldträger (B = 1,25 · w · ℓ → Einzugsbreite 5,00 m), Eigenlasten, Lastzusammenstellung |
-| 8–9 | Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm** – 5 Lastkombinationen, Kontrolle 10/10 (η = 1,38), Knicken η = 0,68 |
-| 10–17 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – 9 Lastkombinationen für M und V, M/V-Verlauf, Biegung η = 0,86, Schub η = 0,81, Kippen (Halterung durch Deckenbalken, ℓ_ef = e + 2h, k_crit = 1,0), Querdruck unter Stütze 1 η = 0,89 (k_c,90 = 1,0), Auflagerpressung η = 0,81, Durchbiegung η ≤ 0,53 |
-| 18–19 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm** – 9 Lastkombinationen, Größe aus der Auflagerpressung, Knicken η = 0,26, Gründungslasten (max N_d = 119,52 kN, LF 7) |
-| 20–21 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Anlagen, Hinweise für den Architekten |
+| 2 | Kap. 1: Aufgabe und statisches System, Annahmen, Baustoffe C24/GL24h, γ/ψ/KLED/k_mod |
+| 3 | Kap. 2: Lastannahmen (Decke als Zweifeldträger → Einzugsbreite 5,00 m) · Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm**, η = 0,68 |
+| 4–5 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Biegung 0,86, Schub 0,81, Kippen 0,86, Querdruck 0,89 / 0,81, Durchbiegung ≤ 0,53 |
+| 6 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, η = 0,26, Lasten je Fundament (max N_d = 119,52 kN) |
+| 7 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
 
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer, M 1:50**:
 Vorderansicht, Seitenansicht und Draufsicht (Projektionsmethode 1, Blickrichtungen V und S) mit
@@ -38,7 +37,7 @@ KaTeX, einmalig `cd stahlbau && npm install`).
 
 - `statik/rechnung.py` – Rechenkette: jede im Dokument notierte Zahl; Zwischenergebnisse werden wie bei
   einer Handrechnung gerundet und mit dem notierten Wert weitergerechnet; Kontrolle gegen die exakte Rechnung
-- `statik/skizzen.py` – die 13 Skizzen (SVG), Beschriftungen aus der Rechenkette
+- `statik/skizzen.py` – die Skizzen (SVG; davon 3 im Dokument verwendet), Beschriftungen aus der Rechenkette
 - `statik/vorlage.html` – Text und Formeln mit Platzhaltern und Seitenumbrüchen; `statik/stil.css` – Layout
 - `statik/build.py` – setzt alles zusammen (Tabellen, Deckblatt, Inhaltsverzeichnis, Seitenkopf) und ruft
   `statik/pdf.js` auf (PDF + Prüfung auf Formelfehler, Seiten- und Breitenüberlauf, abgeschnittene Beschriftungen)
