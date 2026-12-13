@@ -245,6 +245,16 @@ if fehlend:
 inhalt = re.sub(r"\[\[([A-Za-z0-9_]+)\]\]", lambda m: S[m.group(1)], vorlage)
 
 
+def rechenzeile(m):
+    """<z>Beschriftung :: Formel</z> → Zeile mit Beschriftung links und Formel rechts."""
+    lbl, formel = (x.strip() for x in m.group(1).split("::", 1))
+    return (f'<div class="rz"><div class="rl">{lbl}</div>'
+            f'<div class="rf">\\(\\displaystyle {formel}\\)</div></div>')
+
+
+inhalt = re.sub(r"<z>(.+?)</z>", rechenzeile, inhalt, flags=re.S)
+
+
 def mathfix(m):
     s = re.sub(r"(\d),(\d)", r"\1{,}\2", m.group(0))
     return s.replace("\u202f", "\\,").replace("\u2212", "-")

@@ -44,6 +44,10 @@ b.bl, .bl { color: #1d3f73; }
 /* Nachweis- und Ergebniskästen (dunkelblau, keine Signalfarben) */
 .nw { display: block; width: fit-content; max-width: 170mm; border: 0.4mm solid #1d3f73; background: #eef2f8;
       border-radius: 1.2mm; padding: 1.4mm 3mm; margin: 1.8mm 0 2.0mm 4mm; }
+.nw .nwt { display: block; font-weight: bold; color: #1d3f73; font-size: 8.6pt; margin-bottom: 0.8mm; }
+.rz { display: flex; align-items: center; margin: 0.7mm 0 0.7mm 2mm; }
+.rz .rl { flex: 0 0 52mm; font-size: 8.6pt; color: #333; padding-right: 2mm; }
+.rz .rf { flex: 1 1 auto; min-width: 0; }
 .nw .ok { color: #1d3f73; font-weight: bold; margin-left: 2.5mm; white-space: nowrap; }
 .erg { border-left: 1.2mm solid #1d3f73; background: #f3f5f9; padding: 1.6mm 3mm; margin: 2.4mm 0; }
 .erg b.t { color: #1d3f73; }

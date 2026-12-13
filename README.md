@@ -5,7 +5,8 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 
 ## Abgabedokument
 
-**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung, kompakt: Deckblatt + 7 Seiten A4 mit 3 Skizzen
+**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung: Deckblatt + 8 Seiten A4 mit 3 Skizzen; jede Rechenzeile
+ist beschriftet (was berechnet wird), jeder Nachweis mit EC-5-Abschnitt
 (Deckblatt und Inhaltsverzeichnis nach dem Beispiel der Aufgabenstellung, Seitenkopf mit Kapitel/Position):
 
 | Seite | Inhalt |
@@ -13,10 +14,10 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 | – | Deckblatt (Nachname, Datum und Unterschrift von Hand eintragen) |
 | 1 | Inhaltsverzeichnis |
 | 2 | Kap. 1: Aufgabe und statisches System, Annahmen, Baustoffe C24/GL24h, γ/ψ/KLED/k_mod |
-| 3 | Kap. 2: Lastannahmen (Decke als Zweifeldträger → Einzugsbreite 5,00 m) · Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm**, η = 0,68 |
-| 4–5 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Biegung 0,86, Schub 0,81, Kippen 0,86, Querdruck 0,89 / 0,81, Durchbiegung ≤ 0,53 |
-| 6 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, η = 0,26, Lasten je Fundament (max N_d = 119,51 kN) |
-| 7 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
+| 3 | Kap. 2: Lastannahmen (Einzugsbreite 5,00 m) · Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm**, Knicken η = 0,68 |
+| 4–7 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Lastkombinationen M/V mit Rechenweg, Biegung 0,86, Schub 0,81, Kippen 0,86, Querdruck 0,89 / 0,81, Durchbiegung ≤ 0,53 |
+| 7 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, Knicken η = 0,26, Lasten je Fundament (max N_d = 119,51 kN) |
+| 8 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
 
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer, M 1:50**:
 Vorderansicht, Seitenansicht und Draufsicht (Projektionsmethode 1, Blickrichtungen V und S) mit

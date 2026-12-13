@@ -39,88 +39,111 @@ maßgebend ist das größte \(E_{\mathrm{d}}/\kmod\).</p>
 <p class="klein">Grundlagen: DIN EN 1990, DIN EN 1991-1-1 und DIN EN 1995-1-1 (EC&nbsp;5), jeweils mit NA; Tabellen der
 Formelsammlung F6.1 Grundlagen Holzbau (k<sub>c</sub>, k<sub>crit</sub>, Kipplängen).</p>
 
-<!--PAGE: 2 Lastannahmen, 3 Pos. 1|Pos. 1-->
+<!--PAGE: 2 Lastannahmen|–-->
 <h2>2&nbsp;&nbsp;Lastannahmen</h2>
 <p>Die Deckenbalken spannen als Zweifeldträger (2&nbsp;×&nbsp;4,00&nbsp;m); der Unterzug ist das Mittelauflager B&nbsp;=&nbsp;1,25&nbsp;·&nbsp;w&nbsp;·&nbsp;ℓ.</p>
 <div class="bild">[[sk_zweifeld]]</div>
 <div class="bu"><b>Bild #:</b> Decke als Zweifeldträger</div>
-\[ \text{Einzugsbreite:}\;\; b_{\mathrm{E}} = 1{,}25 \cdot 4{,}00 = [[eUZ]]\m \]
-\[ g_{\mathrm{k}} = \underbrace{2{,}50 \cdot [[eUZ]]}_{\text{Decke}} + \underbrace{[[g2]]}_{\text{Unterzug}} = [[g1]] + [[g2]] = [[g]]\kNpm \qquad
-   q_{\mathrm{k}} = 2{,}00 \cdot [[eUZ]] = [[q]]\kNpm \]
-<p class="klein">Eigenlast Unterzug: \(0{,}20 \cdot 0{,}68 \cdot 4{,}2 \cdot 6{,}80/6{,}50 = [[g2_ue]]\) → [[g2]]&nbsp;kN/m.
-Eigenlast Stütze&nbsp;1: \(0{,}12^2 \cdot 4{,}00 \cdot 4{,}2 = [[eg_st1]]\) → [[eg_st1_a]]&nbsp;kN; Stütze&nbsp;2: \(0{,}20^2 \cdot 2{,}60 \cdot 4{,}2 = [[eg_st2_a]]\kN\).</p>
-\[ \text{Stütze 1 (Fuß):}\;\; G_{\mathrm{k}} = 10{,}00 + [[eg_st1_a]] = [[G1]]\kN \qquad S_{\mathrm{k}} = [[S1]]\kN \qquad W_{\mathrm{k}} = [[W1]]\kN \]
+<z>Einzugsbreite des Unterzugs :: b_{\mathrm{E}} = 1{,}25 \cdot \ell_{\mathrm{Decke}} = 1{,}25 \cdot 4{,}00 = [[eUZ]]\m</z>
+<z>Ständige Last auf dem Unterzug :: g_{\mathrm{k}} = \underbrace{2{,}50 \cdot [[eUZ]]}_{\text{Decke}} + \underbrace{[[g2]]}_{\text{Eigenlast UZ}} = [[g1]] + [[g2]] = [[g]]\kNpm</z>
+<z>Nutzlast auf dem Unterzug :: q_{\mathrm{k}} = 2{,}00 \cdot [[eUZ]] = [[q]]\kNpm</z>
+<p class="klein">Eigenlasten (Holz 4,2&nbsp;kN/m³): Unterzug \(0{,}20 \cdot 0{,}68 \cdot 4{,}2 \cdot 6{,}80/6{,}50 = [[g2_ue]]\) → [[g2]]&nbsp;kN/m;
+Stütze&nbsp;1 \(0{,}12^2 \cdot 4{,}00 \cdot 4{,}2 = [[eg_st1]]\) → [[eg_st1_a]]&nbsp;kN; Stütze&nbsp;2 \(0{,}20^2 \cdot 2{,}60 \cdot 4{,}2 = [[eg_st2_a]]\kN\).</p>
+<z>Lasten am Fuß von Stütze 1 :: G_{\mathrm{k}} = 10{,}00 + [[eg_st1_a]] = [[G1]]\kN \qquad S_{\mathrm{k}} = [[S1]]\kN \qquad W_{\mathrm{k}} = [[W1]]\kN</z>
 
 <h2 class="pos">3&nbsp;&nbsp;Pos. 1 – Stütze 1 (KVH C24, ℓ = 4,00 m)</h2>
+<p><b>Lastfallkombinationen</b> – maßgebend ist das größte \(N_{\mathrm{d}}/\kmod\):</p>
 [[tab_p1_lk]]
-\[ \Nd = 1{,}35 \cdot [[G1]] + 1{,}5 \cdot [[S1]] = [[p1_Nd]]\kN \qquad \kmod = [[p1_kmod]] \qquad
-   \fcd = \frac{[[p1_kmod]]}{1{,}3} \cdot 21 = [[p1_fc0d]]\Nmmq \]
-<p><b>Gewählt: KVH C24, 12/12 cm</b> (10/10 reicht nicht). Knicklänge \(\lef = 1{,}0 \cdot 400 = 400\cm\):</p>
-\[ A = [[p1_A]]\cmq \quad i = 0{,}289 \cdot 12 = [[p1_i]]\cm \quad \lambda = \frac{400}{[[p1_i]]} = [[p1_lam]] \quad
-   \kc = [[p1_kc]] \;\;\text{(Tab.: } \lambda\,[[p1_kc_a]] \to [[p1_kc_ka]];\; [[p1_kc_b]] \to [[p1_kc_kb]]) \]
-<div class="nw">\( \sigcd = \dfrac{[[p1_Nd]]}{[[p1_A]]} \cdot 10 = [[p1_sig]]\Nmmq \qquad
-  \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p1_sig]]}{[[p1_kc]] \cdot [[p1_fc0d]]} = [[p1_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<z>Bemessungsnormalkraft (LF 2) :: \Nd = 1{,}35 \cdot [[G1]] + 1{,}5 \cdot [[S1]] = [[p1_Nd]]\kN \qquad \kmod = [[p1_kmod]]</z>
+<z>Bemessungsdruckfestigkeit :: \fcd = \frac{\kmod \cdot \fck}{\gM} = \frac{[[p1_kmod]] \cdot 21}{1{,}3} = [[p1_fc0d]]\Nmmq</z>
+<p><b>Gewählt: KVH C24, 12/12 cm</b> (10/10 reicht nicht).</p>
+<z>Querschnittswerte :: A = 12 \cdot 12 = [[p1_A]]\cmq \qquad i = 0{,}289 \cdot h = 0{,}289 \cdot 12 = [[p1_i]]\cm</z>
+<z>Knicklänge (Eulerfall 2) :: \lef = \beta \cdot \ell = 1{,}0 \cdot 400 = 400\cm</z>
+<z>Schlankheitsgrad :: \lambda = \frac{\lef}{i} = \frac{400}{[[p1_i]]} = [[p1_lam]]</z>
+<z>Knickbeiwert (Tabelle, interpoliert) :: \kc = [[p1_kc]] \qquad (\lambda = [[p1_kc_a]] \to [[p1_kc_ka]];\;\; \lambda = [[p1_kc_b]] \to [[p1_kc_kb]])</z>
+<z>Druckspannung :: \sigcd = \frac{\Nd}{A} = \frac{[[p1_Nd]]}{[[p1_A]]} \cdot 10 = [[p1_sig]]\Nmmq</z>
+<div class="nw"><span class="nwt">Nachweis Druck mit Knicken (EC&nbsp;5, 6.3.2)</span>\( \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p1_sig]]}{[[p1_kc]] \cdot [[p1_fc0d]]} = [[p1_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
 
 <!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
 <h2 class="pos">4&nbsp;&nbsp;Pos. 2 – Unterzug (BSH GL24h, ℓ = 6,50 m)</h2>
 <h3>4.1&nbsp;&nbsp;Schnittgrößen</h3>
 <p>Einfeldträger mit Streckenlast (\(g_{\mathrm{k}} = [[g]]\), \(q_{\mathrm{k}} = [[q]]\kNpm\)) und Einzellast aus Stütze&nbsp;1 in
 Feldmitte: \(M = w\ell^2/8 + P\ell/4\) mit \(\ell^2/8 = [[l2_8]]\,\mathrm{m^2}\), \(\ell/4 = [[l_4]]\m\); \(V = (w\ell + P)/2\).</p>
+<p><b>Charakteristische Schnittgrößen</b> je Einwirkung:</p>
 [[tab_p2_mk]]
+<p><b>Lastfallkombinationen</b> – maßgebend ist jeweils das größte \(E_{\mathrm{d}}/\kmod\):</p>
 [[tab_p2_lk]]
-\[ \Md = 1{,}35 \cdot [[MGk]] + 1{,}5 \cdot [[MQk]] = [[p2_Md]]\kNm \qquad \Vd = 1{,}35 \cdot [[VGk]] + 1{,}5 \cdot [[VQk]] = [[p2_Vd]]\kN \qquad \kmod = [[p2_kmod]] \]
-<h3>4.2&nbsp;&nbsp;Querschnitt</h3>
-\[ \fmd = \frac{0{,}8}{1{,}3} \cdot 24 = [[p2_fmd]]\Nmmq \qquad \mathrm{erf}\,W = \frac{[[p2_Md]] \cdot 1000}{[[p2_fmd]]} = [[p2_erfW]]\cmk \]
-\[ b = 20\cm \;\Rightarrow\; \mathrm{erf}\,h = \sqrt{\dfrac{6 \cdot [[p2_erfW]]}{20}} = [[p2_erfh]]\cm \]
-<p><b>Gewählt: BSH GL24h, 20/68 cm</b> (17 Lamellen à 40&nbsp;mm; Breite = Stütze&nbsp;2 für volle Auflagerung).</p>
-\[ A = [[p2_A]]\cmq \qquad W = \frac{20 \cdot 68^2}{6} = [[p2_W]]\cmk \qquad I = \frac{20 \cdot 68^3}{12} = [[p2_I]]\cmv \]
-<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
-<h3>4.3&nbsp;&nbsp;Biegung, Schub und Kippen</h3>
-<div class="nw">\( \sigmd = \dfrac{[[p2_Md]]}{[[p2_W]]} \cdot 1000 = [[p2_sig]]\Nmmq \qquad
-  \dfrac{\sigmd}{\kh \cdot \fmd} = \dfrac{[[p2_sig]]}{1{,}0 \cdot [[p2_fmd]]} = [[p2_eta_m]] \le 1{,}0 \)<span class="ok">✓</span></div>
-<p class="klein">\(\kh = 1{,}0\), da \(h = 680\mm > 600\mm\).</p>
-<div class="nw">\( \taud = \dfrac{1{,}5 \cdot [[p2_Vd]]}{0{,}714 \cdot [[p2_A]]} \cdot 10 = [[p2_tau]]\Nmmq \qquad
-  \fvd = \dfrac{0{,}8}{1{,}3} \cdot 3{,}5 = [[p2_fvd]] \qquad \dfrac{\taud}{\fvd} = [[p2_eta_v]] \le 1{,}0 \)<span class="ok">✓</span></div>
-<p><b>Kippen:</b> seitliche Halterung durch die Deckenbalken (Tab. 6-1, Fall 1b), Last am gedrückten Rand → \(+\,2h\):</p>
-\[ \lef = 62{,}5 + 2 \cdot 68 = [[p2_lef1]]\cm \qquad \frac{\lef \cdot h}{b^2} = \frac{1985 \cdot 680}{200^2} = [[p2_kipp1]] \le 100
-   \;\Rightarrow\; \kcrit = 1{,}0 \;\Rightarrow\; \eta = [[p2_eta_k]] \;\text{(wie Biegung)} \]
+<z>Bemessungsmoment (LF 2) :: \Md = 1{,}35 \cdot [[MGk]] + 1{,}5 \cdot [[MQk]] = [[p2_Md]]\kNm \qquad \kmod = [[p2_kmod]]</z>
+<z>Bemessungsquerkraft (LF 2) :: \Vd = 1{,}35 \cdot [[VGk]] + 1{,}5 \cdot [[VQk]] = [[p2_Vd]]\kN</z>
 
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
+<h3>4.2&nbsp;&nbsp;Querschnitt (Vorbemessung)</h3>
+<z>Bemessungsbiegefestigkeit :: \fmd = \frac{\kmod \cdot \fmk}{\gM} = \frac{0{,}8 \cdot 24}{1{,}3} = [[p2_fmd]]\Nmmq</z>
+<z>Erforderliches Widerstandsmoment :: \mathrm{erf}\,W = \frac{\Md}{\fmd} = \frac{[[p2_Md]] \cdot 1000}{[[p2_fmd]]} = [[p2_erfW]]\cmk</z>
+<z>Erforderliche Höhe (b = 20 cm) :: \mathrm{erf}\,h = \sqrt{\frac{6 \cdot \mathrm{erf}\,W}{b}} = \sqrt{\frac{6 \cdot [[p2_erfW]]}{20}} = [[p2_erfh]]\cm</z>
+<p><b>Gewählt: BSH GL24h, 20/68 cm</b> (17 Lamellen à 40&nbsp;mm; Breite = Stütze&nbsp;2 für volle Auflagerung).</p>
+<z>Querschnittswerte :: A = 20 \cdot 68 = [[p2_A]]\cmq \qquad W = \frac{b h^2}{6} = [[p2_W]]\cmk \qquad I = \frac{b h^3}{12} = [[p2_I]]\cmv</z>
+<h3>4.3&nbsp;&nbsp;Biegung, Schub und Kippen</h3>
+<z>Biegespannung in Feldmitte :: \sigmd = \frac{\Md}{W} = \frac{[[p2_Md]]}{[[p2_W]]} \cdot 1000 = [[p2_sig]]\Nmmq</z>
+<z>Höhenbeiwert :: \kh = 1{,}0 \quad \text{da } h = 680\mm > 600\mm</z>
+<div class="nw"><span class="nwt">Nachweis Biegung (EC&nbsp;5, 6.1.6)</span>\( \dfrac{\sigmd}{\kh \cdot \fmd} = \dfrac{[[p2_sig]]}{1{,}0 \cdot [[p2_fmd]]} = [[p2_eta_m]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<z>Schubspannung am Auflager :: \taud = \frac{1{,}5 \cdot \Vd}{\kcr \cdot A} = \frac{1{,}5 \cdot [[p2_Vd]]}{0{,}714 \cdot [[p2_A]]} \cdot 10 = [[p2_tau]]\Nmmq</z>
+<z>Bemessungsschubfestigkeit :: \fvd = \frac{\kmod \cdot \fvk}{\gM} = \frac{0{,}8 \cdot 3{,}5}{1{,}3} = [[p2_fvd]]\Nmmq</z>
+<div class="nw"><span class="nwt">Nachweis Schub (EC&nbsp;5, 6.1.7)</span>\( \dfrac{\taud}{\fvd} = \dfrac{[[p2_tau]]}{[[p2_fvd]]} = [[p2_eta_v]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<p><b>Kippen:</b> Der Obergurt wird durch die Deckenbalken im Abstand 62,5&nbsp;cm seitlich gehalten (Tab. 6-1, Fall 1b);
+die Last greift am gedrückten Rand an → Zuschlag \(2h\).</p>
+<z>Ersatzstablänge :: \lef = a + 2h = 62{,}5 + 2 \cdot 68 = [[p2_lef1]]\cm</z>
+<z>Kippschlankheit :: \frac{\lef \cdot h}{b^2} = \frac{1985 \cdot 680}{200^2} = [[p2_kipp1]] \le 100 \;\Rightarrow\; \kcrit = 1{,}0</z>
+<div class="nw"><span class="nwt">Nachweis Kippen (EC&nbsp;5, 6.3.3)</span>\( \dfrac{\sigmd}{\kcrit \cdot \fmd} = \dfrac{[[p2_sig]]}{1{,}0 \cdot [[p2_fmd]]} = [[p2_eta_k]] \le 1{,}0 \)<span class="ok">✓</span></div>
+
+<!--PAGE: 4 Pos. 2 – Unterzug|Pos. 2-->
 <h3>4.4&nbsp;&nbsp;Querdruck</h3>
-<p>Wirksame Länge \(\lef = \ell + 2 \cdot 30\) mm. \(\kcn = 1{,}75\) (BSH, Einzelauflager) nur, wenn die nächste Lasteinleitung
+<p>Wirksame Kontaktlänge \(\lef = \ell + 2 \cdot 30\) mm. \(\kcn = 1{,}75\) (BSH, Einzelauflager) nur, wenn die nächste Lasteinleitung
 mindestens \(2h = 1360\) mm entfernt ist, sonst \(\kcn = 1{,}0\).</p>
 <div class="bild">[[sk_querdruck]]</div>
 <div class="bu"><b>Bild #:</b> Lasteinleitung unter Stütze 1 und am Auflager (Maße in mm)</div>
 <p><b>a) Unter Stütze 1:</b> Die Deckenbalken liegen im lichten Abstand \(\ell_1 = [[qd_l1]]\mm < 1360\mm\) → \(\kcn = 1{,}0\).</p>
-<div class="nw">\( \sigcnd = \dfrac{[[qd_a_F]] \cdot 10}{18{,}0 \cdot 12{,}0} = [[qd_a_sig]]\Nmmq \qquad
-  \fcnd = \dfrac{0{,}9}{1{,}3} \cdot 2{,}5 = [[qd_a_f]] \qquad \dfrac{[[qd_a_sig]]}{1{,}0 \cdot [[qd_a_f]]} = [[qd_a_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
-<p><b>b) Auflager auf Stütze 2:</b> ℓ&nbsp;=&nbsp;200&nbsp;mm ≤ 400&nbsp;mm, Überstand 50&nbsp;mm ≥ 30&nbsp;mm → \(\lef = [[qd_b_lef]]\mm\), \(\kcn = 1{,}75\).</p>
-<div class="nw">\( \sigcnd = \dfrac{[[qd_b_F]] \cdot 10}{26{,}0 \cdot 20{,}0} = [[qd_b_sig]]\Nmmq \qquad
-  \fcnd = \dfrac{0{,}8}{1{,}3} \cdot 2{,}5 = [[qd_b_f]] \qquad \dfrac{[[qd_b_sig]]}{1{,}75 \cdot [[qd_b_f]]} = [[qd_b_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<z>Druckkraft (= N<sub>d</sub> Pos. 1, LF 2) :: \Fd = [[qd_a_F]]\kN \qquad \kmod = 0{,}9</z>
+<z>Wirksame Kontaktfläche :: \Aef = \lef \cdot b = (120 + 2 \cdot 30) \cdot 120\mm = 18{,}0 \cdot 12{,}0 = [[qd_a_A]]\cmq</z>
+<z>Querdruckspannung :: \sigcnd = \frac{\Fd}{\Aef} = \frac{[[qd_a_F]]}{[[qd_a_A]]} \cdot 10 = [[qd_a_sig]]\Nmmq</z>
+<z>Bemessungsquerdruckfestigkeit :: \fcnd = \frac{0{,}9 \cdot 2{,}5}{1{,}3} = [[qd_a_f]]\Nmmq</z>
+<div class="nw"><span class="nwt">Nachweis Querdruck unter Stütze 1 (EC&nbsp;5, 6.1.5)</span>\( \dfrac{\sigcnd}{\kcn \cdot \fcnd} = \dfrac{[[qd_a_sig]]}{1{,}0 \cdot [[qd_a_f]]} = [[qd_a_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<p><b>b) Auflager auf Stütze 2:</b> ℓ&nbsp;=&nbsp;200&nbsp;mm ≤ 400&nbsp;mm, Überstand 50&nbsp;mm ≥ 30&nbsp;mm → beidseitig +30&nbsp;mm, \(\kcn = 1{,}75\).</p>
+<z>Auflagerkraft (= V<sub>d</sub>, LF 2) :: \Fd = [[qd_b_F]]\kN \qquad \kmod = 0{,}8</z>
+<z>Wirksame Kontaktfläche :: \Aef = (200 + 2 \cdot 30) \cdot 200\mm = 26{,}0 \cdot 20{,}0 = [[qd_b_A]]\cmq</z>
+<z>Querdruckspannung :: \sigcnd = \frac{\Fd}{\Aef} = \frac{[[qd_b_F]]}{[[qd_b_A]]} \cdot 10 = [[qd_b_sig]]\Nmmq</z>
+<z>Bemessungsquerdruckfestigkeit :: \fcnd = \frac{0{,}8 \cdot 2{,}5}{1{,}3} = [[qd_b_f]]\Nmmq</z>
+<div class="nw"><span class="nwt">Nachweis Auflagerpressung auf Stütze 2 (EC&nbsp;5, 6.1.5)</span>\( \dfrac{\sigcnd}{\kcn \cdot \fcnd} = \dfrac{[[qd_b_sig]]}{1{,}75 \cdot [[qd_b_f]]} = [[qd_b_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
+
 <!--PAGE: 4 Pos. 2 – Unterzug, 5 Pos. 3|Pos. 2 / Pos. 3-->
 <h3>4.5&nbsp;&nbsp;Durchbiegung</h3>
-\[ k_{\mathrm{w}} = \frac{5 \cdot 6500^4}{384 \cdot 11\,500 \cdot [[p2_Imm]] \cdot 10^9} = [[kw_q]]\,\tfrac{\mathrm{mm}}{\mathrm{kN/m}} \qquad
-   k_{\mathrm{w,P}} = \frac{6500^3 \cdot 1000}{48 \cdot 11\,500 \cdot [[p2_Imm]] \cdot 10^9} = [[kw_P]]\,\tfrac{\mathrm{mm}}{\mathrm{kN}} \]
-\[ w_g = [[kw_q]] \cdot [[g]] = [[w_g]] \quad w_G = [[kw_P]] \cdot [[G1]] = [[w_G]] \quad w_q = [[w_q]] \quad w_S = [[w_S]] \quad w_W = [[w_W]]\mm \]
-\[ \winst = [[w_g]] + [[w_G]] + [[w_q]] + 0{,}5 \cdot [[w_S]] + 0{,}6 \cdot [[w_W]] = [[w_inst]]\mm \qquad
-   \wqs = [[w_g]] + [[w_G]] + 0{,}3 \cdot [[w_q]] = [[w_qs]]\mm \]
+<z>Durchbiegung je 1 kN/m Streckenlast :: k_{\mathrm{w}} = \frac{5 \cdot \ell^4}{384 \cdot E \cdot I} = \frac{5 \cdot 6500^4}{384 \cdot 11\,500 \cdot [[p2_Imm]] \cdot 10^9} = [[kw_q]]\,\tfrac{\mathrm{mm}}{\mathrm{kN/m}}</z>
+<z>Durchbiegung je 1 kN Einzellast :: k_{\mathrm{w,P}} = \frac{\ell^3}{48 \cdot E \cdot I} = \frac{6500^3 \cdot 1000}{48 \cdot 11\,500 \cdot [[p2_Imm]] \cdot 10^9} = [[kw_P]]\,\tfrac{\mathrm{mm}}{\mathrm{kN}}</z>
+<z>Durchbiegung aus ständigen Lasten :: w_g = [[kw_q]] \cdot [[g]] = [[w_g]]\mm \qquad w_G = [[kw_P]] \cdot [[G1]] = [[w_G]]\mm</z>
+<z>Durchbiegung aus Nutzlast :: w_q = [[kw_q]] \cdot [[q]] = [[w_q]]\mm</z>
+<z>Durchbiegung aus Schnee und Wind :: w_S = [[kw_P]] \cdot [[S1]] = [[w_S]]\mm \qquad w_W = [[kw_P]] \cdot [[W1]] = [[w_W]]\mm</z>
+<z>Anfangsdurchbiegung (Q führend) :: \winst = [[w_g]] + [[w_G]] + [[w_q]] + 0{,}5 \cdot [[w_S]] + 0{,}6 \cdot [[w_W]] = [[w_inst]]\mm</z>
+<z>Quasi-ständiger Anteil (ψ<sub>2</sub>) :: \wqs = [[w_g]] + [[w_G]] + 0{,}3 \cdot [[w_q]] = [[w_qs]]\mm</z>
+<z>Kriechverformung :: \wcreep = \kdef \cdot \wqs = 0{,}6 \cdot [[w_qs]] = [[w_creep]]\mm</z>
+<p><b>Nachweise der Durchbiegung</b> (EC&nbsp;5, 7.2 mit NA):</p>
 <table class="tab">
   <tr><th class="l">Nachweis</th><th>Durchbiegung</th><th>Grenzwert</th><th>η</th></tr>
-  <tr><td>\(\winst\) (Nutzlast führend)</td><td class="c">[[w_inst]] mm</td><td class="c">ℓ/300 = [[l300]] mm</td><td class="c">[[eta_w1]] ✓</td></tr>
-  <tr><td>\(w_{\mathrm{fin}} = \winst + 0{,}6 \cdot \wqs\)</td><td class="c">[[w_inst]] + [[w_creep]] = [[w_fin]] mm</td><td class="c">ℓ/200 = [[l200]] mm</td><td class="c">[[eta_w2]] ✓</td></tr>
-  <tr><td>\(w_{\mathrm{net,fin}} = 1{,}6 \cdot \wqs\) (\(w_{\mathrm{c}} = 0\))</td><td class="c">[[w_net]] mm</td><td class="c">ℓ/300 = [[l300]] mm</td><td class="c">[[eta_w3]] ✓</td></tr>
+  <tr><td>Anfangsdurchbiegung \(\winst\)</td><td class="c">[[w_inst]] mm</td><td class="c">ℓ/300 = [[l300]] mm</td><td class="c">[[eta_w1]] ✓</td></tr>
+  <tr><td>Enddurchbiegung \(w_{\mathrm{fin}} = \winst + \wcreep\)</td><td class="c">[[w_inst]] + [[w_creep]] = [[w_fin]] mm</td><td class="c">ℓ/200 = [[l200]] mm</td><td class="c">[[eta_w2]] ✓</td></tr>
+  <tr><td>Netto-Enddurchbiegung \(w_{\mathrm{net,fin}} = \wqs + \wcreep\)</td><td class="c">[[w_qs]] + [[w_creep]] = [[w_net]] mm</td><td class="c">ℓ/300 = [[l300]] mm</td><td class="c">[[eta_w3]] ✓</td></tr>
 </table>
 
 <h2 class="pos">5&nbsp;&nbsp;Pos. 3 – Stütze 2 (KVH C24, ℓ = 2,60 m, 2 Stück)</h2>
-<p>Belastung = Auflagerkraft des Unterzugs + Eigenlast:
-\(G_{\mathrm{k}} = [[VGk]] + [[eg_st2_a]] = [[G3]]\kN\), \(Q_{\mathrm{k}} = [[VQk]]\), \(S_{\mathrm{k}} = [[VSk]]\), \(W_{\mathrm{k}} = [[VWk]]\kN\).</p>
+<z>Einwirkungen (Auflagerkraft UZ + Eigenlast) :: G_{\mathrm{k}} = [[VGk]] + [[eg_st2_a]] = [[G3]]\kN \quad Q_{\mathrm{k}} = [[VQk]] \quad S_{\mathrm{k}} = [[VSk]] \quad W_{\mathrm{k}} = [[VWk]]\kN</z>
+<p><b>Lastfallkombinationen</b> – maßgebend ist das größte \(N_{\mathrm{d}}/\kmod\):</p>
 [[tab_p3_lk]]
-\[ \Nd = 1{,}35 \cdot [[G3]] + 1{,}5 \cdot [[VQk]] = [[p3_Nd]]\kN \qquad \kmod = [[p3_kmod]] \]
-<p><b>Gewählt: KVH C24, 20/20 cm</b> – bündig mit dem Unterzug; maßgebend für die Größe ist die Auflagerpressung
-(erf&nbsp;A<sub>ef</sub> = [[qd_b_erfA]]&nbsp;cm² → erf&nbsp;b = [[qd_b_erfb]]&nbsp;cm, Kap.&nbsp;4.4&nbsp;b).</p>
-\[ i = 0{,}289 \cdot 20 = [[p3_i]]\cm \qquad \lambda = \frac{260}{[[p3_i]]} = [[p3_lam]] \;\Rightarrow\; \kc = [[p3_kc]] \qquad
-   \fcd = \frac{0{,}8}{1{,}3} \cdot 21 = [[p3_fc0d]]\Nmmq \]
-<div class="nw">\( \sigcd = \dfrac{[[p3_Nd]]}{[[p3_A]]} \cdot 10 = [[p3_sig]]\Nmmq \qquad
-  \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p3_sig]]}{[[p3_kc]] \cdot [[p3_fc0d]]} = [[p3_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
+<z>Bemessungsnormalkraft (LF 2) :: \Nd = 1{,}35 \cdot [[G3]] + 1{,}5 \cdot [[VQk]] = [[p3_Nd]]\kN \qquad \kmod = [[p3_kmod]]</z>
+<z>Bemessungsdruckfestigkeit :: \fcd = \frac{\kmod \cdot \fck}{\gM} = \frac{0{,}8 \cdot 21}{1{,}3} = [[p3_fc0d]]\Nmmq</z>
+<p><b>Gewählt: KVH C24, 20/20 cm</b> – bündig mit dem Unterzug (Auflagerpressung: erf&nbsp;b = [[qd_b_erfb]]&nbsp;cm, Kap.&nbsp;4.4&nbsp;b).</p>
+<z>Querschnittswerte :: A = 20 \cdot 20 = [[p3_A]]\cmq \qquad i = 0{,}289 \cdot 20 = [[p3_i]]\cm</z>
+<z>Knicklänge, Schlankheit, Knickbeiwert :: \lef = 1{,}0 \cdot 260 = 260\cm \qquad \lambda = \frac{\lef}{i} = \frac{260}{[[p3_i]]} = [[p3_lam]] \;\Rightarrow\; \kc = [[p3_kc]]\;\text{(Tab.)}</z>
+<z>Druckspannung :: \sigcd = \frac{\Nd}{A} = \frac{[[p3_Nd]]}{[[p3_A]]} \cdot 10 = [[p3_sig]]\Nmmq</z>
+<div class="nw"><span class="nwt">Nachweis Druck mit Knicken (EC&nbsp;5, 6.3.2)</span>\( \dfrac{\sigcd}{\kc \cdot \fcd} = \dfrac{[[p3_sig]]}{[[p3_kc]] \cdot [[p3_fc0d]]} = [[p3_eta]] \le 1{,}0 \)<span class="ok">✓</span></div>
 <p><b>Lasten je Fundament:</b> G<sub>k</sub> = [[G3]]&nbsp;kN, Q<sub>k</sub> = [[VQk]]&nbsp;kN, S<sub>k</sub> = [[VSk]]&nbsp;kN,
 W<sub>k</sub> = [[VWk]]&nbsp;kN; größter Bemessungswert max&nbsp;N<sub>d</sub> = [[p3_NmaxF]]&nbsp;kN (LF&nbsp;[[p3_NmaxF_lf]]).
 Fußpunkt auf Sperrbahn, mit verzinkten Stahlwinkeln gesichert.</p>
