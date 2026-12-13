@@ -5,8 +5,8 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 
 ## Abgabedokument
 
-**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung: Deckblatt + 8 Seiten A4 mit 3 Skizzen; jede Rechenzeile
-ist beschriftet (was berechnet wird), jeder Nachweis mit EC-5-Abschnitt
+**`Hausarbeit_Holzbau_B3.pdf`** – statische Berechnung: Deckblatt + 8 Seiten A4 mit 3 Skizzen; wichtige Rechenschritte
+beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jeder Nachweis mit Titel und EC-5-Abschnitt
 (Deckblatt und Inhaltsverzeichnis nach dem Beispiel der Aufgabenstellung, Seitenkopf mit Kapitel/Position):
 
 | Seite | Inhalt |

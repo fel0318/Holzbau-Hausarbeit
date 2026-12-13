@@ -248,7 +248,8 @@ inhalt = re.sub(r"\[\[([A-Za-z0-9_]+)\]\]", lambda m: S[m.group(1)], vorlage)
 def rechenzeile(m):
     """<z>Beschriftung :: Formel</z> → Zeile mit Beschriftung links und Formel rechts."""
     lbl, formel = (x.strip() for x in m.group(1).split("::", 1))
-    return (f'<div class="rz"><div class="rl">{lbl}</div>'
+    rl = f'<div class="rl">{lbl}</div>' if lbl else ""
+    return (f'<div class="rz">{rl}'
             f'<div class="rf">\\(\\displaystyle {formel}\\)</div></div>')
 
 
