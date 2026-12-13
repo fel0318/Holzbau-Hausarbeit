@@ -15,7 +15,7 @@ Aufgabe 1 – Holzhaus" (Vorlesung Holzbau, Prof. Dr.-Ing. Jonas Schmidt).
 | 2 | Kap. 1: Aufgabe und statisches System, Annahmen, Baustoffe C24/GL24h, γ/ψ/KLED/k_mod |
 | 3 | Kap. 2: Lastannahmen (Decke als Zweifeldträger → Einzugsbreite 5,00 m) · Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm**, η = 0,68 |
 | 4–5 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Biegung 0,86, Schub 0,81, Kippen 0,86, Querdruck 0,89 / 0,81, Durchbiegung ≤ 0,53 |
-| 6 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, η = 0,26, Lasten je Fundament (max N_d = 119,52 kN) |
+| 6 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, η = 0,26, Lasten je Fundament (max N_d = 119,51 kN) |
 | 7 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
 
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer, M 1:50**:

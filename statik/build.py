@@ -89,30 +89,25 @@ def tab_anteile_mv(EM, EV, TM, TV):
     return f'<table class="tab">{k}{"".join(z)}</table>'
 
 
-def tab_lk(zeilen, mg, sym, einh):
-    k = (f'<tr><th>LF</th><th class="l">Kombination</th><th>k<sub>mod</sub></th>'
-         f'<th>{sym}<sub>d</sub> [{einh}]</th><th>{sym}<sub>d</sub> / k<sub>mod</sub></th></tr>')
+def faktor(f):
+    t = fz(f, 2)
+    return t[:-1] if t.endswith("0") and not t.endswith(",00") else t
+
+
+def tab_lk(zeilen, mg, sym, einh, Ek, titel=None):
+    k = ""
+    if titel:
+        k += f'<tr><th class="l titel" colspan="6">{titel}</th></tr>'
+    k += (f'<tr><th>LF</th><th class="l">Kombination</th><th>KLED<br><span class="grau">(kürzeste)</span></th>'
+          f'<th>k<sub>mod</sub></th><th>{sym}<sub>d</sub> [{einh}]</th><th>{sym}<sub>d</sub> / k<sub>mod</sub></th></tr>')
     z = []
     for r in zeilen:
         ist = r["lf"] == mg["lf"]
+        weg = " + ".join(f"{faktor(f)}·{fz(Ek[e], 2)}" for f, e in r["faktoren"])
         q = f"<b>{fz(r['quot'], 1)}</b> ← max" if ist else fz(r["quot"], 1)
         z.append(f'<tr{" class=mg" if ist else ""}>' + zelle(str(r["lf"])) + zelle(r["name"], "l") +
-                 zelle(fz(r["kmod"], 1)) + zelle(fz(r["Ed"], 2)) + zelle(q) + "</tr>")
-    return f'<table class="tab lk">{k}{"".join(z)}</table>'
-
-
-def tab_lk_mv(zm, zv, mgm, mgv):
-    k = ('<tr><th>LF</th><th class="l">Kombination</th><th>k<sub>mod</sub></th>'
-         '<th>M<sub>d</sub> [kNm]</th><th>M<sub>d</sub> / k<sub>mod</sub></th>'
-         '<th>V<sub>d</sub> [kN]</th><th>V<sub>d</sub> / k<sub>mod</sub></th></tr>')
-    z = []
-    for m, v in zip(zm, zv):
-        assert m["lf"] == v["lf"] and m["kmod"] == v["kmod"]
-        im, iv = m["lf"] == mgm["lf"], v["lf"] == mgv["lf"]
-        qm = f"<b>{fz(m['quot'], 1)}</b> ← max" if im else fz(m["quot"], 1)
-        qv = f"<b>{fz(v['quot'], 1)}</b> ← max" if iv else fz(v["quot"], 1)
-        z.append(f'<tr{" class=mg" if (im or iv) else ""}>' + zelle(str(m["lf"])) + zelle(m["name"], "l") +
-                 zelle(fz(m["kmod"], 1)) + zelle(fz(m["Ed"], 2)) + zelle(qm) + zelle(fz(v["Ed"], 2)) + zelle(qv) + "</tr>")
+                 zelle(r["kled"]) + zelle(fz(r["kmod"], 1)) + zelle(f"{weg} = <b>{fz(r['Ed'], 2)}</b>", "r") +
+                 zelle(q) + "</tr>")
     return f'<table class="tab lk">{k}{"".join(z)}</table>'
 
 
@@ -227,14 +222,15 @@ assert abs(RC.rd((R["p2_qd"] * RC.L + R["p2_Pd"]) / 2, 2) - R["p2_Vd"]) <= RC.D(
 S.update(
     tab_lastzus=tab_lastzus(),
     tab_p1_ant=tab_anteile({"G": R["G1"], "S": R["S1"], "W": R["W1"]}, RC.T1, "kN", "N"),
-    tab_p1_lk=tab_lk(RC.LK1, RC.MG1, "N", "kN"),
+    tab_p1_lk=tab_lk(RC.LK1, RC.MG1, "N", "kN", RC.E1),
     tab_p2_mk=tab_p2_mk(),
     tab_p2_ant=tab_anteile_mv({"G": R["MGk"], "Q": R["MQk"], "S": R["MSk"], "W": R["MWk"]},
                               {"G": R["VGk"], "Q": R["VQk"], "S": R["VSk"], "W": R["VWk"]}, RC.TM, RC.TV),
-    tab_p2_lk=tab_lk_mv(RC.LK2M, RC.LK2V, RC.MG2, RC.MG2V),
+    tab_p2_lk=(tab_lk(RC.LK2M, RC.MG2, "M", "kNm", RC.EM, "Biegemoment in Feldmitte (M<sub>k</sub> aus Tabelle oben)") +
+               tab_lk(RC.LK2V, RC.MG2V, "V", "kN", RC.EV, "Querkraft am Auflager (V<sub>k</sub> aus Tabelle oben)")),
     tab_winst=tab_winst(), tab_wqs=tab_wqs(),
     tab_p3_ant=tab_anteile({"G": R["G3"], "Q": R["VQk"], "S": R["VSk"], "W": R["VWk"]}, RC.T3, "kN", "N"),
-    tab_p3_lk=tab_lk(RC.LK3, RC.MG3, "N", "kN"),
+    tab_p3_lk=tab_lk(RC.LK3, RC.MG3, "N", "kN", RC.E3),
     tab_fund=tab_fund(), tab_bauteile=tab_bauteile(), tab_nachweise=tab_nachweise(),
 )
 S.update(skizzen.alle())

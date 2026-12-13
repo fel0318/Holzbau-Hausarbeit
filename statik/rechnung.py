@@ -105,10 +105,12 @@ def lk_tabelle(Ek, akt, terme=None):
     zeilen = []
     for i, (name, leit, begl) in enumerate(kombinationen(akt), 1):
         summanden = [t["G"]] + ([t[leit]] if leit else []) + [t[b + "0"] for b in begl]
-        Ed = sum(summanden)
+        # E_d ohne Zwischenrundung (nachrechenbar aus Faktor · E_k), erst am Ende auf 0,01 gerundet
+        faktoren = [(gG, "G")] + ([(gQ, leit)] if leit else []) + [(PSI0[b] * gQ, b) for b in begl]
+        Ed = rd(sum(f * Ek[k] for f, k in faktoren), 2)
         dauer = max([KLED["G"]] + [KLED[x] for x in ([leit] if leit else []) + begl], key=RANG.index)
         km = KMOD[dauer]
-        zeilen.append(dict(lf=i, name=name, summanden=summanden, Ed=Ed, kled=dauer, kmod=km,
+        zeilen.append(dict(lf=i, name=name, summanden=summanden, faktoren=faktoren, Ed=Ed, kled=dauer, kmod=km,
                            quot=rd(Ed / km, 1)))
     mg = max(zeilen, key=lambda z: Ed_q(z))
     return zeilen, mg
