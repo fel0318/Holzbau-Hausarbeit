@@ -23,8 +23,7 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 Vorderansicht, Seitenansicht und Draufsicht (Projektionsmethode 1, Blickrichtungen V und S) mit
 Achsen 1–3 / A, Bemaßung nach DIN 1356 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten
 (±0,00 / +2,60 / +3,28 / +7,28), Positionen und Querschnitten, Stahlteilen (Lagesicherung),
-Bauteilliste (1,1904 m³ Holz), Allgemeinen Hinweisen für den Architekten, Legende, Maßstabsleiste und
-Plankopf nach dem Beispiel der Aufgabenstellung.
+Bauteilliste (1,1904 m³ Holz), Maßstabsleiste und kompaktem Plankopf (120 × 40 mm).
 
 **Wichtig:** Laut Aufgabenstellung ist die Zeichnung als **Handzeichnung mit Plankopf** abzugeben –
 das A3-Blatt dient als maßstäbliche Vorlage (Druck in A3 mit 100 %, nicht „an Seite anpassen“).

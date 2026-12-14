@@ -2,8 +2,8 @@
 """Zeichnung Semesteraufgabe B3 Holzbau – ein Blatt A3 quer (420 x 297 mm), Vorlage fuer die Handzeichnung.
 
 Inhalt: Vorderansicht, Seitenansicht und Draufsicht im Massstab 1:50 (Anordnung nach Projektionsmethode 1)
-mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste, Hinweisen fuer den Architekten,
-Legende, Massstabsleiste und Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
+mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste, Massstabsleiste und
+kompaktem Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
 
 Aufruf:  python3 zeichnung_a3.py   ->  zeichnung_a3.svg / zeichnung_a3.html
          node pdf_a3.js            ->  ../Zeichnung_Holzbau_B3_A3.pdf (mit Beschriftungspruefung)
@@ -41,8 +41,8 @@ assert X_DB[4] + B_DB / 2 < L / 2 - B1 / 2 and L / 2 + B1 / 2 < X_DB[5] - B_DB /
 XV0, YG = 62.0, 172.0           # Vorderansicht: Achse 1 / +-0,00
 YA = 233.0                      # Draufsicht: Achse A
 XS = 248.0                      # Seitenansicht: Achse A
-NX0, NX1 = 302.0, 406.0         # Spalte Bauteilliste / Hinweise / Legende
-PK = (230.0, 222.0, 410.0, 287.0)   # Plankopf
+PK = (290.0, 247.0, 410.0, 287.0)   # Plankopf 120 x 40 mm
+NX0, NX1 = 302.0, 408.0         # Bauteilliste oben rechts
 X_FALZ = 210.0                  # Falzmarke A3 -> A4 (Plankopf bleibt vorne)
 
 
@@ -192,11 +192,6 @@ class Blatt:
         self.circle(x, y, r, LW_D, "#fff")
         self.text(x, y + 0.36 * size, lab, size, "middle")
 
-    def bruch_h(self, x1, x2, y, amp=1.1, n=None):
-        """Waagerechte Bruchlinie (Zickzack) von x1 bis x2."""
-        n = n or max(3, int((x2 - x1) / 5.0))
-        self.poly([(x1 + (x2 - x1) * k / n, y + (0 if k in (0, n) else (amp if k % 2 else -amp))) for k in range(n + 1)], LW_D)
-
     def bruch_v(self, x, y1, y2, amp=0.9):
         ym = 0.5 * (y1 + y2)
         self.poly([(x, y1 - 1.0), (x, ym - 1.2), (x + amp, ym - 0.4), (x - amp, ym + 0.4), (x, ym + 1.2), (x, y2 + 1.0)], LW_D)
@@ -345,12 +340,9 @@ def draufsicht(b):
             b.line(xs_frei[i], yk, xs_frei[i + 1], yk, LW_BT)
     b.line(X(XA), Y(BU / 2), X(XA), Y(-BU / 2), LW_BT)
     b.line(X(XE), Y(BU / 2), X(XE), Y(-BU / 2), LW_BT)
-    # Deckenbalken (angedeutet) mit Bruchkanten
+    # Deckenbalken (angedeutet, gerade abgeschnitten)
     for x in X_DB:
-        for xk in (X(x - B_DB / 2), X(x + B_DB / 2)):
-            b.line(xk, Y(STUB), xk, Y(-STUB), LW_D)
-    for yb in (Y(STUB), Y(-STUB)):
-        b.bruch_h(X(X_DB[0]) - 3.0, X(X_DB[-1]) + 3.0, yb, n=36)
+        b.rect(X(x - B_DB / 2), Y(STUB), X(x + B_DB / 2), Y(-STUB), LW_D)
     # Stuetze 1 (Kopf, sichtbar) und Stuetzen 2 (verdeckt unter dem Unterzug)
     b.holz(X(L / 2 - B1 / 2), Y(B1 / 2), X(L / 2 + B1 / 2), Y(-B1 / 2), LW_BT)
     for xa in (0.0, L):
@@ -388,16 +380,16 @@ def draufsicht(b):
     b.text(36.0, YA - 11.0, "S", 3.5, "start", "bold")
 
 
-def spalte_rechts(b):
-    # ---------------------------------------------------------- Bauteilliste
-    y = 19.5
-    b.text(NX0, y, "Bauteilliste (Holzliste)", 3.5, "start", "bold")
+def bauteilliste(b):
+    """Bauteilliste (Holzliste) oben rechts, darunter die Massstabsleiste."""
     spalten = [(NX0, "Pos."), (NX0 + 9, "Bauteil"), (NX0 + 31, "Stk."), (NX0 + 39, "Material"),
-               (NX0 + 61, "b/h [cm]"), (NX0 + 77, "ℓ [m]"), (NX0 + 90, "V [m³]")]
+               (NX0 + 61, "b/h [cm]"), (NX0 + 77, "ℓ [m]"), (NX0 + 91, "V [m³]")]
     zeilen = [("1", "Stütze 1", 1, "KVH C24", "12/12", H1, B1 * B1),
               ("2", "Unterzug", 1, "BSH GL24h", "20/68", LU, BU * HU),
               ("3", "Stütze 2", 2, "KVH C24", "20/20", H2, B2 * B2)]
-    yt, rh = y + 2.5, 4.6
+    rh = 4.6
+    yt = 22.0
+    b.text(NX0, yt - 2.5, "Bauteilliste (Holzliste)", 3.5, "start", "bold")
     b.rect(NX0, yt, NX1, yt + rh * 5, LW_D)
     b.rect(NX0, yt, NX1, yt + rh, LW_D, "#ececec")
     for i in range(1, 5):
@@ -413,159 +405,47 @@ def spalte_rechts(b):
         for (xc, _), wert in zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 4))):
             b.text(xc + 0.6, yt + (j + 1) * rh + 3.3, wert, 2.3)
     b.text(NX0 + 0.6, yt + 4 * rh + 3.3, "Summe Holz", 2.3, "start", "bold")
-    b.text(NX0 + 90.6, yt + 4 * rh + 3.3, komma(vsum, 4), 2.3, "start", "bold")
-    b.text(NX0, yt + 5 * rh + 3.4, "Längen = Systemlängen; Unterzug 6,50 + 2 × 0,10 + 2 × 0,05 = 6,80 m", 2.1)
+    b.text(spalten[-1][0] + 0.6, yt + 4 * rh + 3.3, komma(vsum, 4), 2.3, "start", "bold")
+    b.text(NX0, yt + 5 * rh + 3.4, "Unterzug: 6,50 + 2 × 0,10 + 2 × 0,05 = 6,80 m", 2.1)
 
-    # ---------------------------------------------------------- Allgemeine Hinweise
-    y = yt + 5 * rh + 11.5
-    b.text(NX0, y, "Allgemeine Hinweise", 3.5, "start", "bold")
-    hinweise = [
-        ["Maße in m, Maße unter 1 m in cm (DIN 1356). Höhen bezogen auf",
-         "±0,00 = OK Fußboden = Fußpunkt der Stützen 2."],
-        ["System: Unterzug Einfeldträger, Stützweite ℓ = 6,50 m (Achsmaß);",
-         "Stützen 1 und 2 gelenkig gelagerte Pendelstützen (Eulerfall 2)."],
-        ["Baustoffe: Stützen KVH C24 (DIN EN 338), Unterzug BSH GL24h",
-         "(DIN EN 14080); Nutzungsklasse 1; Holzfeuchte beim Einbau 15 ± 3 %."],
-        ["Auflager Unterzug: volle Aufstandsfläche 20 × 20 cm auf Stütze 2;",
-         "Überstand ≥ 3 cm (gewählt 5 cm) über die Außenkante der Stütze."],
-        ["Deckenbalken (e = 62,5 cm, Zweifeldträger 2 × 4,00 m) liegen auf dem",
-         "Unterzug und sind an jedem Kreuzungspunkt zug- und druckfest",
-         "anzuschließen (z. B. Winkelverbinder) → Kippsicherung des Unterzugs."],
-        ["Alle Anschlüsse gelenkig, konstruktiv mit verzinkten Stahlteilen;",
-         "Lagesicherung gegen Verschieben und Abheben (s. Vorderansicht)."],
-        ["Holzschutz: Gebrauchsklasse GK 0 nach DIN 68800, kein chemischer",
-         "Holzschutz; Sperrbahn zwischen Stützenfuß und Fundament."],
-        ["Keine Durchbrüche, Bohrungen oder Ausklinkungen im Unterzug ohne",
-         "Rücksprache mit dem Tragwerksplaner."],
-        ["Lasten je Stütze 2 in das Fundament (charakteristisch): G = 48,1 kN;",
-         "Q = 32,5 kN; S = 6,5 kN; W = 1,0 kN; max N_{d} = 119,5 kN (LF 7).",
-         "Stütze 1 aus dem Dach: G = 10,0 kN; S = 13,0 kN; W = 2,0 kN."],
-        ["Lichte Höhe unter dem Unterzug: 2,60 m."],
-        ["Grundlage: Statische Berechnung zur Semesteraufgabe B3 (EC 5)."],
-    ]
-    yy = y + 4.6
-    for i, h in enumerate(hinweise):
-        b.text(NX0, yy, f"{i + 1}.", 2.3)
-        for k, z in enumerate(h):
-            b.text(NX0 + 4.4, yy + k * 3.3, z, 2.3)
-        yy += len(h) * 3.3 + 0.9
-
-    # ---------------------------------------------------------- Legende
-    y = yy + 4.4
-    b.text(NX0, y, "Legende", 3.5, "start", "bold")
-    leg = [("bt", "Bauteil Pos. 1–3, sichtbare Kante"), ("vd", "verdeckte Kante"), ("ax", "Achse mit Achsbezeichnung"),
-           ("an", "angrenzendes Bauteil (nur angedeutet)"), ("hz", "Holzquerschnitt (Hirnholz- bzw. Bruchfläche)"),
-           ("br", "Bruchkante"), ("st", "Stahlteil, verzinkt (Winkel / Lochblech)"),
-           ("ko", "Höhenkote OK / UK (Rohbau)"), ("hl", "Hinweislinie")]
-    yy = y + 5.0
-    x0, x1 = NX0 + 1.0, NX0 + 15.0
-    for art, txt in leg:
-        ym = yy - 0.9
-        if art == "bt":
-            b.line(x0, ym, x1, ym, LW_BT)
-        elif art == "vd":
-            b.line(x0, ym, x1, ym, LW_VD, STRICH)
-        elif art == "ax":
-            b.line(x0, ym, x1 - 3.8, ym, LW_D, STRICHPUNKT, offset=5.0)
-            b.achskreis(x1 - 1.9, ym, "1", 1.8, 2.2)
-        elif art == "an":
-            b.line(x0, ym, x1, ym, LW_D)
-        elif art == "hz":
-            b.holz(x0 + 5.5, ym - 1.6, x0 + 8.5, ym + 1.6)
-        elif art == "br":
-            b.bruch_h(x0, x1, ym, 0.8, n=8)
-        elif art == "st":
-            b.winkel_l(x0 + 4.5, ym + 0.9, -1, -1, 2.2)
-            b.winkel_l(x0 + 6.5, ym + 0.9, +1, -1, 2.2)
-            b.rect(x0 + 10.0, ym - 1.4, x0 + 13.0, ym + 1.4, LW_VD, "#d9d9d9")
-        elif art == "ko":
-            b.poly([(x0 + 4.0, ym + 0.9), (x0 + 2.75, ym - 1.1), (x0 + 5.25, ym - 1.1)], 0.1, "#000", True)
-            b.line(x0, ym + 0.9, x0 + 6.5, ym + 0.9, LW_D)
-            b.poly([(x0 + 10.5, ym - 1.1), (x0 + 9.25, ym + 0.9), (x0 + 11.75, ym + 0.9)], 0.1, "#000", True)
-            b.line(x0 + 8.0, ym - 1.1, x1, ym - 1.1, LW_D)
-        elif art == "hl":
-            b.circle(x0 + 0.6, ym + 0.8, 0.45, 0.1, "#000")
-            b.poly([(x0 + 0.6, ym + 0.8), (x0 + 5.0, ym - 1.0), (x1, ym - 1.0)], LW_D)
-        b.text(NX0 + 18.0, yy, txt, 2.3)
-        yy += 4.4
-
-    # ---------------------------------------------------------- Massstabsleiste 1:50
-    y = yy + 3.0
+    # Massstabsleiste 1:50
+    y = yt + 5 * rh + 13.0
     b.text(NX0, y, "Maßstabsleiste M 1:50", 2.5, "start", "bold")
-    yl = y + 3.5
+    yl = y + 2.0
     for k in range(4):
         b.rect(NX0 + k * S, yl, NX0 + (k + 1) * S, yl + 1.6, 0.25, "#000" if k % 2 == 0 else "#fff")
     for k in range(5):
         b.text(NX0 + k * S, yl + 5.0, f"{k}" + (" m" if k == 4 else ""), 2.3, "middle" if k < 4 else "start")
-    return yl + 5.0
 
 
 def plankopf(b):
-    """Plankopf nach dem Beispiel der Aufgabenstellung (Holzbau Atlas), 180 x 65 mm."""
+    """Kompakter Plankopf, 120 x 40 mm: Hochschule, Planinhalt, Verfasser/Datum, Massstab/Plan-Nr./Blatt."""
     x0, y0, x1, y1 = PK
     b.rect(x0, y0, x1, y1, LW_BT, "#fff")
-    # Zeile 1: Auftrags-Nr. + Aenderungstabelle
-    ya = y0 + 15.0
-    b.line(x0, ya, x1, ya, LW_BT)
-    b.line(x0 + 50, y0, x0 + 50, ya, LW_VD)
-    b.text(x0 + 1.5, y0 + 3.6, "Auftrags-Nr.", 2.0)
-    b.text(x0 + 1.5, y0 + 10.5, "B3 · WS 2026/27", 3.2, "start", "bold")
-    cols = [x0 + 50, x0 + 62, x0 + 82, x0 + 102, x1]
-    for xc in cols[1:-1]:
-        b.line(xc, y0, xc, ya, LW_D)
-    for k in (1, 2):
-        b.line(x0 + 50, y0 + k * 4.8, x1, y0 + k * 4.8, LW_D)
-    for xc, t in zip(cols, ("Index", "Datum", "Name", "Änderung")):
-        b.text(xc + 1.2, ya - 1.6, t, 2.0)
-    # Zeile 2: Hochschule/Verfasser | Bauherr/Bauwerk/Gegenstand | Bearbeitung, Massstab, Blatt
-    yb = y1 - 6.0
-    xv, xm = x0 + 58, x0 + 124
-    b.line(xv, ya, xv, yb, LW_VD)
-    b.line(xm, ya, xm, yb, LW_VD)
-    b.text(x0 + 1.5, ya + 5.0, "Technische Hochschule Nürnberg", 2.9, "start", "bold")
-    for k, t in enumerate(("Georg Simon Ohm", "Fakultät Bauingenieurwesen", "Vorlesung Holzbau",
-                           "Prof. Dr.-Ing. Jonas Schmidt")):
-        b.text(x0 + 1.5, ya + 8.6 + 3.4 * k, t, 2.3)
-    b.line(x0, ya + 21.5, xv, ya + 21.5, LW_D)
-    b.text(x0 + 1.5, ya + 25.0, "Verfasser", 2.0)
-    b.text(x0 + 1.5, ya + 29.6, "Felix ____________________", 2.8)
-    b.text(x0 + 1.5, ya + 34.6, "Matr.-Nr. 3909852", 2.8)
-    hm = (yb - ya) / 3
-    for k in (1, 2):
-        b.line(xv, ya + k * hm, xm, ya + k * hm, LW_D)
-    felder = [("Bauherr", ["Privat (Semesteraufgabe B3)"]),
-              ("Bauwerk", ["Holzhaus – Decke über Erdgeschoss"]),
-              ("Gegenstand", ["Unterzug mit Stützen, Pos. 1–3:", "Draufsicht, Vorder- und Seitenansicht"])]
-    for k, (cap, werte) in enumerate(felder):
-        yk = ya + k * hm
-        b.text(xv + 1.2, yk + 3.0, cap, 2.0)
-        for j, w in enumerate(werte):
-            b.text(xv + 1.2, yk + 7.0 + j * 3.4, w, 2.6, "start", "bold" if k == 2 and j == 0 else "normal")
-    xr1, xr2 = xm + 16, xm + 36
-    rz = (yb - ya) / 7
-    for k in range(1, 7):
-        b.line(xm, ya + k * rz, x1, ya + k * rz, LW_D)
-    for xc in (xr1, xr2):
-        b.line(xc, ya, xc, ya + 4 * rz, LW_D)
-    b.text(xr1 + 1.0, ya + rz - 1.5, "Datum", 2.0)
-    b.text(xr2 + 1.0, ya + rz - 1.5, "Name", 2.0)
-    for k, t in enumerate(("Bearbeitet", "Gezeichnet", "Geprüft")):
-        yk = ya + (k + 2) * rz - 1.5
-        b.text(xm + 1.0, yk, t, 2.0)
-        if k < 2:
-            b.text(xr1 + 1.0, yk, "__.12.2026", 2.3)
-            b.text(xr2 + 1.0, yk, "Felix ____", 2.3)
-    xmid = xm + 27
-    b.line(xmid, ya + 4 * rz, xmid, ya + 6 * rz, LW_D)
-    for (xx, yy), cap, wert in (((xm, 4), "Maßstab", "1:50"), ((xmid, 4), "Blatt", "1 von 1"),
-                                ((xm, 5), "Plan-Nr.", "B3-01"), ((xmid, 5), "Index", "–")):
-        b.text(xx + 1.0, ya + yy * rz + 2.6, cap, 2.0)
-        b.text(xx + 1.0, ya + (yy + 1) * rz - 0.6, wert, 3.0, "start", "bold")
-    b.text(xm + 1.0, ya + 7 * rz - 1.3, "Ansichten nach Pfeilen V und S", 1.9)
-    # Zeile 3: Format
-    b.line(x0, yb, x1, yb, LW_BT)
-    b.text(x0 + 1.5, y1 - 1.8, "H/B = 297/420 (0,125 m²)", 2.2)
-    b.text(x1 - 1.5, y1 - 1.8, "maßstäblich nur bei Ausdruck in A3 (100 %)", 2.2, "end")
+    ya, yb, yc = y0 + 9.0, y0 + 21.0, y0 + 31.0
+    for yy, w in ((ya, LW_D), (yb, LW_D), (yc, LW_D)):
+        b.line(x0, yy, x1, yy, w)
+    # Hochschule / Vorlesung
+    b.text(x0 + 1.5, y0 + 3.9, "Technische Hochschule Nürnberg Georg Simon Ohm", 2.6, "start", "bold")
+    b.text(x0 + 1.5, y0 + 7.4, "Vorlesung Holzbau · Prof. Dr.-Ing. Jonas Schmidt", 2.3)
+    # Planinhalt
+    b.text(x0 + 1.5, ya + 3.0, "Semesteraufgabe B3 – Holzhaus", 2.0)
+    b.text(x0 + 1.5, ya + 7.0, "Unterzug mit Stützen, Pos. 1–3", 3.0, "start", "bold")
+    b.text(x0 + 1.5, ya + 10.6, "Draufsicht, Vorder- und Seitenansicht", 2.5)
+    # Verfasser / Datum
+    xd = x0 + 78
+    b.line(xd, yb, xd, yc, LW_D)
+    b.text(x0 + 1.5, yb + 3.0, "Verfasser", 2.0)
+    b.text(x0 + 1.5, yb + 7.6, "Felix ____________  Matr.-Nr. 3909852", 2.5)
+    b.text(xd + 1.2, yb + 3.0, "Datum", 2.0)
+    b.text(xd + 1.2, yb + 7.6, "__.12.2026", 2.5)
+    # Massstab / Plan-Nr. / Blatt
+    for k, (cap, wert) in enumerate((("Maßstab", "1:50"), ("Plan-Nr.", "B3-01"), ("Blatt", "1 von 1"))):
+        xk = x0 + k * 40
+        if k:
+            b.line(xk, yc, xk, y1, LW_D)
+        b.text(xk + 1.2, yc + 2.9, cap, 2.0)
+        b.text(xk + 1.2, y1 - 1.6, wert, 3.0, "start", "bold")
 
 
 def zeichne():
@@ -576,8 +456,7 @@ def zeichne():
     vorderansicht(b)
     seitenansicht(b)
     draufsicht(b)
-    y_ende = spalte_rechts(b)
-    assert y_ende < PK[1] - 3, y_ende
+    bauteilliste(b)
     plankopf(b)
     return b
 
