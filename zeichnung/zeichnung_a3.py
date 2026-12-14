@@ -41,8 +41,7 @@ assert X_DB[4] + B_DB / 2 < L / 2 - B1 / 2 and L / 2 + B1 / 2 < X_DB[5] - B_DB /
 XV0, YG = 62.0, 172.0           # Vorderansicht: Achse 1 / +-0,00
 YA = 233.0                      # Draufsicht: Achse A
 XS = 248.0                      # Seitenansicht: Achse A
-PK = (290.0, 247.0, 410.0, 287.0)   # Plankopf 120 x 40 mm
-NX0, NX1 = 24.0, 130.0          # Bauteilliste links unten
+PK = (210.0, 245.0, 410.0, 287.0)   # Plankopf 200 x 42 mm (von Falzmarke bis Rahmen)
 X_FALZ = 210.0                  # Falzmarke A3 -> A4 (Plankopf bleibt vorne)
 
 
@@ -188,11 +187,13 @@ class Blatt:
                 else:
                     self.line(s1, y1, s2, y1, LW_D, STRICHPUNKT)
 
-    def schnittsymbol(self, x, y, lab, r=2.6, size=3.0):
-        """Schnittkennzeichnung: Kreis mit Kennbuchstabe, schwarzes Dreieck in Blickrichtung (nach oben)."""
-        self.poly([(x - r * 0.75, y - r * 0.66), (x + r * 0.75, y - r * 0.66), (x, y - r - 3.0)], 0.1, "#000", True)
-        self.circle(x, y, r, LW_VD, "#fff")
-        self.text(x, y + 0.36 * size, lab, size, "middle", "bold")
+    def schnittsymbol(self, x, y, lab, seite, lg=7.0, size=3.5):
+        """Schnittkennzeichnung (DIN 1356): Blickrichtungspfeil senkrecht zur Schnittlinie, Kennbuchstabe daneben."""
+        self.pfeil(x, y, x, y - lg, LW_RAHMEN, 3.2)
+        if seite == "l":
+            self.text(x - 1.6, y - 2.4, lab, size, "end", "bold")
+        else:
+            self.text(x + 1.6, y - 2.4, lab, size, "start", "bold")
 
     def achskreis(self, x, y, lab, r=3.2, size=3.5):
         self.circle(x, y, r, LW_D, "#fff")
@@ -396,28 +397,29 @@ def draufsicht(b):
             luecken=[(y_p1 - 16.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)])
     b.achskreis(XD(L / 2), y_k, "2")
     xa_l, xa_r = XD(WX0) - 4.5, XD(WX1) + 10.0          # Schnittsymbole a-a links / rechts
-    b.achse(XD(WX0) - 10.0, YD, XD(WX1) + 1.0, YD, luecken=[(xa_l - 2.9, xa_l + 2.9)])
+    b.achse(XD(WX0) - 10.0, YD, XD(WX1) + 1.0, YD)
     b.achskreis(XD(WX0) - 13.2, YD, "A")
     # Schnittfuehrung a-a (Laengsschnitt in Unterzugachse, Blick nach hinten = nach oben im Plan)
-    b.line(xa_l + 2.5, YD, XD(XA) - 0.3, YD, LW_RAHMEN)
+    b.line(xa_l, YD, XD(XA) - 0.3, YD, LW_RAHMEN)
     b.line(XD(XE) + 0.3, YD, XD(XE) + 4.0, YD, LW_RAHMEN)
-    for xsym in (xa_l, xa_r):
-        b.schnittsymbol(xsym, YD, "a")
+    b.line(xv + 1.5, YD, xa_r, YD, LW_RAHMEN)
+    b.schnittsymbol(xa_l, YD, "a", "l")
+    b.schnittsymbol(xa_r, YD, "a", "r")
     b.pfeil(XD(WX0) - 14.0, YDp(0.95), XD(WX0) - 4.0, YDp(0.95))
     b.text(XD(WX0) - 14.0, YDp(0.95) - 2.0, "S", 3.5, "start", "bold")
 
 
 def bauteilliste(b):
     """Bauteilliste (Holzliste) links unten."""
-    x0, fs, rh = 24.0, 3.0, 6.2
-    spalten = [(x0, "Pos."), (x0 + 13, "Bauteil"), (x0 + 43, "Stück"), (x0 + 58, "Material"),
-               (x0 + 92, "b/h [cm]"), (x0 + 116, "Länge [m]"), (x0 + 139, "V [m³]")]
-    x1 = x0 + 160
+    x0, fs, rh = 24.0, 3.6, 7.6
+    spalten = [(x0, "Pos."), (x0 + 15, "Bauteil"), (x0 + 50, "Stück"), (x0 + 67, "Material"),
+               (x0 + 106, "b/h [cm]"), (x0 + 133, "Länge [m]"), (x0 + 160, "V [m³]")]
+    x1 = x0 + 181
     zeilen = [("1", "Stütze 1", 1, "KVH C24", "12/12", H1, B1 * B1),
               ("2", "Unterzug", 1, "BSH GL24h", "20/68", LU, BU * HU),
               ("3", "Stütze 2", 2, "KVH C24", "20/20", H2, B2 * B2)]
-    yt = 215.0
-    b.text(x0, yt - 3.0, "Bauteilliste (Holzliste)", 4.0, "start", "bold")
+    yt = 222.0
+    b.text(x0, yt - 3.5, "Bauteilliste (Holzliste)", 4.6, "start", "bold")
     b.rect(x0, yt, x1, yt + rh * 5, LW_D)
     b.rect(x0, yt, x1, yt + rh, LW_D, "#ececec")
     for i in range(1, 5):
@@ -425,45 +427,44 @@ def bauteilliste(b):
     for xc, _ in spalten[1:]:
         b.line(xc - 1.2, yt, xc - 1.2, yt + rh * 4, LW_D)
     for xc, kopf in spalten:
-        b.text(xc + 0.8, yt + 4.3, kopf, fs, "start", "bold")
+        b.text(xc + 0.8, yt + 5.0, kopf, fs, "start", "bold")
     vsum = 0.0
     for j, (pos, bt, n, mat, qs, lg, a) in enumerate(zeilen):
         v = n * a * lg
         vsum += v
         for k, ((xc, _), wert) in enumerate(zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 4)))):
-            b.text(xc + 0.8, yt + (j + 1) * rh + 4.3, wert, fs, "start", "bold" if k == 1 else "normal")
-    b.text(x0 + 0.8, yt + 4 * rh + 4.3, "Summe Holz", fs, "start", "bold")
-    b.text(spalten[-1][0] + 0.8, yt + 4 * rh + 4.3, komma(vsum, 4), fs, "start", "bold")
+            b.text(xc + 0.8, yt + (j + 1) * rh + 5.0, wert, fs, "start", "bold" if k == 1 else "normal")
+    b.text(x0 + 0.8, yt + 4 * rh + 5.0, "Summe Holz", fs, "start", "bold")
+    b.text(spalten[-1][0] + 0.8, yt + 4 * rh + 5.0, komma(vsum, 4), fs, "start", "bold")
 
 
 def plankopf(b):
-    """Kompakter Plankopf, 120 x 40 mm: Hochschule, Planinhalt, Verfasser/Datum, Massstab/Plan-Nr./Blatt."""
+    """Plankopf 200 x 42 mm: Hochschule, Planinhalt/Verfasser, Massstab/Plan-Nr./Blatt/Datum."""
     x0, y0, x1, y1 = PK
     b.rect(x0, y0, x1, y1, LW_BT, "#fff")
-    ya, yb, yc = y0 + 9.0, y0 + 21.0, y0 + 31.0
-    for yy, w in ((ya, LW_D), (yb, LW_D), (yc, LW_D)):
-        b.line(x0, yy, x1, yy, w)
+    ya, yb = y0 + 11.0, y0 + 28.0
+    b.line(x0, ya, x1, ya, LW_D)
+    b.line(x0, yb, x1, yb, LW_D)
     # Hochschule / Vorlesung
-    b.text(x0 + 1.5, y0 + 3.9, "Technische Hochschule Nürnberg Georg Simon Ohm", 2.6, "start", "bold")
-    b.text(x0 + 1.5, y0 + 7.4, "Vorlesung Holzbau · Prof. Dr.-Ing. Jonas Schmidt", 2.3)
-    # Planinhalt
-    b.text(x0 + 1.5, ya + 3.0, "Semesteraufgabe B3 – Holzhaus", 2.0)
-    b.text(x0 + 1.5, ya + 7.0, "Unterzug mit Stützen, Pos. 1–3", 3.0, "start", "bold")
-    b.text(x0 + 1.5, ya + 10.6, "Draufsicht, Längsschnitt a–a, Seitenansicht", 2.5)
-    # Verfasser / Datum
-    xd = x0 + 78
-    b.line(xd, yb, xd, yc, LW_D)
-    b.text(x0 + 1.5, yb + 3.0, "Verfasser", 2.0)
-    b.text(x0 + 1.5, yb + 7.6, "Felix ____________  Matr.-Nr. 3909852", 2.5)
-    b.text(xd + 1.2, yb + 3.0, "Datum", 2.0)
-    b.text(xd + 1.2, yb + 7.6, "__.12.2026", 2.5)
-    # Massstab / Plan-Nr. / Blatt
-    for k, (cap, wert) in enumerate((("Maßstab", "1:50 / 1:100"), ("Plan-Nr.", "B3-01"), ("Blatt", "1 von 1"))):
-        xk = x0 + k * 40
+    b.text(x0 + 2.0, y0 + 4.8, "Technische Hochschule Nürnberg Georg Simon Ohm", 3.4, "start", "bold")
+    b.text(x0 + 2.0, y0 + 9.0, "Vorlesung Holzbau · Prof. Dr.-Ing. Jonas Schmidt", 2.8)
+    # Planinhalt | Verfasser
+    xv = x0 + 128
+    b.line(xv, ya, xv, yb, LW_D)
+    b.text(x0 + 2.0, ya + 3.6, "Semesteraufgabe B3 – Holzhaus", 2.4)
+    b.text(x0 + 2.0, ya + 9.2, "Unterzug mit Stützen, Pos. 1–3", 4.2, "start", "bold")
+    b.text(x0 + 2.0, ya + 14.2, "Draufsicht, Längsschnitt a–a, Seitenansicht", 3.0)
+    b.text(xv + 1.8, ya + 3.6, "Verfasser", 2.4)
+    b.text(xv + 1.8, ya + 9.2, "Felix ______________", 3.4)
+    b.text(xv + 1.8, ya + 14.2, "Matr.-Nr. 3909852", 3.4)
+    # Massstab / Plan-Nr. / Blatt / Datum
+    for k, (cap, wert) in enumerate((("Maßstab", "1:50 / 1:100"), ("Plan-Nr.", "B3-01"),
+                                     ("Blatt", "1 von 1"), ("Datum", "__.12.2026"))):
+        xk = x0 + k * 50
         if k:
-            b.line(xk, yc, xk, y1, LW_D)
-        b.text(xk + 1.2, yc + 2.9, cap, 2.0)
-        b.text(xk + 1.2, y1 - 1.6, wert, 3.0, "start", "bold")
+            b.line(xk, yb, xk, y1, LW_D)
+        b.text(xk + 1.8, yb + 3.6, cap, 2.4)
+        b.text(xk + 1.8, y1 - 3.2, wert, 4.0, "start", "bold")
 
 
 def zeichne():
