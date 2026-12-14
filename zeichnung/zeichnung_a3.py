@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zeichnung Semesteraufgabe B3 Holzbau – ein Blatt A3 quer (420 x 297 mm), Vorlage fuer die Handzeichnung.
 
-Inhalt: Vorderansicht, Seitenansicht und Draufsicht im Massstab 1:50 (Anordnung nach Projektionsmethode 1)
+Inhalt: Vorderansicht und Seitenansicht M 1:50, Draufsicht M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
 mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste, Massstabsleiste und
 kompaktem Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
 
@@ -42,7 +42,7 @@ XV0, YG = 62.0, 172.0           # Vorderansicht: Achse 1 / +-0,00
 YA = 233.0                      # Draufsicht: Achse A
 XS = 248.0                      # Seitenansicht: Achse A
 PK = (290.0, 247.0, 410.0, 287.0)   # Plankopf 120 x 40 mm
-NX0, NX1 = 302.0, 408.0         # Bauteilliste oben rechts
+NX0, NX1 = 24.0, 130.0          # Bauteilliste links unten
 X_FALZ = 210.0                  # Falzmarke A3 -> A4 (Plankopf bleibt vorne)
 
 
@@ -329,66 +329,97 @@ def seitenansicht(b):
     b.hinweis([(U(-B2 / 2), Z(0.6)), (xl, Z(0.6))], ["Pos. 3"], fett_erste=True)
 
 
+S2 = 10.0                       # Draufsicht M 1:100 -> 1 m = 10 mm
+XD1, YD = 325.0, 86.2           # Draufsicht: Achse 1 / Achse A
+LD, T_WAND = 4.00, 0.24         # Stuetzweite Deckenbalken, Wanddicke (Endauflager, angenommen)
+WX0, WX1 = XA - 0.35, XE + 0.35 # dargestellte Wandlaenge
+
+
+def XD(x):
+    return XD1 + S2 * x
+
+
+def YDp(y):                     # Vorderseite (Blickrichtung V) unten
+    return YD - S2 * y
+
+
 def draufsicht(b):
-    b.titel(24, 199, "Draufsicht", "M 1:50", 31)
-    b.text(24, 209.0, "Deckenbelag nicht", 2.3)
-    b.text(24, 212.1, "dargestellt", 2.3)
+    """Draufsicht M 1:100: Deckenbalken in voller Laenge von Wand zu Wand (Zweifeldtraeger 2 x 4,00 m)."""
+    b.titel(304, 20, "Draufsicht", "M 1:100", 31)
+    b.text(304, 29.5, "Deckenbelag nicht dargestellt", 2.1)
+    # Waende (Endauflager der Deckenbalken)
+    for yw in (LD, -LD):
+        b.rect(XD(WX0), YDp(yw + T_WAND / 2), XD(WX1), YDp(yw - T_WAND / 2), LW_VD, "#e2e2e2")
     # Unterzug: Laengskanten nur zwischen den aufliegenden Deckenbalken sichtbar
-    xs_frei = [X(XA)] + [v for x in X_DB for v in (X(x - B_DB / 2), X(x + B_DB / 2))] + [X(XE)]
-    for yk in (Y(BU / 2), Y(-BU / 2)):
-        for i in range(0, len(xs_frei), 2):
-            b.line(xs_frei[i], yk, xs_frei[i + 1], yk, LW_BT)
-    b.line(X(XA), Y(BU / 2), X(XA), Y(-BU / 2), LW_BT)
-    b.line(X(XE), Y(BU / 2), X(XE), Y(-BU / 2), LW_BT)
-    # Deckenbalken (angedeutet, gerade abgeschnitten)
+    xs_frei = [XD(XA)] + [v for x in X_DB for v in (XD(x - B_DB / 2), XD(x + B_DB / 2))] + [XD(XE)]
+    for yk in (YDp(BU / 2), YDp(-BU / 2)):
+        for k in range(0, len(xs_frei), 2):
+            b.line(xs_frei[k], yk, xs_frei[k + 1], yk, LW_BT)
+    b.line(XD(XA), YDp(BU / 2), XD(XA), YDp(-BU / 2), LW_BT)
+    b.line(XD(XE), YDp(BU / 2), XD(XE), YDp(-BU / 2), LW_BT)
+    # Deckenbalken von Wand zu Wand (liegen auf Wand und Unterzug)
+    yb = LD + 0.08
     for x in X_DB:
-        b.rect(X(x - B_DB / 2), Y(STUB), X(x + B_DB / 2), Y(-STUB), LW_D)
-    # Stuetze 1 (Kopf, sichtbar) und Stuetzen 2 (verdeckt unter dem Unterzug)
-    b.holz(X(L / 2 - B1 / 2), Y(B1 / 2), X(L / 2 + B1 / 2), Y(-B1 / 2), LW_BT)
+        b.rect(XD(x - B_DB / 2), YDp(yb), XD(x + B_DB / 2), YDp(-yb), LW_D, "#fff")
+    # Stuetze 1 (auf dem Unterzug, sichtbar) und Stuetzen 2 (unter dem Unterzug, verdeckt)
+    b.holz(XD(L / 2 - B1 / 2), YDp(B1 / 2), XD(L / 2 + B1 / 2), YDp(-B1 / 2), LW_BT)
     for xa in (0.0, L):
-        for xk in (X(xa - B2 / 2), X(xa + B2 / 2)):
-            b.line(xk, Y(BU / 2), xk, Y(-BU / 2), LW_VD, STRICH)
-    # Beschriftung in der Draufsicht
-    y_p1 = Y(BU / 2) - 1.3
-    b.text(X(L / 2), y_p1, "Pos. 1", 2.3, "middle", "bold")
-    x_p2 = 0.5 * (X(X_DB[0] + B_DB / 2) + X(X_DB[1] - B_DB / 2))
-    b.text(x_p2, YA + 0.85, "Pos. 2", 2.3, "middle", "bold")
-    b.hinweis([(X(-B2 / 2) + 0.4, Y(-BU / 2) + 0.2), (X(-0.55), YA + 7.0), (X(-0.75), YA + 7.0)],
-              ["Pos. 3 (verdeckt)"], anchor="end")
-    b.hinweis([(X(X_DB[0] - B_DB / 2), Y(-0.75)), (X(-0.75), Y(-0.75))],
-              ["Deckenbalken", "e = 62,5 cm,", "Zweifeldträger", "2 × 4,00 m", "(angedeutet)"], anchor="end")
-    # Masse
-    y_a, y_b, y_e = 205.0, 199.0, Y(-STUB) + 7.0
-    b.dim_h([X(XA), X(0), X(L), X(XE)], y_a, [bmass(-XA), bmass(L), bmass(XE - L)],
-            hilf=[(X(XA), Y(BU / 2)), (X(XE), Y(BU / 2))], aussen={0: "l", 2: "r"})
-    b.dim_h([X(XA), X(XE)], y_b, [bmass(LU)])
-    b.line(X(XA), y_a - 1.6, X(XA), y_b - 1.6, LW_D)
-    b.line(X(XE), y_a - 1.6, X(XE), y_b - 1.6, LW_D)
-    b.dim_h([X(x) for x in X_DB], y_e, [bmass(E_DB)] * (len(X_DB) - 1), hilf=[(X(x), Y(-STUB) + 0.6) for x in X_DB])
-    # Achsen: 1 und 3 dienen als Masshilfslinien der Kette 15 | 6,50 | 15; Achse 2 mit Luecken fuer Text
+        for xk in (XD(xa - B2 / 2), XD(xa + B2 / 2)):
+            b.line(xk, YDp(BU / 2), xk, YDp(-BU / 2), LW_D, "0.5 0.4")
+    # Positionen
+    x_p1 = XD(L / 2) + 0.65
+    y_p1 = YDp(0) - 7.0
+    b.text(x_p1, y_p1, "Pos. 1", 1.9, "middle", "bold", rot=-90)
+    x_p2 = XD(0.5 * (X_DB[1] + X_DB[2])) + 0.65
+    b.text(x_p2, YDp(0) + 6.6, "Pos. 2", 1.9, "middle", "bold", rot=-90)
+    xl = XD(WX0) - 2.0
+    b.hinweis([(XD(-B2 / 2) + 0.2, YDp(-BU / 2) + 0.1), (xl + 1.5, YDp(0) + 8.0), (xl, YDp(0) + 8.0)],
+              ["Pos. 3", "(verdeckt)"], 2.0, "end", fett_erste=True, dz=2.8)
+    b.hinweis([(XD(X_DB[0] - B_DB / 2), YDp(2.4)), (xl, YDp(2.4))],
+              ["Deckenbalken", "e = 62,5 cm"], 2.0, "end", dz=2.8)
+    b.hinweis([(XD(WX0) + 1.0, YDp(LD)), (xl, YDp(LD))], ["Wand"], 2.0, "end")
+    b.hinweis([(XD(WX0) + 1.0, YDp(-LD)), (xl, YDp(-LD))], ["Wand"], 2.0, "end")
+    # Masse oben: 15 | 6,50 | 15 und 6,80
+    y_a, y_b = YDp(LD + T_WAND / 2) - 5.0, YDp(LD + T_WAND / 2) - 11.0
+    b.dim_h([XD(XA), XD(0), XD(L), XD(XE)], y_a, [bmass(-XA), bmass(L), bmass(XE - L)],
+            hilf=[(XD(XA), YDp(BU / 2)), (XD(XE), YDp(BU / 2))], size=2.2, aussen={0: "l", 2: "r"})
+    b.dim_h([XD(XA), XD(XE)], y_b, [bmass(LU)], size=2.2)
+    b.line(XD(XA), y_a - 1.6, XD(XA), y_b - 1.6, LW_D)
+    b.line(XD(XE), y_a - 1.6, XD(XE), y_b - 1.6, LW_D)
+    # Masse rechts: Stuetzweiten der Deckenbalken 4,00 | 4,00 (Wandachse - Unterzug - Wandachse)
+    xv = XD(WX1) + 5.0
+    b.dim_v([YDp(LD), YDp(0), YDp(-LD)], xv, [bmass(LD), bmass(LD)], size=2.2,
+            hilf=[(XD(WX1), YDp(LD)), (XD(XE), YDp(0)), (XD(WX1), YDp(-LD))])
+    # Masse unten: Balkenabstand
+    y_e = YDp(-yb) + 5.5
+    b.dim_h([XD(x) for x in X_DB], y_e, [bmass(E_DB)] * (len(X_DB) - 1), size=1.9,
+            hilf=[(XD(x), YDp(-yb) + 0.6) for x in X_DB])
+    # Achsen
+    y_k = y_e + 9.0
     for xa, lab in ((0.0, "1"), (L, "3")):
-        b.achse(X(xa), y_a - 1.6, X(xa), YA + 34.8)
-        b.achskreis(X(xa), YA + 38.0, lab)
-    b.achse(X(L / 2), y_a + 3.0, X(L / 2), YA + 34.8, luecken=[(y_p1 - 2.4, y_p1 + 0.9), (y_e - 3.4, y_e - 0.2)])
-    b.achskreis(X(L / 2), YA + 38.0, "2")
-    b.achse(X(-0.6), YA, X(XE) + 9.0, YA, luecken=[(x_p2 - 4.9, x_p2 + 4.9)])
-    b.achskreis(X(XE) + 12.2, YA, "A")
+        b.achse(XD(xa), y_a - 1.6, XD(xa), y_k - 3.2)
+        b.achskreis(XD(xa), y_k, lab)
+    b.achse(XD(L / 2), YDp(LD + T_WAND / 2) - 1.0, XD(L / 2), y_k - 3.2,
+            luecken=[(y_p1 - 4.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)])
+    b.achskreis(XD(L / 2), y_k, "2")
+    b.achse(XD(WX0) - 0.5, YD, XD(WX1) + 1.0, YD)
+    b.achskreis(XD(WX0) - 4.0, YD, "A")
     # Blickrichtungen
-    b.pfeil(205.0, 282.0, 205.0, 269.0)
-    b.text(207.0, 278.0, "V", 3.5, "start", "bold")
-    b.pfeil(36.0, YA - 9.0, 52.0, YA - 9.0)
-    b.text(36.0, YA - 11.0, "S", 3.5, "start", "bold")
+    b.pfeil(XD(WX1) + 2.0, y_k + 13.0, XD(WX1) + 2.0, y_k + 1.0)
+    b.text(XD(WX1) + 3.8, y_k + 10.0, "V", 3.5, "start", "bold")
+    b.pfeil(XD(WX0) - 12.0, YDp(1.2), XD(WX0) - 2.0, YDp(1.2))
+    b.text(XD(WX0) - 12.0, YDp(1.2) - 2.0, "S", 3.5, "start", "bold")
 
 
 def bauteilliste(b):
-    """Bauteilliste (Holzliste) oben rechts, darunter die Massstabsleiste."""
+    """Bauteilliste (Holzliste) links unten, darunter die Massstabsleiste."""
     spalten = [(NX0, "Pos."), (NX0 + 9, "Bauteil"), (NX0 + 31, "Stk."), (NX0 + 39, "Material"),
                (NX0 + 61, "b/h [cm]"), (NX0 + 77, "ℓ [m]"), (NX0 + 91, "V [m³]")]
     zeilen = [("1", "Stütze 1", 1, "KVH C24", "12/12", H1, B1 * B1),
               ("2", "Unterzug", 1, "BSH GL24h", "20/68", LU, BU * HU),
               ("3", "Stütze 2", 2, "KVH C24", "20/20", H2, B2 * B2)]
     rh = 4.6
-    yt = 22.0
+    yt = 210.0
     b.text(NX0, yt - 2.5, "Bauteilliste (Holzliste)", 3.5, "start", "bold")
     b.rect(NX0, yt, NX1, yt + rh * 5, LW_D)
     b.rect(NX0, yt, NX1, yt + rh, LW_D, "#ececec")
@@ -440,7 +471,7 @@ def plankopf(b):
     b.text(xd + 1.2, yb + 3.0, "Datum", 2.0)
     b.text(xd + 1.2, yb + 7.6, "__.12.2026", 2.5)
     # Massstab / Plan-Nr. / Blatt
-    for k, (cap, wert) in enumerate((("Maßstab", "1:50"), ("Plan-Nr.", "B3-01"), ("Blatt", "1 von 1"))):
+    for k, (cap, wert) in enumerate((("Maßstab", "1:50 / 1:100"), ("Plan-Nr.", "B3-01"), ("Blatt", "1 von 1"))):
         xk = x0 + k * 40
         if k:
             b.line(xk, yc, xk, y1, LW_D)
