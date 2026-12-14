@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zeichnung Semesteraufgabe B3 Holzbau – ein Blatt A3 quer (420 x 297 mm), Vorlage fuer die Handzeichnung.
 
-Inhalt: Vorderansicht und Seitenansicht M 1:50, Draufsicht M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
+Inhalt: Vorderansicht und Seitenansicht M 1:50, Draufsicht und Schnitt B-B M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
 mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste, Massstabsleiste und
 kompaktem Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
 
@@ -404,11 +404,84 @@ def draufsicht(b):
     b.achskreis(XD(L / 2), y_k, "2")
     b.achse(XD(WX0) - 0.5, YD, XD(WX1) + 1.0, YD)
     b.achskreis(XD(WX0) - 4.0, YD, "A")
+    # Schnittfuehrung B-B (zwischen Balken 2 und 3, Blick Richtung Achse 3)
+    xs = XD(X_SCHNITT)
+    for y1, y2 in ((YDp(LD + T_WAND / 2) - 0.5, YDp(LD + T_WAND / 2) - 3.6), (y_e + 1.8, y_e + 5.2)):
+        b.line(xs, y1, xs, y2, LW_RAHMEN)
+        b.pfeil(xs, y2, xs + 4.2, y2, 0.35, 1.8)
+        b.text(xs + 5.0, y2 + 1.2, "B", 3.0, "start", "bold")
     # Blickrichtungen
     b.pfeil(XD(WX1) + 2.0, y_k + 13.0, XD(WX1) + 2.0, y_k + 1.0)
     b.text(XD(WX1) + 3.8, y_k + 10.0, "V", 3.5, "start", "bold")
     b.pfeil(XD(WX0) - 12.0, YDp(1.2), XD(WX0) - 2.0, YDp(1.2))
     b.text(XD(WX0) - 12.0, YDp(1.2) - 2.0, "S", 3.5, "start", "bold")
+
+
+X_SCHNITT = 0.5 * (X_DB[1] + X_DB[2])   # Schnitt B-B zwischen Deckenbalken 2 und 3
+CX3, YG3 = 215.0, 279.0                  # Schnitt B-B: Unterzugachse / +-0,00
+
+
+def XS3(y):                     # Blick in +x (Richtung Achse 3): Vorderseite (-y) rechts
+    return CX3 - S2 * y
+
+
+def Z3(z):
+    return YG3 - S2 * z
+
+
+def schraffur(b, x1, y1, x2, y2, step=1.2):
+    """45-Grad-Schraffur (Mauerwerk) im Rechteck."""
+    xa, xb, ya, yb = min(x1, x2), max(x1, x2), min(y1, y2), max(y1, y2)
+    c = xa - yb + step / 2
+    while c < xb - ya:
+        # Gerade x - y = c, geschnitten mit dem Rechteck
+        p1 = (max(xa, c + ya), max(xa, c + ya) - c)
+        p2 = (min(xb, c + yb), min(xb, c + yb) - c)
+        if p2[0] - p1[0] > 0.05:
+            b.line(p1[0], p1[1], p2[0], p2[1], 0.13)
+        c += step
+
+
+def schnitt(b):
+    """Schnitt B-B M 1:100 quer zum Unterzug: Waende und Unterzug geschnitten, dahinter Balken und Stuetzen."""
+    b.titel(140, 205, "Schnitt B–B", "M 1:100", 30)
+    b.text(140, 214.5, "Blick Richtung", 2.1)
+    b.text(140, 217.6, "Achse 3", 2.1)
+    b.boden(XS3(LD + 0.45), XS3(-LD - 0.45), YG3)
+    zb, zt = Z_OK, Z_OK + H_DB                       # Deckenbalken UK / OK
+    # Ansicht (hinter der Schnittebene): Deckenbalken 3, Stuetze 1, Stuetze 2 in Achse 3
+    yb = LD + 0.08
+    b.rect(XS3(yb), Z3(zt), XS3(-yb), Z3(zb), LW_VD)
+    b.rect(XS3(B1 / 2), Z3(Z_TOP), XS3(-B1 / 2), Z3(zt), LW_VD)
+    b.rect(XS3(B2 / 2), Z3(0), XS3(-B2 / 2), Z3(Z_UK), LW_VD)
+    # Schnitt: Unterzug (Holzquerschnitt) und Waende
+    b.holz(XS3(BU / 2), Z3(Z_UK), XS3(-BU / 2), Z3(Z_OK), LW_BT)
+    for yw in (LD, -LD):
+        x1, x2 = XS3(yw + T_WAND / 2), XS3(yw - T_WAND / 2)
+        b.rect(x1, Z3(0), x2, Z3(zb), LW_BT, "#fff")
+        schraffur(b, x1, Z3(0), x2, Z3(zb))
+    # Achse Unterzug
+    b.achse(CX3, Z3(Z_TOP) - 2.5, CX3, YG3 + 3.0, luecken=[(Z3(5.6) - 2.0, Z3(5.6) + 5.0)])
+    # Masse: Stuetzweiten der Deckenbalken
+    y_m = Z3(zt) - 4.5
+    b.dim_h([XS3(LD), XS3(0), XS3(-LD)], y_m, [bmass(LD), bmass(LD)], size=2.2,
+            hilf=[(XS3(LD), Z3(zt)), (XS3(-LD), Z3(zt))])
+    # Hoehenkoten
+    xr = XS3(-LD - T_WAND / 2)
+    b.kote(xr + 6.0, YG3, "±0,00", "OK", xr + 1.0, xr + 18.0)
+    b.kote(xr + 6.0, Z3(zb), f"+{bmass(Z_OK)} OK UZ", "OK", xr + 1.0, xr + 26.0)
+    b.kote(CX3 + 8.0, Z3(Z_UK), f"+{bmass(Z_UK)} UK UZ", "UK", CX3 + 1.6, CX3 + 26.0)
+    b.kote(CX3 + 6.0, Z3(Z_TOP), f"+{bmass(Z_TOP)} OK Stütze 1", "OK", CX3 + 1.2, CX3 + 33.0)
+    # Positionen
+    xl = CX3 - 14.0
+    b.hinweis([(XS3(B1 / 2), Z3(5.6)), (xl, Z3(5.6))], ["Pos. 1", "Stütze 1"], 2.0, "end", fett_erste=True, dz=2.8)
+    b.hinweis([(XS3(BU / 2), Z3(Z_UK + 0.45)), (xl, Z3(Z_UK + 0.45))], ["Pos. 2", "Unterzug 20/68"], 2.0, "end",
+              fett_erste=True, dz=2.8)
+    b.hinweis([(XS3(B2 / 2), Z3(1.2)), (xl, Z3(1.2))], ["Pos. 3", "Stütze 2"], 2.0, "end", fett_erste=True, dz=2.8)
+    xd = XS3(-2.4)
+    b.hinweis([(xd, Z3(zt) + 0.3), (xd + 3.0, Z3(5.2)), (xd + 6.0, Z3(5.2))], ["Deckenbalken", "e = 62,5 cm"], 2.0,
+              dz=2.8)
+    b.hinweis([(XS3(LD + T_WAND / 2), Z3(1.6)), (XS3(LD + T_WAND / 2) - 6.0, Z3(1.6))], ["Wand"], 2.0, "end")
 
 
 def bauteilliste(b):
@@ -462,7 +535,7 @@ def plankopf(b):
     # Planinhalt
     b.text(x0 + 1.5, ya + 3.0, "Semesteraufgabe B3 – Holzhaus", 2.0)
     b.text(x0 + 1.5, ya + 7.0, "Unterzug mit Stützen, Pos. 1–3", 3.0, "start", "bold")
-    b.text(x0 + 1.5, ya + 10.6, "Draufsicht, Vorder- und Seitenansicht", 2.5)
+    b.text(x0 + 1.5, ya + 10.6, "Ansichten, Draufsicht und Schnitt B–B", 2.5)
     # Verfasser / Datum
     xd = x0 + 78
     b.line(xd, yb, xd, yc, LW_D)
@@ -487,6 +560,7 @@ def zeichne():
     vorderansicht(b)
     seitenansicht(b)
     draufsicht(b)
+    schnitt(b)
     bauteilliste(b)
     plankopf(b)
     return b

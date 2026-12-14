@@ -20,8 +20,9 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 | 8 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
 
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer**: Vorderansicht und
-Seitenansicht M 1:50, Draufsicht M 1:100 mit den Deckenbalken in voller Länge von Wand zu Wand
-(Zweifeldträger 2 × 4,00 m, Unterzug in der Mitte); Achsen 1–3 / A, Bemaßung nach DIN 1356
+Seitenansicht M 1:50, Draufsicht und Schnitt B–B M 1:100 mit den Deckenbalken in voller Länge von Wand
+zu Wand (Zweifeldträger 2 × 4,00 m, Unterzug in der Mitte; Schnitt quer zum Unterzug zwischen Balken 2 und 3,
+Blick Richtung Achse 3, Schnittführung in der Draufsicht); Achsen 1–3 / A, Bemaßung nach DIN 1356
 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten (±0,00 / +2,60 / +3,28 / +7,28), Positionen
 und Querschnitte, Stahlteile (Lagesicherung), Bauteilliste (1,1904 m³ Holz), Maßstabsleiste und kompakter
 Plankopf (120 × 40 mm).
