@@ -27,6 +27,10 @@ DIN 1356 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten (±0,00 /
 Positionen und Querschnitte, Bauteilliste (1,1904 m³ Holz); Beschriftung auf „Pos. X Bauteil“ + Querschnitt reduziert, keine Maßstabsleiste
 und Plankopf 200 × 42 mm (von der Falzmarke bis zum Rahmen).
 
+**`Zeichnung_Holzbau_B3_A3_Papiermasse.pdf`** – dasselbe Blatt als Hilfe zum Übertragen: an jeder Maßkette
+steht zusätzlich in Blau die Länge auf dem Papier in cm (M 1:50: 1 m = 2 cm, M 1:100: 1 m = 1 cm).
+Nicht abgeben – in der Handzeichnung nur die schwarzen (echten) Maße eintragen.
+
 **Wichtig:** Laut Aufgabenstellung ist die Zeichnung als **Handzeichnung mit Plankopf** abzugeben –
 das A3-Blatt dient als maßstäbliche Vorlage (Druck in A3 mit 100 %, nicht „an Seite anpassen“).
 Abgabe im Klarsichthefter A4: A3-Blatt an der Falzmarke (x = 210 mm) so falten, dass der Plankopf

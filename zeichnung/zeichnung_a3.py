@@ -2,11 +2,12 @@
 """Zeichnung Semesteraufgabe B3 Holzbau – ein Blatt A3 quer (420 x 297 mm), Vorlage fuer die Handzeichnung.
 
 Inhalt: Laengsschnitt a-a und Seitenansicht M 1:50, Draufsicht M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
-mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste, Massstabsleiste und
-kompaktem Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
+mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste und
+Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
 
-Aufruf:  python3 zeichnung_a3.py   ->  zeichnung_a3.svg / zeichnung_a3.html
-         node pdf_a3.js            ->  ../Zeichnung_Holzbau_B3_A3.pdf (mit Beschriftungspruefung)
+Aufruf:  python3 zeichnung_a3.py   ->  zeichnung_a3(.svg/.html) und zeichnung_a3_papiermasse(.svg/.html)
+         node pdf_a3.js            ->  ../Zeichnung_Holzbau_B3_A3.pdf und ../Zeichnung_Holzbau_B3_A3_Papiermasse.pdf
+                                       (Papiermasse: zusaetzlich Laenge auf dem Papier in cm, blau; mit Beschriftungspruefung)
 """
 import math
 import re
@@ -15,6 +16,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 BW, BH = 420.0, 297.0                 # Blatt A3 quer [mm]
 S = 20.0                              # M 1:50 -> 1 m = 20 mm auf dem Papier
+BLAU = "#1d3f73"                      # Papiermasse (Hilfsversion)
 FONT = "DejaVu Sans, Liberation Sans, Arial, sans-serif"
 
 # Linienbreiten [mm] (Liniengruppe 0,5 nach DIN 1356 / ISO 128)
@@ -74,6 +76,15 @@ def bmass(m):
 assert [bmass(v) for v in (6.8, 3.25, 0.68, 0.625, 0.15, 7.28)] == ["6,80", "3,25", "68", "62⁵", "15", "7,28"]
 
 
+def pmass(m, s):
+    """Laenge auf dem Papier in cm (s = mm je m: 20 fuer M 1:50, 10 fuer M 1:100)."""
+    t = f"{m * s / 10:.3f}".rstrip("0").rstrip(".")
+    return t.replace(".", ",")
+
+
+assert [pmass(6.8, 20), pmass(3.25, 20), pmass(0.68, 20), pmass(0.625, 10), pmass(4.0, 20)] == ["13,6", "6,5", "1,36", "0,625", "8"]
+
+
 def komma(v, n):
     return f"{v:.{n}f}".replace(".", ",")
 
@@ -86,8 +97,9 @@ def markup(t):
 
 
 class Blatt:
-    def __init__(self):
+    def __init__(self, papier=False):
         self.el = []
+        self.papier = papier            # True: Papiermasse in cm (blau) zusaetzlich an jeder Masskette
 
     # ---------------------------------------------------------- Grundelemente
     def line(self, x1, y1, x2, y2, w=LW_D, dash=None, c="#000", offset=None):
@@ -110,10 +122,11 @@ class Blatt:
     def circle(self, x, y, r, w=LW_D, fill="none"):
         self.el.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{r}" fill="{fill}" stroke="#000" stroke-width="{w}"/>')
 
-    def text(self, x, y, t, size=2.5, anchor="start", weight="normal", rot=None):
+    def text(self, x, y, t, size=2.5, anchor="start", weight="normal", rot=None, c=None):
         tr = f' transform="rotate({rot} {x:.3f} {y:.3f})"' if rot is not None else ""
+        st = f' style="fill:{c}"' if c else ""
         self.el.append(f'<text x="{x:.3f}" y="{y:.3f}" font-size="{size}" text-anchor="{anchor}" '
-                       f'font-weight="{weight}"{tr}>{markup(t)}</text>')
+                       f'font-weight="{weight}"{tr}{st}>{markup(t)}</text>')
 
     def holz(self, x1, y1, x2, y2, w=LW_D):
         """Holzquerschnitt (Hirnholz-/Bruchflaeche) mit Diagonalkreuz."""
@@ -125,7 +138,7 @@ class Blatt:
     def tick(self, x, y):
         self.line(x - 0.9, y + 0.9, x + 0.9, y - 0.9, LW_TICK)
 
-    def dim_h(self, xs, y, labels, hilf=None, size=2.5, aussen=None, versatz=None):
+    def dim_h(self, xs, y, labels, hilf=None, size=2.5, aussen=None, versatz=None, papier=None, psize=None):
         """Waagerechte Masskette; hilf: [(x, y_von)] Masshilfslinien; aussen: {i: 'l'/'r'}; versatz: {i: dx}."""
         self.line(xs[0] - 1.6, y, xs[-1] + 1.6, y, LW_D)
         for x in xs:
@@ -141,8 +154,18 @@ class Blatt:
                 self.text(xs[i + 1] + 1.8, y - 0.8, lab, size, "start")
             else:
                 self.text(0.5 * (xs[i] + xs[i + 1]) + versatz.get(i, 0.0), y - 0.8, lab, size, "middle")
+        if self.papier and papier:                     # Papiermass blau unter der Masslinie
+            ps = psize or size
+            yp = y + 0.85 * ps + 0.5
+            for i, lab in enumerate(papier):
+                if aussen.get(i) == "l":
+                    self.text(xs[i] - 1.8, yp, lab, ps, "end", c=BLAU)
+                elif aussen.get(i) == "r":
+                    self.text(xs[i + 1] + 1.8, yp, lab, ps, "start", c=BLAU)
+                else:
+                    self.text(0.5 * (xs[i] + xs[i + 1]) + versatz.get(i, 0.0), yp, lab, ps, "middle", c=BLAU)
 
-    def dim_v(self, ys, x, labels, hilf=None, size=2.5):
+    def dim_v(self, ys, x, labels, hilf=None, size=2.5, papier=None):
         """Senkrechte Masskette (von rechts lesbar, Masszahl links der Masslinie); hilf: [(x_von, y)]."""
         self.line(x, ys[0] + 1.6, x, ys[-1] - 1.6, LW_D)
         for y in ys:
@@ -151,13 +174,18 @@ class Blatt:
             self.line(xo + 1.0, y, x + 1.6, y, LW_D)
         for i, lab in enumerate(labels):
             self.text(x - 0.8, 0.5 * (ys[i] + ys[i + 1]), lab, size, "middle", rot=-90)
+        if self.papier and papier:                     # Papiermass blau rechts der Masslinie
+            for i, lab in enumerate(papier):
+                self.text(x + 0.85 * size + 0.5, 0.5 * (ys[i] + ys[i + 1]), lab, size, "middle", rot=-90, c=BLAU)
 
-    def quermass(self, x1, x2, y, lab, size=2.5):
+    def quermass(self, x1, x2, y, lab, size=2.5, papier=None):
         """Mass quer durch ein schmales Bauteil, Masszahl rechts daneben."""
         self.line(x1 - 1.6, y, x2 + 4.0, y, LW_D)
         self.tick(x1, y)
         self.tick(x2, y)
         self.text(x2 + 4.6, y + 0.9, lab, size, "start")
+        if self.papier and papier:
+            self.text(x2 + 4.6, y + 0.9 + size + 0.6, papier, size, "start", c=BLAU)
 
     # ---------------------------------------------------------- Symbole
     def kote(self, xs, y, txt, art="OK", von=None, bis=None):
@@ -270,13 +298,14 @@ def vorderansicht(b):
         oben = Z(Z_TOP) - 3.5 if xa == L / 2 else Z(Z_OK + H_DB) - 4.0
         b.achse(X(xa), oben, X(xa), YG + 14.8)
         b.achskreis(X(xa), YG + 18.0, lab)
-    b.dim_h([X(0), X(L / 2), X(L)], YG + 9.0, [bmass(L / 2), bmass(L / 2)])
+    b.dim_h([X(0), X(L / 2), X(L)], YG + 9.0, [bmass(L / 2), bmass(L / 2)], papier=[pmass(L / 2, S)] * 2)
 
     # Hoehenmasse rechts
     xr = X(XE) + 9.0
     b.dim_v([Z(0), Z(Z_UK), Z(Z_OK), Z(Z_TOP)], xr, [bmass(H2), bmass(HU), bmass(H1)],
-            hilf=[(X(XE) + 2.0, Z(0)), (X(XE), Z(Z_UK)), (X(XE), Z(Z_OK)), (X(L / 2 + B1 / 2), Z(Z_TOP))])
-    b.dim_v([Z(0), Z(Z_TOP)], xr + 7.0, [bmass(Z_TOP)])
+            hilf=[(X(XE) + 2.0, Z(0)), (X(XE), Z(Z_UK)), (X(XE), Z(Z_OK)), (X(L / 2 + B1 / 2), Z(Z_TOP))],
+            papier=[pmass(H2, S), pmass(HU, S), pmass(H1, S)])
+    b.dim_v([Z(0), Z(Z_TOP)], xr + 7.0, [bmass(Z_TOP)], papier=[pmass(Z_TOP, S)])
     for y in (Z(0), Z(Z_TOP)):
         b.line(xr + 1.6, y, xr + 7.0 + 1.6, y, LW_D)
 
@@ -313,9 +342,9 @@ def seitenansicht(b):
     b.rect(U(0.045), Z(0.10), U(-0.045), Z(0) - 0.3, LW_ST)              # Stahlwinkel am Fuss (Ansicht)
     b.achse(U(0), Z(Z_TOP) - 3.5, U(0), YG + 14.8)
     b.achskreis(U(0), YG + 18.0, "A")
-    b.quermass(U(B1 / 2), U(-B1 / 2), Z(6.2), bmass(B1))
-    b.quermass(U(BU / 2), U(-BU / 2), Z(Z_UK + 0.32), bmass(BU))
-    b.quermass(U(B2 / 2), U(-B2 / 2), Z(1.3), bmass(B2))
+    b.quermass(U(B1 / 2), U(-B1 / 2), Z(6.2), bmass(B1), papier=pmass(B1, S))
+    b.quermass(U(BU / 2), U(-BU / 2), Z(Z_UK + 0.32), bmass(BU), papier=pmass(BU, S))
+    b.quermass(U(B2 / 2), U(-B2 / 2), Z(1.3), bmass(B2), papier=pmass(B2, S))
     xl = U(-STUB) + 3.0
     b.hinweis([(U(-B1 / 2), Z(4.9)), (xl, Z(4.9))], ["Pos. 1  Stütze 1"], 2.7, fett_erste=True)
     b.hinweis([(U(-0.6), Z(Z_OK + H_DB / 2)), (U(-0.8), Z(Z_OK + H_DB) - 3.5), (xl, Z(Z_OK + H_DB) - 3.5)],
@@ -376,17 +405,19 @@ def draufsicht(b):
     # Masse oben: 15 | 6,50 | 15 und 6,80
     y_a, y_b = YDp(LD + T_WAND / 2) - 5.0, YDp(LD + T_WAND / 2) - 11.0
     b.dim_h([XD(XA), XD(0), XD(L), XD(XE)], y_a, [bmass(-XA), bmass(L), bmass(XE - L)],
-            hilf=[(XD(XA), YDp(BU / 2)), (XD(XE), YDp(BU / 2))], size=2.2, aussen={0: "l", 2: "r"})
-    b.dim_h([XD(XA), XD(XE)], y_b, [bmass(LU)], size=2.2)
+            hilf=[(XD(XA), YDp(BU / 2)), (XD(XE), YDp(BU / 2))], size=2.2, aussen={0: "l", 2: "r"},
+            papier=[pmass(-XA, S2), pmass(L, S2), pmass(XE - L, S2)])
+    b.dim_h([XD(XA), XD(XE)], y_b, [bmass(LU)], size=2.2, papier=[pmass(LU, S2)])
     b.line(XD(XA), y_a - 1.6, XD(XA), y_b - 1.6, LW_D)
     b.line(XD(XE), y_a - 1.6, XD(XE), y_b - 1.6, LW_D)
     # Masse rechts: Stuetzweiten der Deckenbalken 4,00 | 4,00 (Wandachse - Unterzug - Wandachse)
     xv = XD(WX1) + 5.0
-    b.dim_v([YDp(LD), YDp(0), YDp(-LD)], xv, [bmass(LD), bmass(LD)], size=2.2,
+    b.dim_v([YDp(LD), YDp(0), YDp(-LD)], xv, [bmass(LD), bmass(LD)], size=2.2, papier=[pmass(LD, S2)] * 2,
             hilf=[(XD(WX1), YDp(LD)), (XD(XE), YDp(0)), (XD(WX1), YDp(-LD))])
     # Masse unten: Balkenabstand
     y_e = YDp(-yb) + 5.5
     b.dim_h([XD(x) for x in X_DB], y_e, [bmass(E_DB)] * (len(X_DB) - 1), size=1.9,
+            papier=[pmass(E_DB, S2)] * (len(X_DB) - 1), psize=1.45,
             hilf=[(XD(x), YDp(-yb) + 0.6) for x in X_DB])
     # Achsen
     y_k = y_e + 9.0
@@ -394,7 +425,7 @@ def draufsicht(b):
         b.achse(XD(xa), y_a - 1.6, XD(xa), y_k - 3.2)
         b.achskreis(XD(xa), y_k, lab)
     b.achse(XD(L / 2), YDp(LD + T_WAND / 2) - 1.0, XD(L / 2), y_k - 3.2,
-            luecken=[(y_p1 - 16.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)])
+            luecken=[(y_p1 - 16.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)] + ([(y_e + 0.2, y_e + 2.9)] if b.papier else []))
     b.achskreis(XD(L / 2), y_k, "2")
     xa_l, xa_r = XD(WX0) - 4.5, XD(WX1) + 10.0          # Schnittsymbole a-a links / rechts
     b.achse(XD(WX0) - 10.0, YD, XD(WX1) + 1.0, YD)
@@ -467,8 +498,8 @@ def plankopf(b):
         b.text(xk + 1.8, y1 - 3.2, wert, 4.0, "start", "bold")
 
 
-def zeichne():
-    b = Blatt()
+def zeichne(papier=False):
+    b = Blatt(papier)
     b.rect(20, 10, 410, 287, LW_RAHMEN)              # Rahmen, Heftrand 20 mm links
     for y1, y2 in ((4.0, 10.0), (287.0, 293.0)):     # Falzmarken (A3 -> A4, Plankopf vorne)
         b.line(X_FALZ, y1, X_FALZ, y2, 0.25)
@@ -477,16 +508,20 @@ def zeichne():
     draufsicht(b)
     bauteilliste(b)
     plankopf(b)
+    if papier:
+        b.text(214.0, 236.0, "Blaue Zahlen = Länge auf dem Papier in cm (Hilfe zum Übertragen)", 3.0, "start", "bold", c=BLAU)
+        b.text(214.0, 240.2, "M 1:50: 1 m = 2 cm   ·   M 1:100: 1 m = 1 cm", 3.0, "start", c=BLAU)
     return b
 
 
 def main():
-    svg = zeichne().svg()
-    (HIER / "zeichnung_a3.svg").write_text(svg, encoding="utf-8")
-    html = ('<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Zeichnung Holzbau B3 – A3</title>'
-            '<style>@page{size:420mm 297mm;margin:0}html,body{margin:0;padding:0;background:#fff}'
-            'svg{display:block}text{fill:#000}</style></head><body>' + svg + "</body></html>")
-    (HIER / "zeichnung_a3.html").write_text(html, encoding="utf-8")
+    for papier, name in ((False, "zeichnung_a3"), (True, "zeichnung_a3_papiermasse")):
+        svg = zeichne(papier).svg()
+        (HIER / f"{name}.svg").write_text(svg, encoding="utf-8")
+        html = ('<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Zeichnung Holzbau B3 – A3</title>'
+                '<style>@page{size:420mm 297mm;margin:0}html,body{margin:0;padding:0;background:#fff}'
+                'svg{display:block}text{fill:#000}</style></head><body>' + svg + "</body></html>")
+        (HIER / f"{name}.html").write_text(html, encoding="utf-8")
     print(f"Unterzug {bmass(LU)} m; Deckenbalken bei x = " + ", ".join(komma(x, 4) for x in X_DB))
 
 

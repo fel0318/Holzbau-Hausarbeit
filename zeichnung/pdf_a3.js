@@ -5,10 +5,15 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
+const VARIANTEN = [['zeichnung_a3.html', 'Zeichnung_Holzbau_B3_A3.pdf'],
+                  ['zeichnung_a3_papiermasse.html', 'Zeichnung_Holzbau_B3_A3_Papiermasse.pdf']];
+
 (async () => {
   const browser = await chromium.launch();
+  for (const [quelle, pdfname] of VARIANTEN) {
+  console.log('== ' + pdfname);
   const page = await browser.newPage();
-  await page.goto('file://' + path.resolve(__dirname, 'zeichnung_a3.html'));
+  await page.goto('file://' + path.resolve(__dirname, quelle));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(200);
 
@@ -70,8 +75,10 @@ const path = require('path');
   console.log('Linie durch Text: ' + (bericht.linie.length ? '\n  ' + bericht.linie.join('\n  ') : 'keine'));
   console.log('Text ausserhalb Rahmen: ' + (bericht.rahmen.length ? bericht.rahmen.join(' | ') : 'keiner'));
 
-  const ziel = path.resolve(__dirname, '..', 'Zeichnung_Holzbau_B3_A3.pdf');
+  const ziel = path.resolve(__dirname, '..', pdfname);
   await page.pdf({ path: ziel, width: '420mm', height: '297mm', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+  await page.close();
+  console.log('PDF erzeugt: ' + pdfname);
+  }
   await browser.close();
-  console.log('PDF erzeugt: Zeichnung_Holzbau_B3_A3.pdf');
 })();
