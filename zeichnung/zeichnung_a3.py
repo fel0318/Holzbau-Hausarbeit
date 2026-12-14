@@ -244,7 +244,6 @@ class Blatt:
 
 def vorderansicht(b):
     b.titel(24, 20, "Schnitt a–a (Längsschnitt)", "M 1:50", 80)
-    b.text(24, 29.4, "Wand dahinter nicht dargestellt", 2.1)
     b.boden(40, X(XE) + 3, YG)
     for xa in (0.0, L):                                               # Pos. 3 Stuetzen 2
         b.rect(X(xa - B2 / 2), Z(0), X(xa + B2 / 2), Z(Z_UK))
@@ -262,9 +261,8 @@ def vorderansicht(b):
 
     # Beschriftung Pos. 2 im Unterzug (links von Achse 2)
     xt = X(0.45)
-    b.text(xt, Z(Z_UK + HU) + 4.4, "Pos. 2  Unterzug", 2.6, "start", "bold")
-    b.text(xt, Z(Z_UK + HU) + 7.7, "BSH GL24h, b/h = 20/68 cm", 2.4)
-    b.text(xt, Z(Z_UK + HU) + 11.0, f"ℓ = {bmass(LU)} m, Stützweite {bmass(L)} m", 2.4)
+    b.text(xt, Z(Z_UK + HU) + 5.2, "Pos. 2  Unterzug", 3.0, "start", "bold")
+    b.text(xt, Z(Z_UK + HU) + 9.4, "BSH GL24h, 20/68 cm", 2.7)
 
     # Achsen (Strich-Punkt), Achskreise, Achsmasse
     for xa, lab in ((0.0, "1"), (L / 2, "2"), (L, "3")):
@@ -289,23 +287,12 @@ def vorderansicht(b):
 
     # Hinweise
     b.hinweis([(X(L / 2 + B1 / 2), Z(5.6)), (X(L / 2) + 8.0, Z(5.6) - 3.0), (X(L / 2) + 14.0, Z(5.6) - 3.0)],
-              ["Pos. 1  Stütze 1", "KVH C24, b/h = 12/12 cm", f"h = {bmass(H1)} m, Pendelstütze"], fett_erste=True)
-    b.hinweis([(X(L / 2 - B1 / 2), Z(Z_TOP) + 1.2), (X(L / 2) - 8.0, Z(Z_TOP) + 1.2)],
-              ["Kopfpunkt: gelenkiger Anschluss", "an das Dachtragwerk (lt. Dachstatik)"], anchor="end")
-    b.hinweis([(X(L / 2 + B1 / 2) + 0.3, Z(Z_OK) - 2.3), (X(L / 2) + 4.0, Z(Z_OK + H_DB) - 6.0),
-               (X(L / 2) + 9.0, Z(Z_OK + H_DB) - 6.0)],
-              ["Stahlwinkel bds., verzinkt", "(Lagesicherung Fußpunkt Stütze 1)"])
+              ["Pos. 1  Stütze 1", "KVH C24, 12/12 cm"], 2.7, fett_erste=True, dz=3.8)
     xb = X(X_DB[0])
     b.hinweis([(xb, Z(Z_OK + H_DB / 2)), (xb + 4.0, Z(Z_OK + H_DB) - 6.0), (xb + 8.0, Z(Z_OK + H_DB) - 6.0)],
-              ["Deckenbalken, geschnitten", "e = 62,5 cm (lt. Deckenstatik)"])
+              ["Deckenbalken, e = 62,5 cm"], 2.7)
     b.hinweis([(X(B2 / 2), Z(1.9)), (X(0.55), Z(1.9)), (X(0.75), Z(1.9))],
-              ["Pos. 3  Stütze 2 (2 Stück)", "KVH C24, b/h = 20/20 cm", f"h = {bmass(H2)} m, Pendelstütze"], fett_erste=True)
-    xl = X(L) - 4.0
-    b.hinweis([(X(L) - 1.6, Z(Z_UK) + 1.5), (xl, Z(Z_UK) + 7.5)],
-              ["Auflager Achse 1 und 3:", "Lochblech bds., verzinkt, genagelt", "(Lagesicherung, Gabellagerung);",
-               "Aufstandsfläche 20 × 20 cm,", "Überstand 5 cm (≥ 3 cm)"], anchor="end")
-    b.hinweis([(X(L - B2 / 2) - 1.3, YG - 1.2), (xl, YG - 13.0)],
-              ["Stützenfuß Achse 1 und 3:", "Stahlwinkel bds., verzinkt, gedübelt;", "Sperrbahn unter Stützenfuß"], anchor="end")
+              ["Pos. 3  Stütze 2", "KVH C24, 20/20 cm"], 2.7, fett_erste=True, dz=3.8)
 
 
 def seitenansicht(b):
@@ -329,11 +316,11 @@ def seitenansicht(b):
     b.quermass(U(BU / 2), U(-BU / 2), Z(Z_UK + 0.32), bmass(BU))
     b.quermass(U(B2 / 2), U(-B2 / 2), Z(1.3), bmass(B2))
     xl = U(-STUB) + 3.0
-    b.hinweis([(U(-B1 / 2), Z(4.9)), (xl, Z(4.9))], ["Pos. 1"], fett_erste=True)
+    b.hinweis([(U(-B1 / 2), Z(4.9)), (xl, Z(4.9))], ["Pos. 1  Stütze 1"], 2.7, fett_erste=True)
     b.hinweis([(U(-0.6), Z(Z_OK + H_DB / 2)), (U(-0.8), Z(Z_OK + H_DB) - 3.5), (xl, Z(Z_OK + H_DB) - 3.5)],
-              ["Deckenbalken", "(angedeutet)"])
-    b.hinweis([(U(-BU / 2), Z(Z_UK + 0.56)), (xl, Z(Z_UK + 0.56))], ["Pos. 2", "Stirnseite"], fett_erste=True)
-    b.hinweis([(U(-B2 / 2), Z(0.6)), (xl, Z(0.6))], ["Pos. 3"], fett_erste=True)
+              ["Deckenbalken"], 2.7)
+    b.hinweis([(U(-BU / 2), Z(Z_UK + 0.56)), (xl, Z(Z_UK + 0.56))], ["Pos. 2  Unterzug"], 2.7, fett_erste=True)
+    b.hinweis([(U(-B2 / 2), Z(0.6)), (xl, Z(0.6))], ["Pos. 3  Stütze 2"], 2.7, fett_erste=True)
 
 
 S2 = 10.0                       # Draufsicht M 1:100 -> 1 m = 10 mm
@@ -353,7 +340,6 @@ def YDp(y):                     # Vorderseite (Blickrichtung V) unten
 def draufsicht(b):
     """Draufsicht M 1:100: Deckenbalken in voller Laenge von Wand zu Wand (Zweifeldtraeger 2 x 4,00 m)."""
     b.titel(304, 20, "Draufsicht", "M 1:100", 31)
-    b.text(304, 29.5, "Deckenbelag nicht dargestellt", 2.1)
     # Waende (Endauflager der Deckenbalken)
     for yw in (LD, -LD):
         b.rect(XD(WX0), YDp(yw + T_WAND / 2), XD(WX1), YDp(yw - T_WAND / 2), LW_VD, "#e2e2e2")
@@ -376,16 +362,16 @@ def draufsicht(b):
     # Positionen
     x_p1 = XD(L / 2) + 0.65
     y_p1 = YDp(0) - 7.0
-    b.text(x_p1, y_p1, "Pos. 1", 1.9, "middle", "bold", rot=-90)
+    b.text(x_p1 + 0.3, y_p1 - 6.0, "Pos. 1  Stütze 1", 2.3, "middle", "bold", rot=-90)
     x_p2 = XD(0.5 * (X_DB[1] + X_DB[2])) + 0.65
-    b.text(x_p2, YDp(0) + 6.6, "Pos. 2", 1.9, "middle", "bold", rot=-90)
+    b.text(x_p2 + 0.3, YDp(0) + 12.0, "Pos. 2  Unterzug", 2.3, "middle", "bold", rot=-90)
     xl = XD(WX0) - 2.0
     b.hinweis([(XD(-B2 / 2) + 0.2, YDp(-BU / 2) + 0.1), (xl + 1.5, YDp(0) + 8.0), (xl, YDp(0) + 8.0)],
-              ["Pos. 3", "(verdeckt)"], 2.0, "end", fett_erste=True, dz=2.8)
+              ["Pos. 3  Stütze 2", "(verdeckt)"], 2.3, "end", fett_erste=True, dz=3.1)
     b.hinweis([(XD(X_DB[0] - B_DB / 2), YDp(2.4)), (xl, YDp(2.4))],
-              ["Deckenbalken", "e = 62,5 cm"], 2.0, "end", dz=2.8)
-    b.hinweis([(XD(WX0) + 1.0, YDp(LD)), (xl, YDp(LD))], ["Wand"], 2.0, "end")
-    b.hinweis([(XD(WX0) + 1.0, YDp(-LD)), (xl, YDp(-LD))], ["Wand"], 2.0, "end")
+              ["Deckenbalken", "e = 62,5 cm"], 2.3, "end", dz=3.1)
+    b.hinweis([(XD(WX0) + 1.0, YDp(LD)), (xl, YDp(LD))], ["Wand"], 2.3, "end")
+    b.hinweis([(XD(WX0) + 1.0, YDp(-LD)), (xl, YDp(-LD))], ["Wand"], 2.3, "end")
     # Masse oben: 15 | 6,50 | 15 und 6,80
     y_a, y_b = YDp(LD + T_WAND / 2) - 5.0, YDp(LD + T_WAND / 2) - 11.0
     b.dim_h([XD(XA), XD(0), XD(L), XD(XE)], y_a, [bmass(-XA), bmass(L), bmass(XE - L)],
@@ -407,7 +393,7 @@ def draufsicht(b):
         b.achse(XD(xa), y_a - 1.6, XD(xa), y_k - 3.2)
         b.achskreis(XD(xa), y_k, lab)
     b.achse(XD(L / 2), YDp(LD + T_WAND / 2) - 1.0, XD(L / 2), y_k - 3.2,
-            luecken=[(y_p1 - 4.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)])
+            luecken=[(y_p1 - 16.0, y_p1 + 4.0), (y_e - 3.0, y_e - 0.2)])
     b.achskreis(XD(L / 2), y_k, "2")
     xa_l, xa_r = XD(WX0) - 4.5, XD(WX1) + 10.0          # Schnittsymbole a-a links / rechts
     b.achse(XD(WX0) - 10.0, YD, XD(WX1) + 1.0, YD, luecken=[(xa_l - 2.9, xa_l + 2.9)])
@@ -422,41 +408,32 @@ def draufsicht(b):
 
 
 def bauteilliste(b):
-    """Bauteilliste (Holzliste) links unten, darunter die Massstabsleiste."""
-    spalten = [(NX0, "Pos."), (NX0 + 9, "Bauteil"), (NX0 + 31, "Stk."), (NX0 + 39, "Material"),
-               (NX0 + 61, "b/h [cm]"), (NX0 + 77, "ℓ [m]"), (NX0 + 91, "V [m³]")]
+    """Bauteilliste (Holzliste) links unten."""
+    x0, fs, rh = 24.0, 3.0, 6.2
+    spalten = [(x0, "Pos."), (x0 + 13, "Bauteil"), (x0 + 43, "Stück"), (x0 + 58, "Material"),
+               (x0 + 92, "b/h [cm]"), (x0 + 116, "Länge [m]"), (x0 + 139, "V [m³]")]
+    x1 = x0 + 160
     zeilen = [("1", "Stütze 1", 1, "KVH C24", "12/12", H1, B1 * B1),
               ("2", "Unterzug", 1, "BSH GL24h", "20/68", LU, BU * HU),
               ("3", "Stütze 2", 2, "KVH C24", "20/20", H2, B2 * B2)]
-    rh = 4.6
-    yt = 210.0
-    b.text(NX0, yt - 2.5, "Bauteilliste (Holzliste)", 3.5, "start", "bold")
-    b.rect(NX0, yt, NX1, yt + rh * 5, LW_D)
-    b.rect(NX0, yt, NX1, yt + rh, LW_D, "#ececec")
+    yt = 215.0
+    b.text(x0, yt - 3.0, "Bauteilliste (Holzliste)", 4.0, "start", "bold")
+    b.rect(x0, yt, x1, yt + rh * 5, LW_D)
+    b.rect(x0, yt, x1, yt + rh, LW_D, "#ececec")
     for i in range(1, 5):
-        b.line(NX0, yt + i * rh, NX1, yt + i * rh, LW_D)
+        b.line(x0, yt + i * rh, x1, yt + i * rh, LW_VD if i == 4 else LW_D)
     for xc, _ in spalten[1:]:
-        b.line(xc - 1.0, yt, xc - 1.0, yt + rh * 4, LW_D)
+        b.line(xc - 1.2, yt, xc - 1.2, yt + rh * 4, LW_D)
     for xc, kopf in spalten:
-        b.text(xc + 0.6, yt + 3.3, kopf, 2.3, "start", "bold")
+        b.text(xc + 0.8, yt + 4.3, kopf, fs, "start", "bold")
     vsum = 0.0
     for j, (pos, bt, n, mat, qs, lg, a) in enumerate(zeilen):
         v = n * a * lg
         vsum += v
-        for (xc, _), wert in zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 4))):
-            b.text(xc + 0.6, yt + (j + 1) * rh + 3.3, wert, 2.3)
-    b.text(NX0 + 0.6, yt + 4 * rh + 3.3, "Summe Holz", 2.3, "start", "bold")
-    b.text(spalten[-1][0] + 0.6, yt + 4 * rh + 3.3, komma(vsum, 4), 2.3, "start", "bold")
-    b.text(NX0, yt + 5 * rh + 3.4, "Unterzug: 6,50 + 2 × 0,10 + 2 × 0,05 = 6,80 m", 2.1)
-
-    # Massstabsleiste 1:50
-    y = yt + 5 * rh + 13.0
-    b.text(NX0, y, "Maßstabsleiste M 1:50", 2.5, "start", "bold")
-    yl = y + 2.0
-    for k in range(4):
-        b.rect(NX0 + k * S, yl, NX0 + (k + 1) * S, yl + 1.6, 0.25, "#000" if k % 2 == 0 else "#fff")
-    for k in range(5):
-        b.text(NX0 + k * S, yl + 5.0, f"{k}" + (" m" if k == 4 else ""), 2.3, "middle" if k < 4 else "start")
+        for k, ((xc, _), wert) in enumerate(zip(spalten, (pos, bt, str(n), mat, qs, bmass(lg), komma(v, 4)))):
+            b.text(xc + 0.8, yt + (j + 1) * rh + 4.3, wert, fs, "start", "bold" if k == 1 else "normal")
+    b.text(x0 + 0.8, yt + 4 * rh + 4.3, "Summe Holz", fs, "start", "bold")
+    b.text(spalten[-1][0] + 0.8, yt + 4 * rh + 4.3, komma(vsum, 4), fs, "start", "bold")
 
 
 def plankopf(b):

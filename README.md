@@ -24,7 +24,7 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 Deckenbalken in voller Länge von Wand zu Wand (Zweifeldträger 2 × 4,00 m, Unterzug in der Mitte) und der
 Schnittführung a–a (Kreis mit Kennbuchstabe, Dreieck in Blickrichtung); Achsen 1–3 / A, Bemaßung nach
 DIN 1356 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten (±0,00 / +2,60 / +3,28 / +7,28),
-Positionen und Querschnitte, Stahlteile (Lagesicherung), Bauteilliste (1,1904 m³ Holz), Maßstabsleiste
+Positionen und Querschnitte, Bauteilliste (1,1904 m³ Holz); Beschriftung auf „Pos. X Bauteil“ + Querschnitt reduziert, keine Maßstabsleiste
 und kompakter Plankopf (120 × 40 mm).
 
 **Wichtig:** Laut Aufgabenstellung ist die Zeichnung als **Handzeichnung mit Plankopf** abzugeben –
