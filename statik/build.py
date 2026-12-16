@@ -169,24 +169,29 @@ def tab_fund():
 
 
 def tab_ergebnis():
-    """Ergebnis je Position: gewählter Querschnitt und maßgebender (größter) Nachweis."""
+    """Alle Nachweise je Position (schlichte Tabelle) und Satz zur größten Ausnutzung."""
     k = ('<tr><th>Pos.</th><th class="l">Bauteil</th><th class="l">Querschnitt</th>'
-         '<th class="l">maßgebender Nachweis</th><th>η</th></tr>')
+         '<th class="l">Nachweis</th><th>η</th></tr>')
     gruppen = [
         ("1", "Stütze 1", "KVH C24, 12/12 cm", [("Druck mit Knicken", "p1_eta")]),
         ("2", "Unterzug", "BSH GL24h, 20/68 cm", [
             ("Biegung", "p2_eta_m"), ("Schub", "p2_eta_v"), ("Kippen", "p2_eta_k"),
             ("Querdruck unter Stütze 1", "qd_a_eta"), ("Auflagerpressung auf Stütze 2", "qd_b_eta"),
-            ("Durchbiegung", "eta_w1"), ("Durchbiegung", "eta_w2"), ("Durchbiegung", "eta_w3")]),
+            ("Durchbiegung w<sub>inst</sub> ≤ ℓ/300", "eta_w1"), ("Durchbiegung w<sub>fin</sub> ≤ ℓ/200", "eta_w2"),
+            ("Durchbiegung w<sub>net,fin</sub> ≤ ℓ/300", "eta_w3")]),
         ("3", "Stütze 2 (2 Stück)", "KVH C24, 20/20 cm", [("Druck mit Knicken", "p3_eta")]),
     ]
     zeilen = []
     for pos, bt, qs, liste in gruppen:
-        nw, key = max(liste, key=lambda t: R[t[1]])
-        assert R[key] <= 1
-        zeilen.append("<tr>" + zelle(pos) + zelle(f"<b>{bt}</b>", "l") + zelle(qs, "l") + zelle(nw, "l") +
-                      zelle(S[key] + " ✓", "c nwr") + "</tr>")
-    return f'<table class="tab">{k}{"".join(zeilen)}</table>'
+        for i, (nw, key) in enumerate(liste):
+            assert R[key] <= 1
+            rs = f' rowspan="{len(liste)}"' if len(liste) > 1 else ""
+            vorne = (zelle(pos, "c", extra=rs) + zelle(f"<b>{bt}</b>", "l", extra=rs) + zelle(qs, "l", extra=rs)
+                     if i == 0 else "")
+            zeilen.append("<tr>" + vorne + zelle(nw, "l") + zelle(S[key] + " ✓", "c nwr") + "</tr>")
+    nw, key = max(((nw, key) for *_, liste in gruppen for nw, key in liste), key=lambda t: R[t[1]])
+    return (f'<table class="tab zus">{k}{"".join(zeilen)}</table>'
+            f'<p>Größte Ausnutzung: η = {S[key]} ({nw}) → alle Nachweise sind erfüllt.</p>')
 
 
 lf7 = next(z for z in RC.LK2M if z["lf"] == 7)

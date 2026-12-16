@@ -126,6 +126,7 @@ table.tab td.mgk, table.tab th.mgk { background: #e3e9f3; }
 table.ivz span.n { display: inline-block; width: 11mm; flex: none; }
 table.ivz tr.e2 span.n { width: 10mm; }
 table.tab td.nwr { white-space: nowrap; }
+table.tab.zus sub { line-height: 0; }          /* gleich hohe Zeilen in der Zusammenfassung */
 </style>
 </head><body>
 
@@ -293,8 +294,10 @@ Fußpunkt auf Sperrbahn, mit verzinkten Stahlwinkeln gesichert.</p>
 
 </div><div class="fuss"><div>TH Nürnberg Georg Simon Ohm · Studiengang Bauingenieurwesen · Vorlesung Holzbau (Prof. Dr.-Ing. J. Schmidt)</div><div>Wintersemester 2026/27</div></div></div><div class="page"><div class="kopf"><div class="k1"><b>Statische Berechnung</b><br>Semesteraufgabe B3 – Holzhaus<br>Unterzug mit Stützen (Pos. 1–3)</div><div class="k2"><span class="lbl">Kapitel:</span>6 Zusammenfassung<br><span class="lbl">Position:</span>–<br><span class="lbl">Verfasser:</span>Felix ________ (3909852)</div><div class="k3">Projekt-Nr.<br>B3 · WS 2026/27<br>Seite <b>8</b></div></div><div class="inhalt">
 <h2>6&nbsp;&nbsp;Zusammenfassung</h2>
-<p>Alle Nachweise sind erfüllt. Gewählte Querschnitte mit dem jeweils maßgebenden Nachweis:</p>
-<table class="tab"><tr><th>Pos.</th><th class="l">Bauteil</th><th class="l">Querschnitt</th><th class="l">maßgebender Nachweis</th><th>η</th></tr><tr><td class="c">1</td><td class="l"><b>Stütze&nbsp;1</b></td><td class="l">KVH C24, 12/12&nbsp;cm</td><td class="l">Druck mit Knicken</td><td class="c nwr">0,68 ✓</td></tr><tr><td class="c">2</td><td class="l"><b>Unterzug</b></td><td class="l">BSH GL24h, 20/68&nbsp;cm</td><td class="l">Querdruck unter Stütze&nbsp;1</td><td class="c nwr">0,89 ✓</td></tr><tr><td class="c">3</td><td class="l"><b>Stütze&nbsp;2 (2 Stück)</b></td><td class="l">KVH C24, 20/20&nbsp;cm</td><td class="l">Druck mit Knicken</td><td class="c nwr">0,26 ✓</td></tr></table>
+<p><b>Gewählte Querschnitte und Nachweise:</b></p>
+<table class="tab zus"><tr><th>Pos.</th><th class="l">Bauteil</th><th class="l">Querschnitt</th><th class="l">Nachweis</th><th>η</th></tr><tr><td class="c">1</td><td class="l"><b>Stütze&nbsp;1</b></td><td class="l">KVH C24, 12/12&nbsp;cm</td><td class="l">Druck mit Knicken</td><td class="c nwr">0,68 ✓</td></tr><tr><td class="c" rowspan="8">2</td><td class="l" rowspan="8"><b>Unterzug</b></td><td class="l" rowspan="8">BSH GL24h, 20/68&nbsp;cm</td><td class="l">Biegung</td><td class="c nwr">0,86 ✓</td></tr><tr><td class="l">Schub</td><td class="c nwr">0,81 ✓</td></tr><tr><td class="l">Kippen</td><td class="c nwr">0,86 ✓</td></tr><tr><td class="l">Querdruck unter Stütze&nbsp;1</td><td class="c nwr">0,89 ✓</td></tr><tr><td class="l">Auflagerpressung auf Stütze&nbsp;2</td><td class="c nwr">0,81 ✓</td></tr><tr><td class="l">Durchbiegung w<sub>inst</sub> ≤ ℓ/300</td><td class="c nwr">0,49 ✓</td></tr><tr><td class="l">Durchbiegung w<sub>fin</sub> ≤ ℓ/200</td><td class="c nwr">0,46 ✓</td></tr><tr><td class="l">Durchbiegung w<sub>net,fin</sub> ≤ ℓ/300</td><td class="c nwr">0,53 ✓</td></tr><tr><td class="c">3</td><td class="l"><b>Stütze&nbsp;2 (2 Stück)</b></td><td class="l">KVH C24, 20/20&nbsp;cm</td><td class="l">Druck mit Knicken</td><td class="c nwr">0,26 ✓</td></tr></table><p>Größte Ausnutzung: η&nbsp;=&nbsp;0,89 (Querdruck unter Stütze&nbsp;1) → alle Nachweise sind erfüllt.</p>
+<p style="margin-top:4mm"><b>Lasten auf die Fundamente</b> (je Stütze&nbsp;2, aus Kap.&nbsp;5):</p>
+<table class="tab"><tr><th>G<sub>k</sub> [kN]</th><th>Q<sub>k</sub> [kN]</th><th>S<sub>k</sub> [kN]</th><th>W<sub>k</sub> [kN]</th><th>max N<sub>d</sub> [kN] (LF&nbsp;7: G + Q + 0,5·S + 0,6·W)</th></tr><tr><td class="c">48,14</td><td class="c">32,50</td><td class="c">6,50</td><td class="c">1,00</td><td class="c">64,99 + 48,75 + 4,88 + 0,90 = <b>119,51</b></td></tr></table>
 <p style="margin-top:4mm"><b>Hinweise für den Architekten:</b></p>
 <ul>
   <li>Der Unterzug liegt mit voller Breite (20&nbsp;cm) auf den Stützen&nbsp;2 auf, Überstand je 5&nbsp;cm (mind. 3&nbsp;cm).</li>

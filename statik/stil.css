@@ -110,3 +110,4 @@ table.tab td.mgk, table.tab th.mgk { background: #e3e9f3; }
 table.ivz span.n { display: inline-block; width: 11mm; flex: none; }
 table.ivz tr.e2 span.n { width: 10mm; }
 table.tab td.nwr { white-space: nowrap; }
+table.tab.zus sub { line-height: 0; }          /* gleich hohe Zeilen in der Zusammenfassung */
