@@ -17,7 +17,7 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 | 3 | Kap. 2: Lastannahmen (Einzugsbreite 5,00 m) · Kap. 3, Pos. 1 Stütze 1: **KVH C24 12/12 cm**, Knicken η = 0,68 |
 | 4–7 | Kap. 4, Pos. 2 Unterzug: **BSH GL24h 20/68 cm** – Lastkombinationen M/V mit Rechenweg, Biegung 0,86, Schub 0,81, Kippen 0,86, Querdruck 0,89 / 0,81, Durchbiegung ≤ 0,53 |
 | 7 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, Knicken η = 0,26, Lasten je Fundament (max N_d = 119,51 kN) |
-| 8 | Kap. 6: Bauteilliste (1,1904 m³), Nachweisübersicht, Hinweise für den Architekten |
+| 8 | Kap. 6: Zusammenfassung (Querschnitte mit maßgebendem Nachweis), Hinweise für den Architekten, Unterschrift |
 
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer**: Längsschnitt a–a M 1:50
 (in der Unterzugachse, Deckenbalken geschnitten), Querschnitt b–b M 1:100 (quer zum Unterzug zwischen

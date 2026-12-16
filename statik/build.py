@@ -168,48 +168,25 @@ def tab_fund():
     return f'<table class="tab">{k}<tr>{z}</tr></table>'
 
 
-def tab_bauteile():
-    k = ('<tr><th>Pos.</th><th class="l">Bauteil</th><th>Stück</th><th class="l">Material</th><th>b/h [cm]</th>'
-         '<th>Länge [m]</th><th>Volumen [m³]</th></tr>')
-    z = [("1", "Stütze 1", "1", "KVH C24 (DIN EN 338)", "12/12", "4,00", S["vol1"]),
-         ("2", "Unterzug", "1", "BSH GL24h (DIN EN 14080)", "20/68", S["LU"], S["vol2"]),
-         ("3", "Stütze 2", "2", "KVH C24 (DIN EN 338)", "20/20", "2,60", S["vol3"])]
-    zeilen = ["<tr>" + zelle(a) + zelle(f"<b>{b}</b>", "l") + zelle(c) + zelle(d, "l") + zelle(f"<b>{e}</b>") +
-              zelle(f) + zelle(g) + "</tr>" for a, b, c, d, e, f, g in z]
-    zeilen.append(f'<tr class="zw"><td class="l" colspan="6"><b>Summe Holz</b></td><td class="c"><b>{S["vol"]}</b></td></tr>')
-    return f'<table class="tab">{k}{"".join(zeilen)}</table>'
-
-
-def balken(eta):
-    return (f'<span class="eta"><span style="width:{float(eta) * 100:.0f}%"></span></span>')
-
-
-def tab_nachweise():
-    k = ('<colgroup><col style="width:37mm"><col style="width:58mm"><col style="width:13mm"><col style="width:19mm">'
-         '<col></colgroup><tr><th class="l">Position</th><th class="l">Nachweis</th><th>Kap.</th><th>η</th>'
-         '<th class="l">grafisch (volle Länge = 1,0)</th></tr>')
+def tab_ergebnis():
+    """Ergebnis je Position: gewählter Querschnitt und maßgebender (größter) Nachweis."""
+    k = ('<tr><th>Pos.</th><th class="l">Bauteil</th><th class="l">Querschnitt</th>'
+         '<th class="l">maßgebender Nachweis</th><th>η</th></tr>')
     gruppen = [
-        ("<b>Pos. 1</b> Stütze 1<br>KVH C24, 12/12 cm", [("Druck mit Knicken (GZT)", "3", "p1_eta")]),
-        ("<b>Pos. 2</b> Unterzug<br>BSH GL24h, 20/68 cm", [
-            ("Biegung (GZT)", "4.3", "p2_eta_m"), ("Schub (GZT)", "4.3", "p2_eta_v"),
-            ("Kippen, k<sub>crit</sub> = 1,0 (GZT)", "4.3", "p2_eta_k"),
-            ("Querdruck unter Stütze 1 (GZT)", "4.4 a", "qd_a_eta"),
-            ("Auflagerpressung auf Stütze 2 (GZT)", "4.4 b", "qd_b_eta"),
-            ("Durchbiegung w<sub>inst</sub> ≤ ℓ/300 (GZG)", "4.5", "eta_w1"),
-            ("Durchbiegung w<sub>fin</sub> ≤ ℓ/200 (GZG)", "4.5", "eta_w2"),
-            ("Durchbiegung w<sub>net,fin</sub> ≤ ℓ/300 (GZG)", "4.5", "eta_w3")]),
-        ("<b>Pos. 3</b> Stützen 2<br>KVH C24, 20/20 cm", [("Druck mit Knicken (GZT)", "5", "p3_eta")]),
+        ("1", "Stütze 1", "KVH C24, 12/12 cm", [("Druck mit Knicken", "p1_eta")]),
+        ("2", "Unterzug", "BSH GL24h, 20/68 cm", [
+            ("Biegung", "p2_eta_m"), ("Schub", "p2_eta_v"), ("Kippen", "p2_eta_k"),
+            ("Querdruck unter Stütze 1", "qd_a_eta"), ("Auflagerpressung auf Stütze 2", "qd_b_eta"),
+            ("Durchbiegung", "eta_w1"), ("Durchbiegung", "eta_w2"), ("Durchbiegung", "eta_w3")]),
+        ("3", "Stütze 2 (2 Stück)", "KVH C24, 20/20 cm", [("Druck mit Knicken", "p3_eta")]),
     ]
-    etamax = max(R[key] for _, liste in gruppen for _, _, key in liste)
     zeilen = []
-    for pos, liste in gruppen:
-        for i, (nw, kap, key) in enumerate(liste):
-            erste = f'<td class="l" rowspan="{len(liste)}">{pos}</td>' if i == 0 else ""
-            fett = R[key] == etamax
-            wert = f"<b>{S[key]}</b>" if fett else S[key]
-            zeilen.append(f"<tr>{erste}" + zelle(nw, "l") + zelle(kap, "c nwr") + zelle(wert + " ✓", "c nwr") +
-                          zelle(balken(R[key]), "l") + "</tr>")
-    return f'<table class="tab nwt">{k}{"".join(zeilen)}</table>'
+    for pos, bt, qs, liste in gruppen:
+        nw, key = max(liste, key=lambda t: R[t[1]])
+        assert R[key] <= 1
+        zeilen.append("<tr>" + zelle(pos) + zelle(f"<b>{bt}</b>", "l") + zelle(qs, "l") + zelle(nw, "l") +
+                      zelle(S[key] + " ✓", "c nwr") + "</tr>")
+    return f'<table class="tab">{k}{"".join(zeilen)}</table>'
 
 
 lf7 = next(z for z in RC.LK2M if z["lf"] == 7)
@@ -231,7 +208,7 @@ S.update(
     tab_winst=tab_winst(), tab_wqs=tab_wqs(),
     tab_p3_ant=tab_anteile({"G": R["G3"], "Q": R["VQk"], "S": R["VSk"], "W": R["VWk"]}, RC.T3, "kN", "N"),
     tab_p3_lk=tab_lk(RC.LK3, RC.MG3, "N", "kN", RC.E3),
-    tab_fund=tab_fund(), tab_bauteile=tab_bauteile(), tab_nachweise=tab_nachweise(),
+    tab_fund=tab_fund(), tab_ergebnis=tab_ergebnis(),
 )
 S.update(skizzen.alle())
 

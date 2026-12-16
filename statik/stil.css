@@ -100,15 +100,12 @@ table.ivz tr.e2 td.t { padding-left: 8mm; }
 table.ivz .zl { display: flex; align-items: baseline; }
 table.ivz .zl .pt { flex: 1; border-bottom: 0.3mm dotted #888; margin: 0 1.5mm 0 1.8mm; }
 
-/* Ergänzungen: Lastkombinationstabellen, Nachweisübersicht, Deckblatt, Inhaltsverzeichnis */
+/* Ergänzungen: Lastkombinationstabellen, Deckblatt, Inhaltsverzeichnis */
 table.tab th .grau { font-weight: normal; font-size: 7.4pt; }
 table.tab th.titel { background: #f2f2f2; text-align: left; font-size: 8.4pt; color: #1d3f73; }
 table.tab.lk td, table.tab.lk th { white-space: nowrap; padding-left: 1.2mm; padding-right: 1.2mm; }
 table.tab.lk td { font-size: 7.9pt; }
 table.tab td.mgk, table.tab th.mgk { background: #e3e9f3; }
-.eta { display: inline-block; width: 42mm; height: 2.6mm; background: #eef0f4; border: 0.2mm solid #9fb0c8;
-       vertical-align: middle; position: relative; }
-.eta > span { position: absolute; left: 0; top: 0; bottom: 0; background: #1d3f73; }
 .db-ort { margin-top: 14mm; font-size: 10pt; }
 table.ivz span.n { display: inline-block; width: 11mm; flex: none; }
 table.ivz tr.e2 span.n { width: 10mm; }
