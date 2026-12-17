@@ -399,13 +399,13 @@ HAND_IVZ = [   # (Nr., Titel, Seiten, Ebene) – Seiten wie in der Handrechnung
     ("1.3", "Baustoffe und Beiwerte", "1", 2),
     ("2", "Lastannahmen", "2", 1),
     ("3", "Pos. 1 – Stütze 1 (KVH C24, 12/12 cm)", "2–3", 1),
-    ("4", "Pos. 2 – Unterzug (BSH GL24h, 20/68 cm)", "3–7", 1),
-    ("4.1", "Schnittgrößen und Lastfallkombinationen", "3–4", 2),
+    ("4", "Pos. 2 – Unterzug (BSH GL24h, 20/68 cm)", "4–8", 1),
+    ("4.1", "Schnittgrößen und Lastfallkombinationen", "4–5", 2),
     ("4.2", "Querschnitt", "5", 2),
-    ("4.3", "Biegung, Schub und Kippen", "5", 2),
-    ("4.4", "Querdruck", "6", 2),
-    ("4.5", "Durchbiegung", "7", 2),
-    ("5", "Pos. 3 – Stütze 2 (KVH C24, 20/20 cm, 2 Stück)", "8–9", 1),
+    ("4.3", "Biegung, Schub und Kippen", "5–6", 2),
+    ("4.4", "Querdruck", "7–8", 2),
+    ("4.5", "Durchbiegung", "8", 2),
+    ("5", "Pos. 3 – Stütze 2 (KVH C24, 20/20 cm, 2 Stück)", "9", 1),
     ("6", "Zusammenfassung und Hinweise für den Architekten", "10", 1),
     ("Anl.", "Zeichnung B3-01 (A3): Längsschnitt a–a, Seitenansicht, Draufsicht", "A3", 1),
 ]
@@ -421,26 +421,20 @@ IVZ_HAND = (f'<div class="page"><div class="inhalt ohnekopf"><h2>Inhaltsverzeich
             f'<table class="ivz hand">{"".join(hz)}</table></div></div>')
 
 DECKBLATT_HAND = f"""
-<div class="page"><div class="db dbh">
-  <div class="dbh-kopf">
-    <div><b>Technische Hochschule Nürnberg Georg Simon Ohm</b><br>Studiengang Bauingenieurwesen</div>
-    <div style="text-align:right"><b>Vorlesung Holzbau</b><br>Prof. Dr.-Ing. Jonas Schmidt<br>Wintersemester 2026/27</div>
-  </div>
-  <div class="dbh-titel">
-    <div class="o">Hausarbeit Holzbau · Semesteraufgabe B3</div>
+<div class="page"><div class="db dbe">
+  <div class="dbe-hs">Technische Hochschule Nürnberg Georg Simon Ohm<br><span>Studiengang Bauingenieurwesen</span></div>
+  <div class="dbe-titel">
+    <div class="t0">Hausarbeit Holzbau</div>
     <div class="t1">Statische Berechnung</div>
-    <div class="t2">Holzhaus – Unterzug mit Stützen</div>
-    <div class="strich"></div>
+    <div class="t2">Semesteraufgabe B3 – Holzhaus<br>Unterzug mit Stützen</div>
   </div>
-  <div class="dbh-bild">{S["sk_deckblatt"]}</div>
-  <table class="dbh-info">
+  <table class="dbe-info">
     <tr><td>Verfasser:</td><td>{VERFASSER}</td></tr>
     <tr><td>Matrikel-Nr.:</td><td>{MATRIKEL}</td></tr>
-    <tr><td>Lehrveranstaltung:</td><td>Holzbau – Prof. Dr.-Ing. Jonas Schmidt</td></tr>
+    <tr><td>Dozent:</td><td>Prof. Dr.-Ing. Jonas Schmidt</td></tr>
     <tr><td>Semester:</td><td>Wintersemester 2026/27</td></tr>
     <tr><td>Abgabedatum:</td><td>____________________</td></tr>
   </table>
-  <div class="dbh-fuss">Inhalt: Statische Berechnung (Pos. 1 bis 3) · Anlage: Zeichnung B3-01 (A3)</div>
 </div></div>"""
 
 druck_seiten = []

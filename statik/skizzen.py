@@ -227,48 +227,6 @@ def fig_iso():
     return sk.svg()
 
 
-def fig_deckblatt():
-    """Deckblatt der Abgabe: Tragwerk isometrisch in Grau-/Blautönen, ohne Lasten, nur Positionen."""
-    sk = Sk(150, 96)
-    s = 10.5
-    ang = math.radians(32)
-    cx, sy = 0.62 * math.cos(ang), 0.62 * math.sin(ang)
-    X0, Y0 = 14.0, 88.0
-    holz = ("#eef2f8", "#c9d4e5", "#a3b4cf")             # Oberseite, Vorderseite, Seite
-    beton = ("#f4f4f4", "#dcdcdc", "#c6c6c6")
-
-    def P(x, y, z):
-        return (X0 + s * (x + cx * y), Y0 - s * (z + sy * y))
-
-    def box(x0, x1, y0, y1, z0, z1, f=holz, sw=0.28):
-        top = [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)]
-        front = [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)]
-        side = [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)]
-        for pts, farbe in ((front, f[1]), (side, f[2]), (top, f[0])):
-            sk.pl(pts, sw, K, farbe, True)
-
-    for xa in (0.0, 6.5):                                           # Fundamente (angedeutet)
-        box(xa - 0.30, xa + 0.30, -0.30, 0.30, -0.30, 0.0, beton, 0.22)
-    box(-0.10, 0.10, -0.10, 0.10, 0.0, 2.60)                          # Pos. 3 links
-    box(6.40, 6.60, -0.10, 0.10, 0.0, 2.60)                           # Pos. 3 rechts
-    box(-0.15, 6.65, -0.10, 0.10, 2.60, 3.28)                         # Pos. 2
-    yd = 1.70
-    for x in [x for x in X_DB if x < 3.25]:
-        box(x - 0.05, x + 0.05, -yd, yd, 3.28, 3.48)
-    box(3.19, 3.31, -0.06, 0.06, 3.28, 7.28)                          # Pos. 1
-    for x in [x for x in X_DB if x > 3.25]:
-        box(x - 0.05, x + 0.05, -yd, yd, 3.28, 3.48)
-
-    tx = 101.0
-    for (x, y, z), zeilen in (((3.31, 0.0, 5.6), ["Pos. 1 – Stütze 1", "KVH C24, 12/12 cm"]),
-                              ((5.8125, 1.70, 3.40), ["Deckenbalken", "e = 62,5 cm"]),
-                              ((6.65, 0.0, 2.95), ["Pos. 2 – Unterzug", "BSH GL24h, 20/68 cm"]),
-                              ((6.60, 0.0, 1.20), ["Pos. 3 – Stütze 2 (2 Stück)", "KVH C24, 20/20 cm"])):
-        p = P(x, y, z)
-        sk.hinweis([p, (tx - 2.0, p[1])], (tx, p[1] + 1.1), zeilen, 3.2, dz=4.0)
-    return sk.svg()
-
-
 # =====================================================================================
 # Bild 2 – Statisches Gesamtsystem
 # =====================================================================================
@@ -773,7 +731,7 @@ def fig_pos3():
 ALLE = dict(sk_iso=fig_iso, sk_system=fig_system, sk_lastabtrag=fig_lastabtrag, sk_zweifeld=fig_zweifeld,
             sk_einzug=fig_einzug, sk_pos1=fig_pos1, sk_pos2_last=fig_pos2_last, sk_pos2_mv=fig_pos2_mv,
             sk_pos2_qs=fig_pos2_qs, sk_pos2_kipp=fig_pos2_kipp, sk_querdruck=fig_querdruck, sk_pos2_w=fig_pos2_w,
-            sk_pos3=fig_pos3, sk_deckblatt=fig_deckblatt)
+            sk_pos3=fig_pos3)
 
 
 def alle():

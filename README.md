@@ -23,10 +23,11 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 
 Für die von Hand geschriebene Berechnung (Seite 1 Grundlagen, Seiten 2–9 von Hand, Seite 10 Zusammenfassung):
 
-- **`Holzbau_B3_Deckblatt_Inhaltsverzeichnis.pdf`** – Deckblatt (Tragwerk isometrisch, Verfasser/Matrikel-Nr./Abgabedatum)
-  und Inhaltsverzeichnis ohne eigene Seitenzahl: 1 Grundlagen (1), 2 Lastannahmen (2), 3 Pos. 1 Stütze 1 (2–3),
-  4 Pos. 2 Unterzug (3–7: 4.1 Schnittgrößen 3–4, 4.2 Querschnitt 5, 4.3 Biegung/Schub/Kippen 5, 4.4 Querdruck 6,
-  4.5 Durchbiegung 7), 5 Pos. 3 Stütze 2 (8–9), 6 Zusammenfassung (10), Anlage Zeichnung B3-01 (A3).
+- **`Holzbau_B3_Deckblatt_Inhaltsverzeichnis.pdf`** – schlichtes Deckblatt (nur Text: Hochschule, Titel,
+  Verfasser/Matrikel-Nr./Dozent/Semester/Abgabedatum) und Inhaltsverzeichnis ohne eigene Seitenzahl:
+  1 Grundlagen (1), 2 Lastannahmen (2), 3 Pos. 1 Stütze 1 (2–3), 4 Pos. 2 Unterzug (4–8: 4.1 Schnittgrößen 4–5,
+  4.2 Querschnitt 5, 4.3 Biegung/Schub/Kippen 5–6, 4.4 Querdruck 7–8, 4.5 Durchbiegung 8), 5 Pos. 3 Stütze 2 (9),
+  6 Zusammenfassung (10), Anlage Zeichnung B3-01 (A3).
 - **`Holzbau_B3_Seiten_1_und_10.pdf`** – die beiden gedruckten Seiten mit der Seitenzahl der Mappe:
   Grundlagen als Seite 1, Zusammenfassung mit Hinweisen für den Architekten und Unterschrift als Seite 10.
 

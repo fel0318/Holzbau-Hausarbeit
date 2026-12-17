@@ -113,19 +113,15 @@ table.tab td.nwr { white-space: nowrap; }
 table.tab.zus sub { line-height: 0; }          /* gleich hohe Zeilen in der Zusammenfassung */
 
 /* Abgabemappe zur Handrechnung: Deckblatt und Inhaltsverzeichnis */
-.dbh-kopf { display: flex; justify-content: space-between; font-size: 9.5pt; line-height: 1.45;
-            border-bottom: 0.35mm solid #222; padding-bottom: 3mm; }
-.dbh-titel { margin-top: 24mm; }
-.dbh-titel .o { font-size: 9.5pt; letter-spacing: 1.4pt; text-transform: uppercase; color: #1d3f73; font-weight: bold; }
-.dbh-titel .t1 { font-size: 30pt; font-weight: bold; line-height: 1.1; margin-top: 3mm; }
-.dbh-titel .t2 { font-size: 15pt; color: #222; margin-top: 2.5mm; }
-.dbh-titel .strich { width: 38mm; height: 1.2mm; background: #1d3f73; margin-top: 6mm; }
-.dbh-bild { margin-top: 12mm; }
-.dbh-bild svg { display: block; margin: 0 auto; }
-table.dbh-info { margin-top: auto; border-collapse: collapse; width: 118mm; font-size: 10.5pt; }
-table.dbh-info td { padding: 1.9mm 0; border-bottom: 0.25mm solid #bbb; }
-table.dbh-info td:first-child { width: 42mm; color: #555; }
-.dbh-fuss { margin-top: 9mm; font-size: 8.5pt; color: #555; border-top: 0.25mm solid #999; padding-top: 1.5mm; }
+.dbe { text-align: center; }
+.dbe-hs { font-size: 12pt; font-weight: bold; line-height: 1.5; margin-top: 10mm; }
+.dbe-hs span { font-size: 11pt; font-weight: normal; }
+.dbe-titel { margin-top: 70mm; }
+.dbe-titel .t0 { font-size: 12pt; }
+.dbe-titel .t1 { font-size: 26pt; font-weight: bold; line-height: 1.15; margin-top: 4mm; }
+.dbe-titel .t2 { font-size: 13pt; line-height: 1.5; margin-top: 4mm; }
+table.dbe-info { margin: auto auto 16mm auto; border-collapse: collapse; font-size: 11pt; text-align: left; }
+table.dbe-info td { padding: 1.5mm 2.5mm; }
 .inhalt.ohnekopf { top: 20mm; }
 table.ivz.hand { font-size: 10.5pt; }
 table.ivz.hand td.s { width: 14mm; }
