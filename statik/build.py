@@ -302,8 +302,8 @@ for tag, num, titel, nr in ivz:
     cls = "e1" if tag == "h2" else "e2"
     zeilen.append(f'<tr class="{cls}"><td class="t"><div class="zl"><span class="n">{num}</span><span>{titel}</span>'
                   f'<span class="pt"></span></div></td><td class="s">{nr}</td></tr>')
-zeilen.append('<tr class="e1"><td class="t"><div class="zl"><span class="n">Anl.</span><span>Zeichnung Blatt 1 (A3, M 1:50): '
-              'Draufsicht, Vorderansicht, Seitenansicht</span><span class="pt"></span></div></td><td class="s">A3</td></tr>')
+zeilen.append('<tr class="e1"><td class="t"><div class="zl"><span class="n">Anl.</span><span>Zeichnung Blatt 1 (A3, M 1:50 / 1:100): '
+              'Längsschnitt a–a, Seitenansicht, Draufsicht</span><span class="pt"></span></div></td><td class="s">A3</td></tr>')
 ivz_body = f'<h2>Inhaltsverzeichnis</h2><table class="ivz">{"".join(zeilen)}</table>'
 
 DECKBLATT = f"""
@@ -329,7 +329,7 @@ DECKBLATT = f"""
   <div class="db-umfang">
     Die statische Berechnung umfasst folgende Seiten:<br>
     Statische Berechnung: <b>{N_GES} Seiten</b> zzgl. Deckblatt (Seite 1 Inhaltsverzeichnis, Seiten {ERSTE}–{N_GES} Berechnung)<br>
-    Anlage: Zeichnung Blatt 1 (Format A3, M 1:50) – Draufsicht, Vorderansicht und Seitenansicht
+    Anlage: Zeichnung Blatt 1 (Format A3, M 1:50 / 1:100) – Längsschnitt a–a, Seitenansicht und Draufsicht
   </div>
   <div class="db-ort">aufgestellt Nürnberg, den ____________________</div>
   <div class="db-unterschrift">
@@ -364,9 +364,10 @@ MAKROS = {
 }
 makros_js = json.dumps({"\\" + k: v for k, v in MAKROS.items()})
 CSS = (HIER / "stil.css").read_text(encoding="utf-8")
-html = f"""<!DOCTYPE html>
+def dokument(titel, seiten_html):
+    return f"""<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Statische Berechnung – Semesteraufgabe B3 Holzbau (Matr.-Nr. {MATRIKEL})</title>
+<title>{titel}</title>
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js"></script>
@@ -382,15 +383,90 @@ document.addEventListener("DOMContentLoaded", function () {{
 </script>
 <style>{CSS}</style>
 </head><body>
-{''.join(html_seiten)}
+{''.join(seiten_html)}
 </body></html>"""
+
+
+html = dokument(f"Statische Berechnung – Semesteraufgabe B3 Holzbau (Matr.-Nr. {MATRIKEL})", html_seiten)
+# =====================================================================================
+# Abgabemappe zur Handrechnung (Seite 1 Grundlagen, Seiten 2–9 von Hand, Seite 10 Zusammenfassung):
+# Deckblatt + Inhaltsverzeichnis ohne Seitenzahl und die beiden gedruckten Seiten mit passender Nummer
+# =====================================================================================
+HAND_IVZ = [   # (Nr., Titel, Seiten, Ebene) – Seiten wie in der Handrechnung
+    ("1", "Grundlagen", "1", 1),
+    ("1.1", "Aufgabe und statisches System", "1", 2),
+    ("1.2", "Annahmen", "1", 2),
+    ("1.3", "Baustoffe und Beiwerte", "1", 2),
+    ("2", "Lastannahmen", "2", 1),
+    ("3", "Pos. 1 – Stütze 1 (KVH C24, 12/12 cm)", "2–3", 1),
+    ("4", "Pos. 2 – Unterzug (BSH GL24h, 20/68 cm)", "3–7", 1),
+    ("4.1", "Schnittgrößen und Lastfallkombinationen", "3–4", 2),
+    ("4.2", "Querschnitt", "5", 2),
+    ("4.3", "Biegung, Schub und Kippen", "5", 2),
+    ("4.4", "Querdruck", "6", 2),
+    ("4.5", "Durchbiegung", "7", 2),
+    ("5", "Pos. 3 – Stütze 2 (KVH C24, 20/20 cm, 2 Stück)", "8–9", 1),
+    ("6", "Zusammenfassung und Hinweise für den Architekten", "10", 1),
+    ("Anl.", "Zeichnung B3-01 (A3): Längsschnitt a–a, Seitenansicht, Draufsicht", "A3", 1),
+]
+HAND_DRUCK = {"Grundlagen": 1, "Zusammenfassung": 10}        # gedruckte Seiten -> Seitennummer der Mappe
+assert [t for n, t, _, _ in HAND_IVZ if n.startswith("1.")] == [t for tag, n, t, _ in ivz if n.startswith("1.")]
+assert [t for n, t, _, _ in HAND_IVZ if n.startswith("4.")][1:] == [t for tag, n, t, _ in ivz if n.startswith("4.")][1:]
+
+hz = ['<tr class="kz"><td></td><td class="s">Seite</td></tr>']
+for num, titel, nr, ebene in HAND_IVZ:
+    hz.append(f'<tr class="e{ebene}"><td class="t"><div class="zl"><span class="n">{num}</span><span>{titel}</span>'
+              f'<span class="pt"></span></div></td><td class="s">{nr}</td></tr>')
+IVZ_HAND = (f'<div class="page"><div class="inhalt ohnekopf"><h2>Inhaltsverzeichnis</h2>'
+            f'<table class="ivz hand">{"".join(hz)}</table></div></div>')
+
+DECKBLATT_HAND = f"""
+<div class="page"><div class="db dbh">
+  <div class="dbh-kopf">
+    <div><b>Technische Hochschule Nürnberg Georg Simon Ohm</b><br>Studiengang Bauingenieurwesen</div>
+    <div style="text-align:right"><b>Vorlesung Holzbau</b><br>Prof. Dr.-Ing. Jonas Schmidt<br>Wintersemester 2026/27</div>
+  </div>
+  <div class="dbh-titel">
+    <div class="o">Hausarbeit Holzbau · Semesteraufgabe B3</div>
+    <div class="t1">Statische Berechnung</div>
+    <div class="t2">Holzhaus – Unterzug mit Stützen</div>
+    <div class="strich"></div>
+  </div>
+  <div class="dbh-bild">{S["sk_deckblatt"]}</div>
+  <table class="dbh-info">
+    <tr><td>Verfasser:</td><td>{VERFASSER}</td></tr>
+    <tr><td>Matrikel-Nr.:</td><td>{MATRIKEL}</td></tr>
+    <tr><td>Lehrveranstaltung:</td><td>Holzbau – Prof. Dr.-Ing. Jonas Schmidt</td></tr>
+    <tr><td>Semester:</td><td>Wintersemester 2026/27</td></tr>
+    <tr><td>Abgabedatum:</td><td>____________________</td></tr>
+  </table>
+  <div class="dbh-fuss">Inhalt: Statische Berechnung (Pos. 1 bis 3) · Anlage: Zeichnung B3-01 (A3)</div>
+</div></div>"""
+
+druck_seiten = []
+for wort, nr in HAND_DRUCK.items():
+    (titel, body), = [(t, b) for t, b in seiten if wort in t]
+    kapitel, _, position = titel.replace("&nbsp;", " ").partition("|")
+    druck_seiten.append(seite(kapitel.strip(), position.strip() or "–", nr, body))
+
+ABGABE = [  # (HTML-Datei, PDF, Titel, Seiten)
+    ("abgabe_deckblatt.html", "Holzbau_B3_Deckblatt_Inhaltsverzeichnis.pdf",
+     "Deckblatt und Inhaltsverzeichnis – Semesteraufgabe B3 Holzbau", [DECKBLATT_HAND, IVZ_HAND]),
+    ("abgabe_seiten_1_und_10.html", "Holzbau_B3_Seiten_1_und_10.pdf",
+     "Grundlagen (Seite 1) und Zusammenfassung (Seite 10) – Semesteraufgabe B3 Holzbau", druck_seiten),
+]
+for datei, _, titel, teile_html in ABGABE:
+    (HIER / datei).write_text(dokument(titel, teile_html), encoding="utf-8")
+
 html_pfad = HIER / "statische_berechnung.html"
 pdf_pfad = HIER.parent / "Hausarbeit_Holzbau_B3.pdf"
 html_pfad.write_text(html, encoding="utf-8")
 print(f"HTML geschrieben: Deckblatt + {N_GES} Seiten, {next(nr_bild) - 1} Bilder")
 
 if "--nur-html" not in sys.argv:
-    r = subprocess.run(["node", str(HIER / "pdf.js"), str(html_pfad), str(pdf_pfad)], cwd=HIER, capture_output=True,
-                       text=True)
-    print(r.stdout, r.stderr)
-    sys.exit(r.returncode)
+    fehler = 0
+    for h, p in [(html_pfad, pdf_pfad)] + [(HIER / d, HIER.parent / pdf) for d, pdf, _, _ in ABGABE]:
+        r = subprocess.run(["node", str(HIER / "pdf.js"), str(h), str(p)], cwd=HIER, capture_output=True, text=True)
+        print(r.stdout, r.stderr)
+        fehler |= r.returncode
+    sys.exit(fehler)

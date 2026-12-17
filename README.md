@@ -19,6 +19,19 @@ beschriftet (Bemessungswerte, Knicken, Vorbemessung, Kippen, Durchbiegung), jede
 | 7 | Kap. 5, Pos. 3 Stütze 2: **KVH C24 20/20 cm**, Knicken η = 0,26, Lasten je Fundament (max N_d = 119,51 kN) |
 | 8 | Kap. 6: Zusammenfassung (alle Nachweise mit η, Lasten auf die Fundamente), Hinweise für den Architekten, Unterschrift |
 
+## Abgabemappe zur Handrechnung
+
+Für die von Hand geschriebene Berechnung (Seite 1 Grundlagen, Seiten 2–9 von Hand, Seite 10 Zusammenfassung):
+
+- **`Holzbau_B3_Deckblatt_Inhaltsverzeichnis.pdf`** – Deckblatt (Tragwerk isometrisch, Verfasser/Matrikel-Nr./Abgabedatum)
+  und Inhaltsverzeichnis ohne eigene Seitenzahl: 1 Grundlagen (1), 2 Lastannahmen (2), 3 Pos. 1 Stütze 1 (2–3),
+  4 Pos. 2 Unterzug (3–7: 4.1 Schnittgrößen 3–4, 4.2 Querschnitt 5, 4.3 Biegung/Schub/Kippen 5, 4.4 Querdruck 6,
+  4.5 Durchbiegung 7), 5 Pos. 3 Stütze 2 (8–9), 6 Zusammenfassung (10), Anlage Zeichnung B3-01 (A3).
+- **`Holzbau_B3_Seiten_1_und_10.pdf`** – die beiden gedruckten Seiten mit der Seitenzahl der Mappe:
+  Grundlagen als Seite 1, Zusammenfassung mit Hinweisen für den Architekten und Unterschrift als Seite 10.
+
+Seitenzuordnung in `statik/build.py` (`HAND_IVZ`, `HAND_DRUCK`); entsteht mit `python3 statik/build.py`.
+
 **`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer**: Längsschnitt a–a M 1:50
 (in der Unterzugachse, Deckenbalken geschnitten), Querschnitt b–b M 1:100 (quer zum Unterzug zwischen
 Achse 1 und 2, Deckenbalken in voller Länge von Wand zu Wand, Unterzug geschnitten), Draufsicht M 1:100 mit den
