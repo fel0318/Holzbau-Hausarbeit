@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zeichnung Semesteraufgabe B3 Holzbau – ein Blatt A3 quer (420 x 297 mm), Vorlage fuer die Handzeichnung.
 
-Inhalt: Laengsschnitt a-a M 1:50, Querschnitt b-b und Draufsicht M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
+Inhalt: Laengsschnitt a-a und Seitenansicht M 1:50, Draufsicht M 1:100 (Deckenbalken von Wand zu Wand) (Anordnung nach Projektionsmethode 1)
 mit Achsen, Bemassung (DIN 1356), Hoehenkoten, Positionen, Bauteilliste und
 Plankopf. Alle Masse werden aus der Geometrie unten erzeugt (Werte wie Statik).
 
@@ -34,6 +34,7 @@ LU = XE - XA                                         # Unterzuglaenge 6,80 m
 Z_UK, Z_OK, Z_TOP = H2, H2 + HU, H2 + HU + H1       # +2,60 / +3,28 / +7,28
 E_DB, B_DB, H_DB = 0.625, 0.10, 0.20                # Deckenbalken (nur angedeutet)
 X_DB = sorted([L / 2 - (E_DB / 2 + k * E_DB) for k in range(5)] + [L / 2 + (E_DB / 2 + k * E_DB) for k in range(5)])
+STUB = 1.10                     # dargestellte Laenge der Deckenbalken je Seite (Bruchkante)
 assert abs(LU - 6.80) < 1e-9
 assert all(XA < x - B_DB / 2 and x + B_DB / 2 < XE for x in X_DB)
 assert X_DB[4] + B_DB / 2 < L / 2 - B1 / 2 and L / 2 + B1 / 2 < X_DB[5] - B_DB / 2   # Stuetze 1 zwischen 2 Balken
@@ -41,6 +42,7 @@ assert X_DB[4] + B_DB / 2 < L / 2 - B1 / 2 and L / 2 + B1 / 2 < X_DB[5] - B_DB /
 # ------------------------------------------------------------------ Lage der Ansichten auf dem Blatt [mm]
 XV0, YG = 62.0, 172.0           # Vorderansicht: Achse 1 / +-0,00
 YA = 233.0                      # Draufsicht: Achse A
+XS = 248.0                      # Seitenansicht: Achse A
 PK = (210.0, 245.0, 410.0, 287.0)   # Plankopf 200 x 42 mm (von Falzmarke bis Rahmen)
 X_FALZ = 210.0                  # Falzmarke A3 -> A4 (Plankopf bleibt vorne)
 
@@ -55,6 +57,10 @@ def Z(z):
 
 def Y(y):                       # Draufsicht: Vorderseite (Blickrichtung V) unten
     return YA - S * y
+
+
+def U(y):                       # Seitenansicht von links: Vorderseite (-y) erscheint rechts
+    return XS - S * y
 
 
 SUP = {1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹"}
@@ -159,21 +165,18 @@ class Blatt:
                 else:
                     self.text(0.5 * (xs[i] + xs[i + 1]) + versatz.get(i, 0.0), yp, lab, ps, "middle", c=BLAU)
 
-    def dim_v(self, ys, x, labels, hilf=None, size=2.5, papier=None, oben=()):
+    def dim_v(self, ys, x, labels, hilf=None, size=2.5, papier=None):
         """Senkrechte Masskette (von rechts lesbar, Masszahl links der Masslinie); hilf: [(x_von, y)]."""
         self.line(x, ys[0] + 1.6, x, ys[-1] - 1.6, LW_D)
         for y in ys:
             self.tick(x, y)
         for xo, y in (hilf or []):
             self.line(xo + 1.0, y, x + 1.6, y, LW_D)
-        # oben: Segmente, deren Masszahl ueber den letzten Masspunkt gesetzt wird (zu kurz)
-        pos = [(ys[i + 1] - 1.8, "start") if i in oben else (0.5 * (ys[i] + ys[i + 1]), "middle")
-               for i in range(len(labels))]
-        for (yy, anc), lab in zip(pos, labels):
-            self.text(x - 0.8, yy, lab, size, anc, rot=-90)
+        for i, lab in enumerate(labels):
+            self.text(x - 0.8, 0.5 * (ys[i] + ys[i + 1]), lab, size, "middle", rot=-90)
         if self.papier and papier:                     # Papiermass blau rechts der Masslinie
-            for (yy, anc), lab in zip(pos, papier):
-                self.text(x + 0.85 * size + 0.5, yy, lab, size, anc, rot=-90, c=BLAU)
+            for i, lab in enumerate(papier):
+                self.text(x + 0.85 * size + 0.5, 0.5 * (ys[i] + ys[i + 1]), lab, size, "middle", rot=-90, c=BLAU)
 
     def quermass(self, x1, x2, y, lab, size=2.5, papier=None):
         """Mass quer durch ein schmales Bauteil, Masszahl rechts daneben."""
@@ -223,6 +226,10 @@ class Blatt:
     def achskreis(self, x, y, lab, r=3.2, size=3.5):
         self.circle(x, y, r, LW_D, "#fff")
         self.text(x, y + 0.36 * size, lab, size, "middle")
+
+    def bruch_v(self, x, y1, y2, amp=0.9):
+        ym = 0.5 * (y1 + y2)
+        self.poly([(x, y1 - 1.0), (x, ym - 1.2), (x + amp, ym - 0.4), (x - amp, ym + 0.4), (x, ym + 1.2), (x, y2 + 1.0)], LW_D)
 
     def pfeil(self, x1, y1, x2, y2, w=0.35, kopf=2.6):
         lg = math.hypot(x2 - x1, y2 - y1)
@@ -318,6 +325,34 @@ def vorderansicht(b):
               ["Pos. 3  Stütze 2", "KVH C24, 20/20 cm"], 2.7, fett_erste=True, dz=3.8)
 
 
+def seitenansicht(b):
+    b.titel(224, 20, "Seitenansicht (Ansicht S)", "M 1:50", 76)
+    b.boden(U(1.45), U(-1.45), YG)
+    b.rect(U(B2 / 2), Z(0), U(-B2 / 2), Z(Z_UK))                         # Stuetze 2 (vorn, Achse 1)
+    b.rect(U(BU / 2), Z(Z_UK), U(-BU / 2), Z(Z_OK))                      # Unterzug, Stirnseite
+    b.rect(U(B1 / 2), Z(Z_OK + H_DB), U(-B1 / 2), Z(Z_TOP))              # Stuetze 1 (unten vom Balken verdeckt)
+    yb1, yb2 = Z(Z_OK), Z(Z_OK + H_DB)
+    b.line(U(STUB), yb1, U(-STUB), yb1, LW_D)                            # vorderster Deckenbalken (angedeutet)
+    b.line(U(STUB), yb2, U(-STUB), yb2, LW_D)
+    b.bruch_v(U(STUB), yb2, yb1)
+    b.bruch_v(U(-STUB), yb2, yb1)
+    for s_ in (-1, 1):                                                    # Lochbleche (Kante) beidseitig
+        xk = U(s_ * BU / 2) - s_ * 0.45
+        b.line(xk, Z(Z_UK) - 3.0, xk, Z(Z_UK) + 3.0, LW_ST)
+    b.rect(U(0.045), Z(0.10), U(-0.045), Z(0) - 0.3, LW_ST)              # Stahlwinkel am Fuss (Ansicht)
+    b.achse(U(0), Z(Z_TOP) - 3.5, U(0), YG + 14.8)
+    b.achskreis(U(0), YG + 18.0, "A")
+    b.quermass(U(B1 / 2), U(-B1 / 2), Z(6.2), bmass(B1), papier=pmass(B1, S))
+    b.quermass(U(BU / 2), U(-BU / 2), Z(Z_UK + 0.32), bmass(BU), papier=pmass(BU, S))
+    b.quermass(U(B2 / 2), U(-B2 / 2), Z(1.3), bmass(B2), papier=pmass(B2, S))
+    xl = U(-STUB) + 3.0
+    b.hinweis([(U(-B1 / 2), Z(4.9)), (xl, Z(4.9))], ["Pos. 1  Stütze 1"], 2.7, fett_erste=True)
+    b.hinweis([(U(-0.6), Z(Z_OK + H_DB / 2)), (U(-0.8), Z(Z_OK + H_DB) - 3.5), (xl, Z(Z_OK + H_DB) - 3.5)],
+              ["Deckenbalken"], 2.7)
+    b.hinweis([(U(-BU / 2), Z(Z_UK + 0.56)), (xl, Z(Z_UK + 0.56))], ["Pos. 2  Unterzug"], 2.7, fett_erste=True)
+    b.hinweis([(U(-B2 / 2), Z(0.6)), (xl, Z(0.6))], ["Pos. 3  Stütze 2"], 2.7, fett_erste=True)
+
+
 S2 = 10.0                       # Draufsicht M 1:100 -> 1 m = 10 mm
 XD1, YD = 325.0, 86.2           # Draufsicht: Achse 1 / Achse A
 LD, T_WAND = 4.00, 0.24         # Stuetzweite Deckenbalken, Wanddicke (Endauflager, angenommen)
@@ -401,57 +436,8 @@ def draufsicht(b):
     b.line(xv + 1.5, YD, xa_r, YD, LW_RAHMEN)
     b.schnittsymbol(xa_l, YD, "a", "l")
     b.schnittsymbol(xa_r, YD, "a", "r")
-    # Schnittfuehrung b-b (quer, zwischen den Deckenbalken 3 und 4, Blick zu Achse 3)
-    xb = XD(0.5 * (X_DB[2] + X_DB[3]))
-    for y1, y2, yl in ((28.0, 32.0, 26.4), (y_k + 6.0, y_k + 10.0, y_k + 14.4)):
-        b.line(xb, y1, xb, y2, LW_RAHMEN)
-        ye = y1 if y1 < 40 else y2
-        b.pfeil(xb, ye, xb + 7.0, ye, LW_RAHMEN, 3.2)
-        b.text(xb + 3.5, yl, "b", 3.5, "middle", "bold")
-
-
-XQ = 262.0                      # Querschnitt b-b: Achse A
-
-
-def Q(y):                       # Querschnitt b-b, Blick nach +x (zu Achse 3): Vorderseite (-y) erscheint rechts
-    return XQ - S2 * y
-
-
-def ZQ(z):
-    return YG - S2 * z
-
-
-def querschnitt(b):
-    """Schnitt b-b M 1:100 quer zum Unterzug zwischen Achse 1 und 2 (zwischen zwei Deckenbalken), Blick zu Achse 3."""
-    b.titel(224, 20, "Schnitt b–b (Querschnitt)", "M 1:100", 76)
-    yw, yi, yb = LD + T_WAND / 2, LD - T_WAND / 2, LD + 0.08
-    b.boden(Q(yw) - 3.0, Q(-yw) + 3.0, YG)
-    for sg in (1, -1):                                                    # Waende (geschnitten)
-        b.rect(Q(sg * yi), ZQ(0), Q(sg * yw), ZQ(Z_OK), LW_BT, "#e2e2e2")
-    b.rect(Q(B2 / 2), ZQ(0), Q(-B2 / 2), ZQ(Z_UK), LW_VD)                 # Pos. 3 Stuetze 2 Achse 3 (Ansicht)
-    b.holz(Q(BU / 2), ZQ(Z_UK), Q(-BU / 2), ZQ(Z_OK), LW_BT)              # Pos. 2 Unterzug (geschnitten)
-    b.rect(Q(yb), ZQ(Z_OK), Q(-yb), ZQ(Z_OK + H_DB), LW_VD, "#fff")       # Deckenbalken (Ansicht), Wand - Wand
-    b.rect(Q(B1 / 2), ZQ(Z_OK + H_DB), Q(-B1 / 2), ZQ(Z_TOP), LW_VD)      # Pos. 1 Stuetze 1 (unten vom Balken verdeckt)
-    # Achse A
-    b.achse(XQ, ZQ(Z_TOP) - 3.5, XQ, YG + 14.8)
-    b.achskreis(XQ, YG + 18.0, "A")
-    # Masse: Stuetzweiten der Deckenbalken, Wandhoehe / Balkenhoehe
-    b.dim_h([Q(LD), Q(0), Q(-LD)], YG + 9.0, [bmass(LD)] * 2,
-            hilf=[(Q(LD), YG + 2.4), (Q(-LD), YG + 2.4)], size=2.4, papier=[pmass(LD, S2)] * 2)
-    xv = Q(-yw) + 6.0
-    b.dim_v([ZQ(0), ZQ(Z_OK), ZQ(Z_OK + H_DB)], xv, [bmass(Z_OK), bmass(H_DB)], size=2.2,
-            hilf=[(Q(-yw) + 3.0, ZQ(0)), (Q(-yw), ZQ(Z_OK)), (Q(-yb), ZQ(Z_OK + H_DB))],
-            papier=[pmass(Z_OK, S2), pmass(H_DB, S2)], oben=(1,))
-    # Positionen
-    b.hinweis([(Q(-B1 / 2), ZQ(5.6)), (Q(-0.8), ZQ(5.6) - 3.0), (Q(-1.4), ZQ(5.6) - 3.0)],
-              ["Pos. 1  Stütze 1", "KVH C24, 12/12 cm"], 2.7, fett_erste=True, dz=3.8)
-    b.hinweis([(Q(1.2), ZQ(Z_OK + H_DB / 2)), (Q(1.6), ZQ(Z_OK + H_DB) - 8.0), (Q(2.0), ZQ(Z_OK + H_DB) - 8.0)],
-              ["Deckenbalken", "10/20 cm"], 2.7, "end", dz=3.6)
-    b.hinweis([(Q(-BU / 2), ZQ(2.95)), (Q(-0.3), ZQ(2.95) + 6.0), (Q(-0.4), ZQ(2.95) + 6.0)],
-              ["Pos. 2  Unterzug", "BSH GL24h, 20/68 cm"], 2.7, fett_erste=True, dz=3.8)
-    b.hinweis([(Q(B2 / 2), ZQ(1.3)), (Q(0.7), ZQ(1.3))],
-              ["Pos. 3  Stütze 2", "KVH C24, 20/20 cm"], 2.7, "end", fett_erste=True, dz=3.8)
-    b.hinweis([(Q(yi), ZQ(0.35)), (Q(yi) + 4.0, ZQ(0.35))], ["Wand"], 2.7)
+    b.pfeil(XD(WX0) - 14.0, YDp(0.95), XD(WX0) - 4.0, YDp(0.95))
+    b.text(XD(WX0) - 14.0, YDp(0.95) - 2.0, "S", 3.5, "start", "bold")
 
 
 def bauteilliste(b):
@@ -498,7 +484,7 @@ def plankopf(b):
     b.line(xv, ya, xv, yb, LW_D)
     b.text(x0 + 2.0, ya + 3.6, "Semesteraufgabe B3 – Holzhaus", 2.4)
     b.text(x0 + 2.0, ya + 9.2, "Unterzug mit Stützen, Pos. 1–3", 4.2, "start", "bold")
-    b.text(x0 + 2.0, ya + 14.2, "Draufsicht, Längsschnitt a–a, Querschnitt b–b", 3.0)
+    b.text(x0 + 2.0, ya + 14.2, "Draufsicht, Längsschnitt a–a, Seitenansicht", 3.0)
     b.text(xv + 1.8, ya + 3.6, "Verfasser", 2.4)
     b.text(xv + 1.8, ya + 9.2, "Felix ______________", 3.4)
     b.text(xv + 1.8, ya + 14.2, "Matr.-Nr. 3909852", 3.4)
@@ -518,7 +504,7 @@ def zeichne(papier=False):
     for y1, y2 in ((4.0, 10.0), (287.0, 293.0)):     # Falzmarken (A3 -> A4, Plankopf vorne)
         b.line(X_FALZ, y1, X_FALZ, y2, 0.25)
     vorderansicht(b)
-    querschnitt(b)
+    seitenansicht(b)
     draufsicht(b)
     bauteilliste(b)
     plankopf(b)

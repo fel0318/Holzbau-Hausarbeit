@@ -32,11 +32,10 @@ Für die von Hand geschriebene Berechnung (Seite 1 Grundlagen, Seiten 2–9 von 
 
 Seitenzuordnung in `statik/build.py` (`HAND_IVZ`, `HAND_DRUCK`); entsteht mit `python3 statik/build.py`.
 
-**`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer**: Längsschnitt a–a M 1:50
-(in der Unterzugachse, Deckenbalken geschnitten), Querschnitt b–b M 1:100 (quer zum Unterzug zwischen
-Achse 1 und 2, Deckenbalken in voller Länge von Wand zu Wand, Unterzug geschnitten), Draufsicht M 1:100 mit den
-Deckenbalken in voller Länge von Wand zu Wand (Zweifeldträger 2 × 4,00 m, Unterzug in der Mitte) und den
-Schnittführungen a–a und b–b (DIN 1356: breite Linienenden, Blickrichtungspfeile mit Kennbuchstabe); Achsen 1–3 / A, Bemaßung nach
+**`Zeichnung_Holzbau_B3_A3.pdf`** – Zeichnung Blatt 1, **ein Blatt A3 quer**: Längsschnitt a–a
+(in der Unterzugachse, Deckenbalken geschnitten) und Seitenansicht M 1:50, Draufsicht M 1:100 mit den
+Deckenbalken in voller Länge von Wand zu Wand (Zweifeldträger 2 × 4,00 m, Unterzug in der Mitte) und der
+Schnittführung a–a (DIN 1356: breite Linienenden, Blickrichtungspfeile mit Kennbuchstabe); Achsen 1–3 / A, Bemaßung nach
 DIN 1356 (Unterzug 6,80 m = 6,50 + 2 × 0,10 + 2 × 0,05), Höhenkoten (±0,00 / +2,60 / +3,28 / +7,28),
 Positionen und Querschnitte, Bauteilliste (1,1904 m³ Holz); Beschriftung auf „Pos. X Bauteil“ + Querschnitt reduziert, keine Maßstabsleiste
 und Plankopf 200 × 42 mm (von der Falzmarke bis zum Rahmen).
