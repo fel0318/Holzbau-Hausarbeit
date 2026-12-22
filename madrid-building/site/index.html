@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mirador de Alcalá</title>
-<meta name="claude:search" content="Interactive 3D model of Mirador de Alcalá, a fictional luxury apartment building on the Plaza de la Independencia in Madrid. Look at the whole building with moving traffic and pedestrians, open any of its ten floors from above, then step into each room: residences, penthouse, café, pool, cinema, garage and rooftop. Day, sunset and night light.">
+<meta name="claude:search" content="Interactive 3D model of Mirador de Alcalá, a fictional luxury apartment building on the Plaza de la Independencia in Madrid. Look at the whole building with moving traffic and pedestrians, open any of its ten floors from above, then step into each room: residences, penthouse, café, pool, cinema, garage and rooftop. Day, sunset and night light. A technical view cuts four walls open and shows steel beams, axial and shear forces, bending moments and movement.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9e2d5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +26,10 @@
 <div id="chips" role="group" aria-label="Views and rooms"></div>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div><div id="live" class="sr" aria-live="polite"></div>
 <dialog id="about" aria-labelledby="ah"><h2 id="ah">Finding your way</h2>
-<dl><dt>Whole building</dt><dd>Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Click a floor to open it.</dd><dt>Floor plan</dt><dd>Drag to move, scroll to zoom. Click a room to go in.</dd><dt>Inside a room</dt><dd>Drag to look around, click the floor to walk there, or use W A S D. Scroll zooms the lens. Esc goes back.</dd></dl>
+<dl><dt>Whole building</dt><dd>Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Click a floor to open it.</dd><dt>Floor plan</dt><dd>Drag to move, scroll to zoom. Click a room to go in.</dd><dt>Inside a room</dt><dd>Drag to look around, click the floor to walk there, or use W A S D. Scroll zooms the lens. Esc goes back.</dd><dt>Structure</dt><dd>Shows the steel inside four walls and the forces in it. Pick what to see, move the load sliders, point at a beam for its values. Drag to turn, right-drag to move.</dd></dl>
 <h2>About this model</h2><p>The building is invented; the plaza, its gate and the streets are modelled loosely on Madrid. Light inside the rooms was computed with Blender Cycles, and sun, reflections and traffic are drawn live.</p>
+<p>The forces come from an elastic frame analysis that runs in this page: floor, wind and earth loads after the Spanish building code, steel S355, checks after Eurocode 3. It is a teaching model of an invented building, simplified to flat frames, and no substitute for a structural design.</p>
+<p>Skies, stone, wood, fabrics, leaves and several pieces of furniture are photographed or scanned originals from Poly Haven (CC0), reduced for this page.</p>
 <p>Some objects come from the Khronos glTF Sample Assets: SheenWoodLeatherSofa, GlamVelvetSofa, SheenChair, DiffuseTransmissionPlant, GlassVaseFlowers, A Beautiful Game, LightsPunctualLamp and CarConcept, under CC BY 4.0 and CC0, simplified for this page. Pedestrians are based on the MakeHuman base mesh (CC0). Water ripples use a normal map from the three.js examples (MIT). Drawn with three.js.</p>
 <button id="close" type="button">Close</button></dialog>
 <div id="load"><div><p>Plaza de la Independencia, Madrid</p><strong>Mirador de Alcalá</strong><div class="track"><div id="bar"></div></div><p><span id="ltext" role="status">Bringing in the building and the city</span> <span id="pct">0 %</span></p></div></div>

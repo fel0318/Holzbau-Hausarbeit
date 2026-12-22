@@ -1,9 +1,9 @@
 // Sky: photographed skies (Poly Haven, CC0) drive the background, the reflections and the ambient light.
 import * as THREE from 'three';
 export const TIMES={
- day:{sun:[-.605,.613,.508],si:7.6,sc:'#ffefd9',gnd:[.30,.275,.24],uDay:1,tint:'#ffffff',lamp:.55,night:0,expOut:.98,expIn:2.7,fog:.92,disc:40,glass:.42,ei:1,ao:1},
- dusk:{sun:[-.86,.15,.44],si:4.6,sc:'#ff9148',gnd:[.10,.082,.078],uDay:.40,tint:'#ffcfae',lamp:.95,night:.5,expOut:1.0,expIn:1.6,fog:.62,disc:14,glass:.72,ei:1,ao:.9},
- night:{sun:[.45,.62,.60],si:.10,sc:'#9fb6e6',gnd:[.022,.016,.012],uDay:.018,tint:'#8ea6d8',lamp:1.32,night:1,expOut:1.75,expIn:1.3,fog:1.1,disc:0,glass:.95,ei:1,ao:.75}};
+ day:{sun:[-.605,.613,.508],si:7.6,sc:'#ffefd9',gnd:[.30,.275,.24],uDay:1,tint:'#ffffff',lamp:.55,night:0,expOut:.98,expIn:2.1,fog:.92,disc:40,glass:.42,ei:1,ao:1},
+ dusk:{sun:[-.86,.15,.44],si:4.6,sc:'#ff9148',gnd:[.10,.082,.078],uDay:.40,tint:'#ffcfae',lamp:.95,night:.5,expOut:1.0,expIn:1.45,fog:.62,disc:14,glass:.72,ei:1,ao:.9},
+ night:{sun:[.45,.62,.60],si:.10,sc:'#9fb6e6',gnd:[.022,.016,.012],uDay:.018,tint:'#8ea6d8',lamp:1.32,night:1,expOut:2.1,expIn:1.3,fog:1.1,disc:0,glass:.95,ei:1,ao:.75}};
 const G=`uniform sampler2D tS;uniform float mx,disc,night;uniform vec3 sun,sc,gnd,hz;
 vec3 sky(vec3 d,bool bg){float v=asin(clamp(d.y,-1.,1.))*.63661977;vec2 u=vec2(atan(d.z,d.x)*.15915494+.5,max(v,.012));vec3 c=textureLod(tS,u,0.).rgb;c=c*c*c*mx;
  float h=max(d.y,0.);c=mix(c,hz,.55*exp(-h*16.));c+=night*vec3(.085,.047,.022)*exp(-h*7.)*.42;

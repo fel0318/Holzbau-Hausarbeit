@@ -17,7 +17,7 @@ const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62,wall:null};const tech=new Tech(R,$('#forces'));
 // ------------------------------------------------------------------ loading
-const FILES={city:3.76,p0:3.25,p1:2.06,ra:3.88,rb:3.99,p7:4.06,p8:2.95,s1:4.64};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.2e6;
+const FILES={city:3.83,p0:3.4,p1:2.43,ra:4.98,rb:4.9,p7:4.65,p8:3.1,s1:4.9};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.2e6;
 const prog=()=>{if(!$('#bar'))return;const p=Math.min(99,Math.round(got/total*100));$('#bar').style.transform=`scaleX(${p/100})`;$('#pct').textContent=p+' %'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;got+=value.length;prog()}const o=new Uint8Array(n);n=0;for(const x of c){o.set(x,n);n+=x.length}return o.buffer}
 const json=async u=>JSON.parse(new TextDecoder().decode(await bytes(u)));
@@ -101,7 +101,7 @@ function toRoom(r,dur=2.6){const L=LV[S.i],was=S.mode;S.room=r;const f=was!=='ro
  flyTo(p,quat(yaw,pit),fp.fov,f?dur:1.5,()=>{S.descend=false;view()});if(!f&&!calm){const path=route(L,cam.position,p);if(path&&path.length>1)fly.path=path}ui();setTimeout(()=>navGrid(L),50)}
 // technical view: the whole skeleton, or one wall cut open
 const outlineSlab=(d,z)=>{const g=new THREE.ShapeGeometry(new THREE.Shape(fpr(d).map(p=>new THREE.Vector2(...p))),1);g.rotateX(-Math.PI/2);g.translate(BX,z,-BY);return g};
-const side=()=>innerWidth>980?{l:$('#head').offsetWidth*.55,r:$('#tech').offsetWidth+30}:null;
+const side=()=>innerWidth>980?{l:$('#head').offsetWidth*.8,r:$('#tech').offsetWidth+30}:null;
 function toTech(id,dur=2.4){if(id!=='all'&&(!LV[WALLS[id].floor]||WALLS[id].lv.some(i=>!LV[i]))){toast('This part is still loading');return}S.mode='tech';S.wall=id;S.room=null;walk=null;ring.visible=false;S.descend=false;lift.on=false;LV.forEach(L=>{if(L)L.g.position.y=L.st.z});setMirrors(null);U.box.value=0;U.occ.value=1;setProbe(skyTex,.8);
  if(id==='all'){S.i=-1;const gr=new THREE.GridHelper(120,40,'#33505f','#1b2b35');gr.position.set(37,-.02,-34);tech.openAll((d,z)=>outlineSlab(d,z),gr);view();goOrbit(V3(-8,30,30),V3(36,13.5,-34),dur,portrait()?56:36);if(innerWidth>980){want.t.x=orb.t.x=36}}
  else{S.i=WALLS[id].floor;shadowPlan();tech.open(id);view();ui();const[f,t]=tech.camera(innerWidth/innerHeight,30,side());goOrbit(f,t,dur,30)}ui()}
