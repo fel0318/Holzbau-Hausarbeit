@@ -213,7 +213,12 @@ def far_blocks():
                     for q in([(*a,H),(*c,H),(*m2,z),(*m1,z)],[(*m1,z),(*m2,z),(*f,H),(*e,H)]): PP=np.array(q); nn=np.cross(PP[1]-PP[0],PP[2]-PP[0]); nn/=np.linalg.norm(nn); ee=(PP[1]-PP[0])/np.linalg.norm(PP[1]-PP[0]); tt=np.cross(nn,ee); b.add('rooftile',PP,[[0,1,2,3]],np.tile(nn,(4,1)),np.c_[(PP-PP[0])@ee,(PP-PP[0])@tt]/6.)
             else: b.add('roofflat',[(*p,H) for p in P],[[0,1,2,3]],None)
 far_blocks()
-G.add('farground',[(-6500,-6500,-.25),(6500,-6500,-.25),(6500,6500,-.25),(-6500,6500,-.25)],[[0,1,2,3]],None,None)
+# a ring round the city: under the building this huge plane would win against the lobby floor, its depth is too coarse up close
+_f=[-6500,-3000,-1400,-700,-EXT+4,0,EXT-4,700,1400,3000,6500]
+for a,c in zip(_f[:-1],_f[1:]):
+    for b,d in zip(_f[:-1],_f[1:]):
+        if a>=-EXT and c<=EXT and b>=-EXT and d<=EXT: continue
+        G.add('farground',[(a,b,-.25),(c,b,-.25),(c,d,-.25),(a,d,-.25)],[[0,1,2,3]],None,None)
 # ------------------------------------------------------------------ markings
 M=Bucket(); zz=.012
 def mk(x0,y0,x1,y1): M.add('mark',[(x0,y0,zz),(x1,y0,zz),(x1,y1,zz),(x0,y1,zz)],[[0,1,2,3]],None,None)

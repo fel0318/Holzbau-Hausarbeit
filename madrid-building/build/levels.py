@@ -89,7 +89,7 @@ def resA():
     with at(s,6.09,19.8,90): vanity(s,2.4,2)
     with at(s,9.4,20.75,0): tub(s,1.8,.82)
     with at(s,11.6,16.9,-90): None
-    with at(s,11.6,17.3,-90): shower(s,2.0,1.6)
+    with at(s,12.42,17.3,-90): shower(s,2.0,1.6)
     with at(s,12.42,19.6,-90): toilet(s)
     with at(s,12.42,20.6,-90): toilet(s,True)
     with at(s,7.4,17.15): plant(s,1.6,2)

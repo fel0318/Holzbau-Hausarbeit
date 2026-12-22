@@ -17,7 +17,7 @@ def atico():
     with at(s,8.6,11.92): art(s,2.2,1.5,13,1.85)
     with at(s,5.0,11.0): plant(s,2.4,2)
     with at(s,12.0,5.2): plant(s,2.0,1)
-    with at(s,11.2,11.4): flamp(s)
+    with at(s,6.45,11.3): flamp(s)
     dining(s,14.8,6.6,90,3,2.9,1.15,'fab_b')
     with at(s,14.8,6.6): rug(s,2.9,4.2,'rug2')
     with at(s,20.72,7.8,-90): cabrun(s,4.8,True,3.0,sink=0)
@@ -45,7 +45,9 @@ def atico():
     with at(s,29.0,16.3): plant(s,1.7,2)
     with at(s,26.6,14.6): rug(s,1.0,1.6)
     with at(s,21.09,19.3,90): wardrobe(s,3.8,3.0)
-    with at(s,29.55,19.3,-90): None
+    with at(s,23.6,17.09,180): mirror(s,1.4,2.3,1.25)
+    with at(s,26.6,17.09,180): art(s,1.5,1.1,9,1.7)
+    with at(s,25.6,19.3): rug(s,3.6,2.6)
     with at(s,25.6,19.3): s.box('cab',-.8,-.5,0,1.6,1.0,.86,r=.006); s.box('counter',-.82,-.52,.86,1.64,1.04,.03); s.box('leather',-.6,-.2,.89,.42,.26,.14,r=.03,col='#7a4a2a'); towel(s.P(.4,0,.89)); s.pop()
     with at(s,28.3,18.0,-60): armchair(s,'fab_a')
     # biblioteca-bar, gimnasio
@@ -73,7 +75,7 @@ def atico():
     with at(s,2.4,16.6,90): outsofa(s,3.2)
     with at(s,3.6,18.9,180): None
     with at(s,3.35,16.6): s.box('teak',-.3,-.6,.28,.6,1.2,.05,r=.01); legs(s,.6,1.2,.28,.02,'teak'); bowl(s,0,.2,.33); candle(s,0,-.25,.33)
-    with at(s,1.8,20.6): plant(s,2.0,1)
+    with at(s,1.0,21.2): plant(s,1.7,1)
     with at(s,2.2,11.2): firepit(s)
     for a in(60,150,290):
         x,y=2.2+1.35*math.cos(math.radians(a)),11.2+1.35*math.sin(math.radians(a))
@@ -149,7 +151,7 @@ def baja():
     for y in(3.4,7.4):
         with at(s,26,y): s.box('counter',-.9,-.5,.0,1.8,1.0,.8,r=.006); [s.box('leather',-.7+i*.5,-.2,.8,.34,.2,.24,r=.04,seg=2,col=['#7a4a2a','#1d1d20','#a8321f'][i%3]) for i in range(3)]
     with at(s,26.6,11.92): wardrobe(s,5.2,2.8)
-    with at(s,29.55,3.2,-90): shelf(s,2.6,3,.36,3,6)
+    with at(s,29.55,3.2,-90): display(s,2.6,2.6)
     with at(s,22.1,3.2,90): mirror(s,1.2,2.4,1.4)
     with at(s,28.6,9.2,-60): k_sheenchair(s,'fab_b')
     # buzones / conserjeria / bicis
@@ -246,10 +248,11 @@ def club():
     return s
 def sotano():
     h=3.4; s=newL(h); w=s.wall; s.layer='base'
-    w(29.8,.2,.2,.2,(),('stone','concrete')); w(.2,.2,.2,21.8,(),('stone','concrete')); w(.2,21.8,29.8,21.8,(),('stone','concrete')) ; w(29.8,21.8,29.8,.2,(),('concrete','stone')); 
+    w(29.8,.2,.2,.2,(),('concrete','concrete')); w(.2,.2,.2,21.8,(),('concrete','concrete')); w(.2,21.8,29.8,21.8,(),('concrete','concrete')) ; w(29.8,21.8,29.8,.2,(),('concrete','concrete')); 
     w(20,.2,20,9.5,(),('wallx','concrete')); w(20,9.5,29.8,9.5,[(1.4,1.2,0,2.4,'ddoor')],('wallx','concrete')); core(s,h,ap=True)
     s.slabrect('epoxy',.2,.2,20,21.8,0); s.slabrect('epoxy',20,9.5,29.8,21.8,0); s.slabrect('floor',20,.2,29.8,9.5,.01)
     ceiling(s,[[(.2,.2),(29.8,.2),(29.8,21.8),(.2,21.8)]],h,spots=False)
+    for x,y,w_,d_ in((.26,.26,29.48,.22),(.26,21.52,29.48,.22),(.26,.26,.22,21.48),(29.52,.26,.22,21.48)): s.box('concrete',x,y,-.05,w_,d_,.17,r=.02)   # kerb, closes the joint between slab and wall
     for x,y in((6.5,7),(6.5,14.5),(13.2,7),(24.6,14.5)): s.box('concrete',x-.25,y-.25,0,.5,.5,h,r=.02); s.box('paintline',x-.255,y-.255,.3,.51,.51,.5)
     kinds=['suv','sedan','hatch','sedan','suv','hatch']; cols=['#0f1a2b','#8b0f14','#e9e9e6','#23262a','#3d4a3a','#b9bcc0']
     for i in range(6):
@@ -265,8 +268,12 @@ def sotano():
     for x in(4.5,10.5,16.5,22.5,27):
         for y in(7.6,13.5,19):
             if 12<x<19 and y>14: continue
-            s.layer='ceil'; s.box('emis',x-.7,y-.05,h-.1,1.4,.1,.04); s.box('black',x-.72,y-.07,h-.06,1.44,.14,.05); s.light(x,y,h-.2,16,.8,(1,.95,.88)); s.layer='base'
-    s.layer='ceil'; [s.tube('steel',[(.5,y,h-.25),(19.6,y,h-.25)],.09,10) for y in(8.6,8.95)]; s.tube('taxired',[(.5,12.0,h-.2),(12,12.0,h-.2)],.04,8); s.layer='base'
+            s.layer='ceil'; s.box('emis',x-.7,y-.05,h-.1,1.4,.1,.04); s.box('black',x-.72,y-.07,h-.06,1.44,.14,.05); s.light(x,y,h-.2,27,.8,(1,.95,.88)); s.layer='base'
+    s.layer='ceil'; [s.tube('steel',[(.5,y,h-.25),(19.6,y,h-.25)],.09,10) for y in(8.6,8.95)]; s.tube('taxired',[(.28,11.9,h-.16),(29.7,11.9,h-.16)],.035,8)
+    for x in(2.2,6.8,11.4,16.0,20.6,25.2):   # sprinkler branches with heads
+        y1=17 if x<11 or x>20 else 13.6; y0=6 if x<19 else 10.2; s.tube('taxired',[(x,y0,h-.13),(x,y1,h-.13)],.018,6)
+        for y in np.arange(y0+.2,y1,2.4): s.cyl('steel',x,y,h-.21,.016,.08,8); s.cyl('steel',x,y,h-.215,.035,.006,12)
+    s.layer='base'
     # bodega
     with at(s,24.9,.3,180): winewall(s,9.2,3.0)
     with at(s,29.7,4.8,-90): winewall(s,7.2,3.0)
@@ -318,6 +325,12 @@ def azotea():
         with at(s,25.0+i*.95,6.85,180): stool(s,'fab_b',.78)
     dining(s,26.4,3.4,0,3,2.8,1.0,'fab_c')
     with at(s,26.4,3.4): parasol(s,1.9,2.7)
+    # string lights over bar and table, low lanterns along the pool deck
+    for x,y in((23.7,1.9),(29.4,1.9),(23.7,8.9),(29.4,8.9),(23.7,5.4),(29.4,5.4)): s.cyl('bronze',x,y,0,.028,3.15,10)
+    for p_,q_ in(((23.7,1.9),(29.4,1.9)),((23.7,5.4),(29.4,5.4)),((23.7,8.9),(29.4,8.9)),((23.7,1.9),(29.4,5.4)),((23.7,8.9),(29.4,5.4))):
+        S_=[(p_[0]+(q_[0]-p_[0])*t,p_[1]+(q_[1]-p_[1])*t,3.12-.42*4*t*(1-t)) for t in np.linspace(0,1,15)]; s.tube('black',S_,.006,5)
+        for i_,c_ in enumerate(S_[1:-1]): s.sphere('emis',c_[0],c_[1],c_[2]-.05,.032,8); (s.light(c_[0],c_[1],c_[2]-.12,4.5,.05,(1,.72,.42)) if i_%3==1 else None)
+    for x in(10.4,14.5,18.7,22.6): s.box('bronze',x-.07,8.35,0,.14,.14,.42,r=.01); s.box('emis',x-.072,8.348,.3,.144,.144,.05); s.light(x,8.1,.5,5,.06,(1,.72,.42))
     s.pop()
     # core bulkhead, plant room, solar
     s.layer='shell'; s.box('stone',12.3,14.3,.05,6.4,7.4,2.9,r=.02); s.box('stone',12.1,14.1,2.9,6.8,7.6,.16,r=.02); s.box('bronze',14.6,14.24,.08,1.8,.08,2.4,r=.01); s.box('glossy',14.7,14.225,.15,1.6,.02,2.25,col='#0c1013'); s.box('emis',14.6,14.2,2.6,1.8,.05,.04); s.light(15.5,13.8,2.4,14,.4)

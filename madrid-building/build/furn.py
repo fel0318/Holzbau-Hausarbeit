@@ -209,7 +209,7 @@ def ringlamp(b,z,r=.7,drop=.8):
     for k,(R,dz) in enumerate(((r,0),(r*.65,.22))): b.tube('emis',arc3(0,0,z-drop+dz,R,0,360,49)[:-1],.014,8,closed=True); b.tube(BRASS,arc3(0,0,z-drop+dz+.016,R,0,360,49)[:-1],.014,8,closed=True)
     for a in(0,120,240): t=math.radians(a); b.rod(BLK,(r*math.cos(t),r*math.sin(t),z-drop),(0,0,z),.003,5)
     b.light(0,0,z-drop,30,.5)
-def spot(b,x,y,z,pw=5): b.cyl(BLK,x,y,z-.012,.045,.012,16); b.disc('emis',x,y,z-.0125,.032,16,up=-1); b.light(x,y,z-.05,pw,.05,(1,.8,.58),'s')
+def spot(b,x,y,z,pw=5): b.cyl('ceramic',x,y,z-.012,.045,.012,16); b.disc('emis',x,y,z-.0125,.032,16,up=-1); b.light(x,y,z-.05,pw,.05,(1,.8,.58),'s')
 # ---------- storage / living
 def tvwall(b,w=3.4,h=2.9,slats=True):
     if slats:
@@ -376,9 +376,22 @@ def vanity(b,w=1.6,basins=2,mir=True):
         b.tube(BRASS,[(x,-.05,.85),(x,-.05,1.12),(x,-.08,1.14),(x,-.2,1.14),(x,-.2,1.11)],.011,8); b.rod(BRASS,(x+.09,-.05,.85),(x+.09,-.05,.92),.012)
     if mir: mirror(b,w,1.05,1.65); b.box('emis',-w/2-.012,-.018,2.2,w+.024,.012,.02); b.light(0,-.3,2.1,11,.5,(1,.84,.66))
     b.lathe('ceramic',w/2-.12,-.12,.85,[(0,0),(.03,0),(.032,.12),(.012,.14),(.012,.17),(0,.17)],12,'#3a3632'); towel(b.P(-w/2+.16,-.25,.85)); b.pop()
+def display(b,w=2.6,h=2.6,d=.36,rows=5):
+    """shop shelf: bags, folded knitwear and boxes"""
+    b.box('wood',-w/2,-.02,0,w,.02,h); [b.box('wood',x,-d,0,.03,d-.02,h) for x in(-w/2,w/2-.03)]; cs=['#7a4a2a','#1d1d20','#a8321f','#c9a878','#3e4a3c']
+    for j in range(rows+1):
+        z=(h-.03)*j/rows; b.box('wood',-w/2+.03,-d,z,w-.06,d-.02,.03)
+        if j==rows: break
+        b.box('emis',-w/2+.05,-.035,z+(h-.03)/rows-.012,w-.1,.01,.008); n=4
+        for i in range(n):
+            x=-w/2+w*(i+.5)/n; z0=z+.03; k=(i+j)%3; c=cs[(i*2+j)%5]
+            if k==0: b.box('leather',x-.16,-.28,z0,.32,.17,.22,r=.035,seg=2,col=c); b.tube('leather',[(x+.1*math.cos(t),-.195,z0+.2+.11*math.sin(t)) for t in np.linspace(0,math.pi,11)],.009,6)
+            elif k==1: b.push(x,-.17,z0,0); [b.box('cloth',-.14,-.13,q*.05,.28,.26,.048,r=.02,seg=2,col=cs[(q+i)%5]) for q in range(3)]; b.pop()
+            else: b.box('matte',x-.15,-.29,z0,.3,.22,.13,r=.004,col='#d8cdbb'); b.box('leather',x-.06,-.25,z0+.13,.12,.14,.06,r=.02,seg=2,col=c)
 def towel(b,n=2,c='#e9e2d5'):
     for i in range(n): b.box('cloth',-.12,-.16,i*.055,.24,.32,.053,r=.024,seg=2,col=c)
 def toilet(b,bidet=False):
+    b.box('stone2',-.42,-.014,0,.84,.014,1.22); b.box('counter',-.42,-.03,1.22,.84,.03,.02)
     if not bidet: b.box('ceramic',-.13,-.02,.98,.26,.012,.16,r=.004); b.box('ceramic',-.1,-.026,1.0,.09,.01,.12); 
     sh=lambda s,y0: [(s*.18*math.copysign(abs(math.cos(a))**.8,math.cos(a)),y0+(-.29 if math.sin(a)<0 else .24)*abs(math.sin(a))**.9*s) for a in np.linspace(0,2*math.pi,29)[:-1]]
     q=np.linspace(0,2*math.pi,37)[::-1]
@@ -391,7 +404,7 @@ def toilet(b,bidet=False):
     else: b.poly('black',[(x*.7,y*.7-.09) for x,y in sh(1,-.29)],.3905,0); b.tube(BRASS,[(0,-.08,.39),(0,-.08,.48),(0,-.16,.49)],.01)
 def shower(b,w=1.6,d=1.1,glass_=True):
     """niche with back wall +Y; glass on front"""
-    b.box('stone2',-w/2,-d,.0,w,d,.03); b.box(BLK,-.3,-.12,.031,.6,.05,.004)
+    b.box('stone2',-w/2,-d,.0,w,d,.03); b.box('stone2',-w/2,-.014,.03,w,.014,2.5); b.box(BLK,-.3,-.12,.031,.6,.05,.004)
     b.tube(BRASS,[(0,-.03,1.0),(0,-.03,2.2),(0,-.42,2.2)],.012); b.cyl(BRASS,0,-.42,2.17,.15,.012,28); b.cyl(BRASS,.0,-.05,1.05,.03,.02,12); b.rod(BRASS,(-.16,-.05,1.05),(.16,-.05,1.05),.018); b.tube('chrome',[(.12,-.05,1.05),(.25,-.1,.8),(.27,-.07,1.4)],.006)
     if glass_: pane(b,-w/2,-d,w*.62,2.1); b.box(BRASS,-w/2,-d-.012,2.1,w*.62,.024,.02)
 def pane(b,x,y,w,h,z=.02,m='glassy'):

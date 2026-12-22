@@ -128,7 +128,7 @@ def lift(acc,V,N,inv):
     d,i=cKDTree(P).query(P,k=k,distance_upper_bound=.7); ok=np.isfinite(d); i=np.where(ok,i,0); D=P[i]-P[:,None]
     ok&=((M[i]*M[:,None]).sum(2)>.8)&(np.abs((D*M[:,None]).sum(2))<.012+.12*np.where(np.isfinite(d),d,0)); L=np.where(ok,acc.mean(1)[i],np.nan)
     ref=np.nanpercentile(L,65,axis=1); w=ok/(np.where(np.isfinite(d),d,9)+.04); good=w*(L>=.6*ref[:,None]); good=np.nan_to_num(good); m=(acc[i]*good[...,None]).sum(1)/np.maximum(good.sum(1),1e-9)[:,None]
-    l=acc.mean(1); t=np.clip((.62*ref-l)/(.35*ref+1e-6),0,1)[:,None]*(ok.sum(1)>3)[:,None]*(good.sum(1)>0)[:,None]; return acc*(1-t)+m*.85*t
+    l=acc.mean(1); t=np.clip((.62*ref-l)/(.35*ref+1e-6),0,1)[:,None]*(ok.sum(1)>3)[:,None]*(good.sum(1)>0)[:,None]; t=np.nan_to_num(t); return acc*(1-t)+m*.85*t
 # back to vertices: average corners, then weld equal position+normal
 gp=[]; o=0
 for p in prims:
