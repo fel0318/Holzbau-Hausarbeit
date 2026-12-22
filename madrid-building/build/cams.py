@@ -32,4 +32,4 @@ for k,f in L2.ALL.items():
         if math.hypot(n[0]-cx,n[1]-cy)>.4: out.append((r['id'],[cx,cy],n[:2],round(float(at_(eye,np.array([cx]),np.array([cy]))[0]),2)))
         else: n=[cx,cy,cz]
         r['cam']=n
-    J['rooms']=s.rooms; json.dump(J,open(p,'w'),separators=(',',':'),ensure_ascii=False); print(k,out)
+    J['rooms']=s.rooms; J['doors']=s.doors; json.dump(J,open(p,'w'),separators=(',',':'),ensure_ascii=False); print(k,out)

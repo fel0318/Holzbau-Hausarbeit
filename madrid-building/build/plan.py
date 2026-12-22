@@ -4,7 +4,7 @@ import furn
 W_,D_=30.,22.; R_=9.
 class L(B):
     """one storey. layer() switches between base / ceil / shell."""
-    def __init__(s,h): super().__init__(); s.h=h; s.layer='base'; s.rooms=[]; s.np=0
+    def __init__(s,h): super().__init__(); s.h=h; s.layer='base'; s.rooms=[]; s.doors=[]; s.np=0
     def add(s,mat,*a,**k): super().add(mat+'@'+s.layer,*a,**k)
     # lightmapped rectangle: origin o, axes u,v (metres). holes in (u0,u1,v0,v1)
     def lmrect(s,mat,o,u,v,su,sv,holes=(),col='#ffffff',uv0=(0,0)):
@@ -33,7 +33,9 @@ class L(B):
         s.box('wallcap',0,-t/2,h-.001,L_,t,.002)
         if ends: s.box(mats[0],-.001,-t/2,0,.002,t,h); s.box(mats[0],L_-.001,-t/2,0,.002,t,h)
         for c,w,a,b,*ty in ops:
-            ty=ty[0] if ty else 'open'; x=c-w/2; f=frame if ty!='open' else mats[0]; e=.03 if ty!='open' else .004; j=t/2+(.012 if ty!='open' else 0)
+            ty=ty[0] if ty else 'open'; x=c-w/2
+            if ty!='ew' and a<.05: s.doors.append([round(float(v),2) for v in (x0+u[0]*c,y0+u[1]*c,u[0],u[1],w)])   # centre, wall direction, width: kept free for walking
+            f=frame if ty!='open' else mats[0]; e=.03 if ty!='open' else .004; j=t/2+(.012 if ty!='open' else 0)
             s.box(f,x,-j,a,e,2*j,b-a); s.box(f,x+w-e,-j,a,e,2*j,b-a); 
             if b<h-.01: s.box(f,x,-j,b-e,w,2*j,e)
             if a>.01: s.box('counter',x,-j-.04,a-.0,w,2*j+.08,.025)

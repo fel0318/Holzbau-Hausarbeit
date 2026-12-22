@@ -13,7 +13,7 @@ export const WALLS={
  core:{name:'Lift core, wind bracing',floor:3,lv:[],o:[12.59,0],u:'y',view:[11,25.2,-5.4,33.6],wall:[14.5,21.65,-4,30.8],holes:[],D:.95,yaw:.42,
   why:'Wind on the 30 m wide street front tries to push the building over. The two lift-core walls stop it: each is a vertical truss from the garage to the roof with crossed steel tubes on every floor.',
   look:'The windward column is relieved or even pulled up, the other one pushed down harder. Move the wind slider to see it.'},
- cant:{name:'Penthouse wall under the pool',floor:8,lv:[7,8,9],o:[20.9,0],u:'y',view:[-1.6,23.2,25.6,34.6],wall:[4.2,21.65,27,30.3],holes:[],D:1.7,yaw:.36,
+ cant:{name:'Penthouse wall under the pool',floor:8,lv:[7,8,9],o:[20.9,0],u:'y',view:[-1.6,23.2,25.6,34.6],wall:[4.2,21.65,27,30.3],holes:[[10.85,11.75,27,29.3]],D:1.7,yaw:.36,
   why:'The roof sticks out 4.2 m past the last column, with the pool standing on that overhang. The beam at the top of this wall works like a diving board: loaded in front, held down behind.',
   look:'Bending is largest right over the first column and pulls on the top of the beam. Empty the pool and watch it drop.'},
  earth:{name:'Garage wall against the ground',floor:0,lv:[0,1],o:[10,0],u:'y',view:[-6,9,-5.2,1.8],wall:null,holes:[],D:1.1,yaw:.45,
