@@ -267,7 +267,7 @@ def resB():
     with at(s,21.6,19.6,180): desk(s,1.8,.8)
     with at(s,21.6,20.5,0): ochair(s)
     with at(s,24.52,18.6,-90): shelf(s,3.6,2.95,.36,4,6)
-    with at(s,18.62,18.8,90): k_leathersofa(s)
+    with at(s,19.1,18.4,90): sofa(s,2.2,.92,2,m='leatherc',pil=('fab_b','fab_a'))
     with at(s,20.6,18.4): rug(s,3.2,2.4)
     # terraza
     for x in(11.0,16,20,25.0): 

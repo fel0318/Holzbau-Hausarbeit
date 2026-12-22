@@ -226,6 +226,8 @@ def club():
         s.box('carpet',x-.9,16.0,0,2.2,5.2,.16*i+.02)
         for y in(16.9,18.0,19.1,20.2):
             with at(s,x,y,-90,.16*i+.02): s.box('leatherc',-.5,-.45,.08,1.0,.9,.3,r=.05,seg=2); s.box('leatherc',-.5,.2,.2,1.0,.25,.85,r=.08,seg=3); s.box('leatherc',-.53,-.45,.1,.18,.9,.5,r=.05,seg=2); s.box('leatherc',.35,-.45,.1,.18,.9,.5,r=.05,seg=2); s.cushion('leatherc',0,-.1,.45,.7,.7,.2,n=8,p=6)
+    # blackout drapes in front of all cinema windows
+    curtains_w(s,[(15.5,21.6)],1.72,h,'drape'); curtains_s(s,[(1.6,12.4)],21.52,h,'drape')
     # coworking
     with at(s,24.2,14.0): rug(s,7,3.2)
     with at(s,24.2,14.0,0): dtable(s,4.6,1.3); [ (s.P(x,1.0,0,0),ochair(s),s.pop(),s.P(x,-1.0,0,180),ochair(s),s.pop()) for x in(-1.6,-.5,.6,1.7)]; [ (s.box('steel',x-.16,-.4,.75,.32,.22,.012), s.box('steel',x-.16,-.18,.76,.32,.012,.21)) for x in(-1.4,.7)]; mug(s,.2,.3,.75); books(s,-.3,.2,.75,3)

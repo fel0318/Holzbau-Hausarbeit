@@ -26,7 +26,8 @@ for k,f in L2.ALL.items():
         at_=lambda g,x,y: g[np.clip((x*S).astype(int),0,NX-1),np.clip((y*S).astype(int),0,NY-1)]
         c=np.hypot(X-cx,Y-cy)*.55; e=at_(eye,X,Y); lo=at_(low,X,Y); c+=np.maximum(0,.7-e)*7+np.maximum(0,.3-lo)*14; a0=np.arctan2(ly-Y,lx-X)
         for da in(-.6,-.35,-.15,0,.15,.35,.6):
-            for t in(.4,.7,1.0,1.4,1.8,2.3): bx=X+t*np.cos(a0+da);by=Y+t*np.sin(a0+da); c+=(at_(eye,bx,by)<.06)*(1.1/t)*(1.0-.6*abs(da))
+            hit=np.zeros(len(X),bool)   # first thing in the way counts, the nearer the worse; thin doors are not missed
+            for t in np.arange(.2,2.8,.1): h_=(at_(eye,X+t*np.cos(a0+da),Y+t*np.sin(a0+da))<.07)&~hit; hit|=h_; c+=h_*(1.6/t)*(1.0-.6*abs(da))
         c+=np.maximum(0,2.2-np.hypot(X-lx,Y-ly))*2; i=c.argmin(); n=[round(float(X[i]),2),round(float(Y[i]),2),cz]
         if math.hypot(n[0]-cx,n[1]-cy)>.4: out.append((r['id'],[cx,cy],n[:2],round(float(at_(eye,np.array([cx]),np.array([cy]))[0]),2)))
         else: n=[cx,cy,cz]

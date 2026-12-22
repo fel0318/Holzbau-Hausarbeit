@@ -119,7 +119,16 @@ if olm:
     for i,(x,y) in enumerate(P): a,b=np.ceil(ch[i]*d).astype(int)+2*PAD; a,b=(b,a) if rot[i] else (a,b); ids[y:y+b,x:x+a]=i
     from denoise import den,valid; okm=valid(out['d','I'],out['l','I'])
     for t in('d','l'):
-        im=den(out[t,'I'],ids,okm); e=np.cbrt(np.clip(im/MAX[t],0,1)); Image.fromarray((e*255+rng.uniform(0,1,e.shape)).clip(0,255).astype('u1')).save(f'{OUT}/{K}_{t}.webp',quality=88,method=5)
+        im=den(out[t,'I'],ids,okm); e=np.cbrt(np.clip(im/MAX[t],0,1)); Image.fromarray((e*255+rng.uniform(0,1,e.shape)).clip(0,255).astype('u1')).save(f'{OUT}/{K}_{t}.webp',quality=97,method=6)
+# corners that sit inside another part are black and would smear over the whole face: lift them towards their neighbours on the same surface
+from scipy.spatial import cKDTree
+def lift(acc,V,N,inv):
+    n=len(acc); P=np.zeros((n,3)); M=np.zeros((n,3)); P[inv]=V; M[inv]=N; k=min(24,n)
+    if k<4: return acc
+    d,i=cKDTree(P).query(P,k=k,distance_upper_bound=.7); ok=np.isfinite(d); i=np.where(ok,i,0); D=P[i]-P[:,None]
+    ok&=((M[i]*M[:,None]).sum(2)>.8)&(np.abs((D*M[:,None]).sum(2))<.012+.12*np.where(np.isfinite(d),d,0)); L=np.where(ok,acc.mean(1)[i],np.nan)
+    ref=np.nanpercentile(L,65,axis=1); w=ok/(np.where(np.isfinite(d),d,9)+.04); good=w*(L>=.6*ref[:,None]); good=np.nan_to_num(good); m=(acc[i]*good[...,None]).sum(1)/np.maximum(good.sum(1),1e-9)[:,None]
+    l=acc.mean(1); t=np.clip((.62*ref-l)/(.35*ref+1e-6),0,1)[:,None]*(ok.sum(1)>3)[:,None]*(good.sum(1)>0)[:,None]; return acc*(1-t)+m*.85*t
 # back to vertices: average corners, then weld equal position+normal
 gp=[]; o=0
 for p in prims:
@@ -135,6 +144,7 @@ for p in prims:
                 q_=acc*1.5; w_=np.full(len(cnt),1.5); la=np.log(acc.mean(1)+.01); k_=np.exp(-((la[e[:,0]]-la[e[:,1]])/.6)**2)
                 for i_,j_ in((0,1),(1,0)): np.add.at(w_,e[:,i_],k_); [np.add.at(q_[:,c_],e[:,i_],acc[e[:,j_],c_]*k_) for c_ in range(3)]
                 acc=q_/w_[:,None]
+            acc=lift(acc,p['V'][f],p['N'][f],inv)
             vv=np.zeros((len(p['V']),3)); vv[f]=acc[inv]; cus[nm]=np.cbrt(np.clip(vv/MAX[t],0,1))
         q['custom']=cus; o+=n
     gp.append(q)

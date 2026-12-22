@@ -134,7 +134,13 @@ def pave(pts,holes=(),z=.16,m='paving'):
     G.poly(m,pts,0,z,bottom=False,sides=False,holes=holes)
     for q in(pts,*holes): q=np.array(q,float); G.ribbon('kerb',np.r_[q,q[:1]],0,z)
 RING=31.; ISL=21.; EXT=430.
-G.add('asphalt',[(-EXT,-EXT,-.0),(EXT,-EXT,0),(EXT,EXT,0),(-EXT,EXT,0)],[[0,1,2,3]],None,None)
+# a grid, not one huge quad: depth stays exact near the building. Nothing lies under our own floor plan (22..52, 23..45, round corner).
+_gx=[-EXT,-160,-60,-10,22.3,25,31,51.7,90,170,EXT]; _gy=[-EXT,-160,-60,-10,23.3,26,32,44.7,90,170,EXT]
+for _i in range(len(_gx)-1):
+    for _j in range(len(_gy)-1):
+        a,b,c,d=_gx[_i],_gy[_j],_gx[_i+1],_gy[_j+1]
+        if 22<a<51 and 23<b<44 and not(a<25 and b<32 or a<31 and b<26): continue
+        road(a,b,c,d)
 cor=lambda sx,sy,ax,ay:[(sx*RING*math.cos(a)*1.0,sy*RING*math.sin(a)) for a in np.linspace(math.asin(ay/RING),math.acos(ax/RING),14)]
 def orient(p): a=np.array(p); s=np.sum(a[:,0]*np.roll(a[:,1],-1)-np.roll(a[:,0],-1)*a[:,1]); return p if s>0 else p[::-1]
 X_,Y_=8.,10.
