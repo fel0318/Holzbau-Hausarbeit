@@ -358,8 +358,13 @@ def towel(b,n=2,c='#e9e2d5'):
 def toilet(b,bidet=False):
     if not bidet: b.box('ceramic',-.13,-.02,.98,.26,.012,.16,r=.004); b.box('ceramic',-.1,-.026,1.0,.09,.01,.12); 
     sh=lambda s,y0: [(s*.18*math.copysign(abs(math.cos(a))**.8,math.cos(a)),y0+(-.29 if math.sin(a)<0 else .24)*abs(math.sin(a))**.9*s) for a in np.linspace(0,2*math.pi,29)[:-1]]
-    b.poly('ceramic',[(p[0]*.85,p[1]) for p in sh(.86,-.27)],.12,.1); b.poly('ceramic',sh(.96,-.28),.22,.12); b.poly('ceramic',sh(1,-.29),.34,.05)
-    if not bidet: b.poly('ceramic',sh(1.02,-.29),.392,.03)
+    q=np.linspace(0,2*math.pi,37)[::-1]
+    def ring(sx,sy,z,y0=-.29): return [(sx*.18*math.copysign(abs(math.cos(a))**.8,math.cos(a)),y0+(-.29 if math.sin(a)<0 else .24)*abs(math.sin(a))**.9*sy,z) for a in q]
+    prof=[(.02,.02,.115),(.45,.5,.118),(.62,.74,.135),(.74,.84,.175),(.84,.90,.23),(.93,.95,.29),(.985,.985,.345),(1,1,.375),(.995,.995,.387),(.97,.97,.391)]
+    b.sheet('ceramic',np.array([ring(*r_) for r_ in prof])); b.poly('ceramic',sh(.975,-.29),.3905,0)
+    if not bidet:
+        lid=[(.99,.99,.393),(1.02,1.02,.396),(1.025,1.025,.41),(1.01,1.01,.422),(.96,.96,.429),(.6,.6,.432),(.02,.02,.433)]
+        b.sheet('ceramic',np.array([ring(*r_) for r_ in lid]))
     else: b.poly('black',[(x*.7,y*.7-.09) for x,y in sh(1,-.29)],.3905,0); b.tube(BRASS,[(0,-.08,.39),(0,-.08,.48),(0,-.16,.49)],.01)
 def shower(b,w=1.6,d=1.1,glass_=True):
     """niche with back wall +Y; glass on front"""

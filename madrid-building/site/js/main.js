@@ -4,14 +4,15 @@ import {Reflector} from 'three/addons/objects/Reflector.js';
 import {U,setProbe,setAniso,bakedMat,special,glass,waters,lampMats,emi,texReady} from './mats.js';
 import {Sky,TIMES} from './sky.js'; import {City} from './city.js'; import {Post} from './post.js'; import {STOREYS,BX,BY,TOP} from './data.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),V3=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
+const small=matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900,MAXPR=small?1.5:2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};
 const fail=m=>{$('#load').classList.add('err');$('#ltext').textContent=m};
 let R;try{R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:false,powerPreference:'high-performance',stencil:false})}catch(e){fail('This page needs WebGL 2 to draw the building. Turn on hardware acceleration in your browser, or open it in another one.');throw e}
 R.toneMapping=THREE.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.outputColorSpace=THREE.SRGBColorSpace;R.info.autoReset=false;setAniso(Math.min(8,R.capabilities.getMaxAnisotropy()));
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.5,9000),post=new Post(R),sky=new Sky(R);if(Q.has('ms'))post.samples=+Q.get('ms');
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.5,9000),post=new Post(R),sky=new Sky(R,small?2048:4096);if(small)post.samples=2;if(Q.has('ms'))post.samples=+Q.get('ms');
 scene.fog=new THREE.FogExp2('#c3cfdf',.00042);
-const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math.min(4096,R.capabilities.maxTextureSize);sun.shadow.mapSize.set(SM,SM);scene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math.min(small?2048:4096,R.capabilities.maxTextureSize);sun.shadow.mapSize.set(SM,SM);scene.add(sun,sun.target);
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62};
 // ------------------------------------------------------------------ loading
@@ -24,10 +25,12 @@ const lmTex=u=>new Promise((ok,no)=>new THREE.TextureLoader().load(u,t=>{t.flipY
 const tick=()=>new Promise(r=>setTimeout(r));
 const NOCAST=/^(glass|glassy|curtain|water2?|emis|mirror|screen2?|fire|rug2?|paintline)$/;
 const BIG=/^(curtain|emis|cab|counter|wood|fab_sofa|fab_a|foliage|bronze|stone2|teak|deck2|water2?|carp|carglass|fire|marble_d|travertine|wall|wallx|wallk|tile|linen|rug2?)$/;
+const SHC=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide});
 function buildStorey(st,gl,js,lm){const g=new THREE.Group();g.position.set(BX,st.z,-BY);const L={st,js,g,shell:[],base:[],detail:[],ceil:[],mats:new Set()};
  for(const m of [...gl.scene.children]){const [layer,mat,kind]=(m.userData.name||m.name).split('|');let M=mat==='glass'?glass:special(mat);const col=!!m.geometry.attributes.color;if(!M)M=bakedMat(mat,{pal:st.pal,lm:kind==='lm'?lm:null,lmKey:st.k,col,shell:layer==='shell'});
   const o=new THREE.Mesh(m.geometry,M);o.position.copy(m.position);o.scale.copy(m.scale);o.quaternion.copy(m.quaternion);o.name=layer+'|'+mat;o.updateMatrix();o.matrixAutoUpdate=false;o.castShadow=!NOCAST.test(mat);o.receiveShadow=mat!=='glass';if(mat==='glass')o.renderOrder=5;if(mat==='curtain')o.renderOrder=4;if(/water/.test(mat))o.renderOrder=3;
-  g.add(o);(layer==='shell'?L.shell:layer==='ceil'?L.ceil:kind==='lm'||BIG.test(mat)?L.base:L.detail).push(o)}
+  g.add(o);(layer==='shell'?L.shell:layer==='ceil'?L.ceil:kind==='lm'||BIG.test(mat)?L.base:L.detail).push(o);
+  if(layer==='ceil'&&kind==='lm'){const c=new THREE.Mesh(m.geometry,SHC);c.matrix.copy(o.matrix);c.matrix.elements[13]+=.12;c.matrixAutoUpdate=false;c.castShadow=true;g.add(c);L.ceil.push(c)}}   // thicker ceiling for the sun shadow only
  bld.add(g);L.y=0;return L}
 function show(L,a,b,c,d){for(const o of L.shell)o.visible=a;for(const o of L.base)o.visible=b;for(const o of L.detail)o.visible=c;for(const o of L.ceil)o.visible=d;L.g.visible=a||b||c||d}
 // ------------------------------------------------------------------ walkable grid (10 cm) from the real geometry
@@ -51,7 +54,7 @@ const w=(x,y,z)=>V3(x,z,-y);
 const PRE={building:[w(17,-54,21),w(27.5,24,14.5)],street:[w(13.5,-15,1.75),w(33,27,14)],plaza:[w(9,-40,9),w(33,28,15)],skyline:[w(118,112,78),w(8,2,8)]};
 // lowest camera height so the orbit never ends up inside a neighbouring block, the gate or the trees
 const minH=(x,y)=>{let h=1.7;const ins=(a,b,c,d,m=3)=>x>a-m&&x<c+m&&y>b-m&&y<d+m;if(ins(-10,-23,10,23,2))h=26;if(ins(BX,BY,BX+30,BY+22,2))h=40;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const X=22+105*i,Y=23+95*j,Z=-23-100*j;if(ins(X,Y,X+90,Y+80)&&!(i+j===0&&x<62&&y<58)||ins(-X-90,Y,-X,Y+80)||ins(-X-90,Z-85,-X,Z))h=Math.max(h,36)}return h};
-const portrait=()=>innerWidth<innerHeight;const extFov=()=>portrait()?56:38;
+const portrait=()=>innerWidth<innerHeight;if(portrait()){PRE.building=[w(9,-70,27),w(35.5,30,15)];PRE.plaza=[w(6,-52,10),w(36,30,15)]}const extFov=()=>portrait()?56:38;
 function flyTo(p,q,fov,dur,done){if(calm)dur=.01;fly={p0:cam.position.clone(),q0:cam.quaternion.clone(),f0:cam.fov,p1:p,q1:q,f1:fov,t:0,dur,done}}
 function goOrbit(pos,t,dur=2.2,fov=extFov(),done){const o=setOrb(pos,t);kind='orb';Object.assign(orb,{yaw:o.yaw,pitch:o.pitch,d:o.d});orb.t.copy(t);Object.assign(want,{yaw:o.yaw,pitch:o.pitch,d:o.d});want.t.copy(t);orb.fov=fov;flyTo(orbPos(orb),quat(orb.yaw,-orb.pitch),fov,dur,done)}
 // ------------------------------------------------------------------ light and time
@@ -67,7 +70,7 @@ function setTime(t,first){time=t;const T=TIMES[t];skyTex=sky.paint(t);scene.envi
  if(S.mode==='room')probe(S.room);else setProbe(skyTex,.8);
  document.body.dataset.time=t;document.querySelectorAll('#time button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(first)S.exp=wantExp()}
 const outdoors=r=>/terraza|piscinaz|azotea|solarium|deck|bar$/.test(r?.id||'')||S.i===9;
-const wantExp=()=>{const T=TIMES[time];return S.mode==='ext'?T.expOut:S.i===9?T.expOut:S.mode==='room'&&outdoors(S.room)?lerp(T.expOut,T.expIn,.25):S.mode==='plan'?lerp(T.expOut,T.expIn,.72):T.expIn};
+const wantExp=()=>{const T=TIMES[time];return S.mode==='ext'?T.expOut:S.i===9?T.expOut:S.mode==='room'&&outdoors(S.room)?lerp(T.expOut,T.expIn,.25):S.mode==='plan'?lerp(T.expOut,T.expIn,.72):T.expIn*(S.adapt||1)};
 const all=()=>LV.filter(Boolean);
 const shadowExt=()=>shadow(V3(30,0,-22),135,()=>all().forEach(L=>show(L,L.st.k!=='s1',L.st.k!=='s1',false,L.st.k!=='s1')));
 const caster=()=>all().forEach((L,j)=>{const me=LV.indexOf(L)===S.i;show(L,L.st.z>=0||me,me||L.st.z>LV[S.i].st.z,me,L.st.z>=0||me)});
@@ -80,7 +83,11 @@ const DARK=new THREE.Color('#24211e');const lift={on:false,t:0,dir:1};
 // ------------------------------------------------------------------ rooms
 const box=(r,L)=>{const[x0,y0,x1,y1]=r.rect;return[V3(BX+x0,L.st.z,-BY-y1),V3(BX+x1,L.st.z+L.js.clear,-BY-y0)]};
 let mirrors=[];
-function probe(r){const L=LV[S.i],[a,b]=box(r,L);U.bmin.value.copy(a);U.bmax.value.copy(b);const open=outdoors(r);U.box.value=0;const d=S.descend;S.descend=false;view();mirrors.forEach(m=>m.visible=false);const ins=glass.uniforms.uInside.value;const c=V3(BX+r.cam[0],L.st.z+1.5,-BY-r.cam[1]).lerp(a.clone().add(b).multiplyScalar(.5).setY(L.st.z+1.5),.6);roomCam.position.copy(c);setProbe(skyTex,.6);U.inner.value=facRT.texture;roomCam.update(R,scene);const n=sky.pm.fromCubemap(roomRT.texture);setProbe(n.texture,1);roomPM?.dispose();roomPM=n;U.inner.value=roomRT.texture;U.bpos.value.copy(c);U.box.value=open?0:1;U.occ.value=.55;S.descend=d;view()}
+// eyes adapt: log-average brightness around the viewer, so rooms without windows are not left dark
+const adBuf=new Uint16Array(256*256*4);
+function adapt(){let sum=0,n=0;const h=THREE.DataUtils.fromHalfFloat;try{for(let f=0;f<6;f++){R.readRenderTargetPixels(roomRT,0,0,256,256,adBuf,f);for(let y=8;y<256;y+=8)for(let x=8;x<256;x+=8){const i=(y*256+x)*4;sum+=Math.log2(Math.min(1,.0005+.2126*h(adBuf[i])+.7152*h(adBuf[i+1])+.0722*h(adBuf[i+2])));n++}}}catch(e){return 1}
+ S.avg=2**(sum/n)*TIMES[time].expIn;return clamp(Math.sqrt(.16/S.avg),.88,time==='night'?1.35:1.65)}
+function probe(r){const L=LV[S.i],[a,b]=box(r,L);U.bmin.value.copy(a);U.bmax.value.copy(b);const open=outdoors(r);U.box.value=0;const d=S.descend;S.descend=false;view();mirrors.forEach(m=>m.visible=false);const ins=glass.uniforms.uInside.value;const c=V3(BX+r.cam[0],L.st.z+1.5,-BY-r.cam[1]).lerp(a.clone().add(b).multiplyScalar(.5).setY(L.st.z+1.5),.6);roomCam.position.copy(c);setProbe(skyTex,.6);U.inner.value=facRT.texture;roomCam.update(R,scene);S.adapt=open?1:adapt();const n=sky.pm.fromCubemap(roomRT.texture);setProbe(n.texture,1);roomPM?.dispose();roomPM=n;U.inner.value=roomRT.texture;U.bpos.value.copy(c);U.box.value=open?0:1;U.occ.value=.55;S.descend=d;view()}
 function setMirrors(r){mirrors.forEach(m=>{scene.remove(m);m.dispose();m.geometry.dispose()});mirrors=[];if(!r)return;const L=LV[S.i],[x0,y0,x1,y1]=r.rect;const c=(L.js.mirrors||[]).filter(m=>m[0]>x0-.3&&m[0]<x1+.3&&m[1]>y0-.3&&m[1]<y1+.3).sort((a,b)=>b[5]*b[6]-a[5]*a[6]).slice(0,2);
  for(const m of c){const q=new Reflector(new THREE.PlaneGeometry(m[5]*.985,m[6]*.985),{textureWidth:1024,textureHeight:Math.min(1024,Math.round(1024*m[6]/m[5])),clipBias:.002,multisample:4,color:0x7a7c7c});q.position.set(BX+m[0]+m[3]*.012,L.st.z+m[2],-BY-m[1]-m[4]*.012);q.lookAt(q.position.clone().add(V3(m[3],0,-m[4])));scene.add(q);mirrors.push(q)}}
 const roomAt=(x,z)=>{const L=LV[S.i];if(!L)return null;const lx=x-BX,ly=-z-BY;return L.js.rooms.filter(r=>lx>=r.rect[0]&&lx<=r.rect[2]&&ly>=r.rect[1]&&ly<=r.rect[3]).sort((a,b)=>a.area-b.area)[0]||null};
@@ -131,12 +138,12 @@ $('#back').onclick=()=>S.mode==='room'?toPlan(S.i):toExt();
 for(let i=STOREYS.length-1;i>=0;i--){const s=STOREYS[i],b=el('button');b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');b.append(el('i','',s.b),el('span','',s.name));b.setAttribute('aria-label',s.es+': '+s.name);b.onclick=()=>toPlan(i);b.onpointerenter=()=>{if(S.mode==='ext'&&!fly)outline(i)};b.onpointerleave=()=>{if(S.mode==='ext')outline(-1)};$('#lift').append(b)}
 document.querySelectorAll('#time button').forEach(b=>b.onclick=()=>setTime(b.dataset.t));
 $('#run').onclick=()=>{city.run=!city.run;runUi()};const runUi=()=>{$('#run').setAttribute('aria-pressed',!city.run);$('#run').lastChild.textContent=city.run?'Pause city':'Resume city'};
-const dlg=$('#about');$('#info').onclick=()=>dlg.showModal();$('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const dlg=$('#about');$('#info').onclick=()=>dlg.showModal(),document.querySelector('#about').scrollTop=0;$('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 $('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>toast('Full screen is not available here'))};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
 function placeLabels(){if(!labs.length)return;const on=S.mode==='plan'&&!fly;lab.style.opacity=on?1:0;lab.style.visibility=on?'visible':'hidden';if(!on)return;const L=LV[S.i],p=V3();for(const[b,r]of labs){const[x0,y0,x1,y1]=r.rect;const s=(x,y)=>{p.set(BX+x,L.st.z+1,-BY-y).project(cam);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight]};const a=s(x0,y1),c=s(x1,y0),m=s((x0+x1)/2,(y0+y1)/2),wd=Math.abs(c[0]-a[0]);b._w??=[b.firstChild.offsetWidth,b.offsetWidth];const fit=wd>b._w[1]+6&&Math.abs(c[1]-a[1])>52?2:wd>b._w[0]+20?1:0;b.dataset.fit=fit;b.style.transform=`translate(${m[0]}px,${m[1]}px) translate(-50%,-50%)`}}
 // ------------------------------------------------------------------ frame
-let pr=Math.min(devicePixelRatio,2),ft=16,slow=0;if(Q.has('pr'))pr=+Q.get('pr');
+let pr=Math.min(devicePixelRatio,MAXPR),ft=16,slow=0;if(Q.has('pr'))pr=+Q.get('pr');
 function resize(){const a=innerWidth,b=innerHeight;R.setPixelRatio(pr);R.setSize(a,b,false);post.size(Math.max(2,Math.round(a*pr)),Math.max(2,Math.round(b*pr)));cam.aspect=a/b;cam.updateProjectionMatrix()}addEventListener('resize',()=>{resize();if(S.mode==='plan')toPlan(S.i,.4)});
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=0,frames=0;
 export function step(dt){const k=1-Math.exp(-dt*9);
@@ -150,7 +157,7 @@ export function step(dt){const k=1-Math.exp(-dt*9);
  const nr=S.mode==='room'&&!S.descend?.07:S.mode==='ext'?.6:.3;cam.near=nr;cam.updateProjectionMatrix();cam.updateMatrixWorld();
  if(S.mode==='ext'){const d=cam.position.distanceTo(V3(37,clamp(cam.position.y,0,34),-34));if((d<NEAR)!==near){near=d<NEAR;view()}}
  S.exp+=(wantExp()-S.exp)*(1-Math.exp(-dt*2.6));for(const m of waters)if(m.normalMap){m.normalMap.offset.set(U.time.value*.016,U.time.value*.011)}city.update(dt,cam,TIMES[time].night);R.info.reset();post.render(scene,cam,S.exp);placeLabels()}
-function loop(t){if(!Q.has('manual'))requestAnimationFrame(loop);const dt=Math.min(.1,(t-last)/1000||.016);last=t;if(document.hidden)return;step(dt);if(!Q.has('pr')&&!fly){ft=lerp(ft,dt*1000,.06);if(++frames>50){const mx=Math.min(devicePixelRatio,2);if(ft>27&&pr>.7){pr=Math.max(.7,pr*.85);resize();frames=0}else if(ft<13&&pr<mx&&slow<3){pr=Math.min(mx,pr*1.12);slow++;resize();frames=0}}}}
+function loop(t){if(!Q.has('manual'))requestAnimationFrame(loop);const dt=Math.min(.1,(t-last)/1000||.016);last=t;if(document.hidden)return;step(dt);if(!Q.has('pr')&&!fly){ft=lerp(ft,dt*1000,.06);if(++frames>50){const mx=Math.min(devicePixelRatio,MAXPR);if(ft>27&&pr>.7){pr=Math.max(.7,pr*.85);resize();frames=0}else if(ft<13&&pr<mx&&slow<3){pr=Math.min(mx,pr*1.12);slow++;resize();frames=0}}}}
 // ------------------------------------------------------------------ start
 async function start(){runNote();const dec=await decoder(),GL=new GLTFLoader().setMeshoptDecoder(dec);const parse=async u=>GL.parseAsync(await bytes(u),'');
  const keysL=['p0','p1','ra','rb','p7','p8'];const lvl=async k=>{const[g,j,d,l]=await Promise.all([parse(`assets/${k}.glb`),json(`assets/${k}.json`),lmTex(`assets/${k}_d.webp`),lmTex(`assets/${k}_l.webp`)]);STOREYS.forEach((s,i)=>{if(s.k===k)LV[i]=buildStorey(s,g,j,{d,l})})};

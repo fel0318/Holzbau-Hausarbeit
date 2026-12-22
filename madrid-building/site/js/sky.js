@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export const TIMES={
  day:{sun:[-.50,.60,.62],si:5,sc:'#ffecd2',zen:[.26,.42,.78],mid:[.50,.64,.90],hor:[.80,.86,.95],gnd:[.42,.40,.37],cloud:[1.25,1.22,1.18],cshade:[.62,.68,.80],cov:.50,uDay:1,tint:'#fff4e4',lamp:.75,night:0,expOut:.98,expIn:2.5,fog:'#c3cfdf',disc:60,glass:.27,ei:1},
  dusk:{sun:[-.90,.17,.36],si:2.6,sc:'#ff9a55',zen:[.10,.15,.32],mid:[.34,.30,.40],hor:[1.0,.52,.26],gnd:[.16,.14,.14],cloud:[1.25,.62,.40],cshade:[.26,.23,.34],cov:.58,uDay:.42,tint:'#ffc6a0',lamp:.95,night:.55,expOut:.95,expIn:1.35,fog:'#a98c86',disc:26,glass:.75,ei:1},
- night:{sun:[.45,.62,.60],si:.16,sc:'#9fb6e6',zen:[.008,.012,.028],mid:[.014,.018,.036],hor:[.075,.056,.050],gnd:[.02,.018,.018],cloud:[.06,.05,.052],cshade:[.018,.018,.026],cov:.45,uDay:.022,tint:'#8ea6d8',lamp:1.1,night:1,expOut:1.9,expIn:1.35,fog:'#17151a',disc:0,glass:.95,ei:1}};
+ night:{sun:[.45,.62,.60],si:.16,sc:'#9fb6e6',zen:[.008,.012,.028],mid:[.014,.018,.036],hor:[.075,.056,.050],gnd:[.02,.018,.018],cloud:[.06,.05,.052],cshade:[.018,.018,.026],cov:.45,uDay:.022,tint:'#8ea6d8',lamp:1.1*1.2,night:1,expOut:1.9,expIn:1.35,fog:'#17151a',disc:0,glass:.95,ei:1}};
 const fs=`precision highp float;varying vec2 vUv;uniform vec3 sun,zen,mid,hor,gnd,cloud,cshade,sc;uniform float cov,disc,night;
 float h(vec3 p){p=fract(p*.3183+vec3(.1,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -19,8 +19,8 @@ void main(){float ph=(vUv.x-.5)*6.2831853,th=(vUv.y-.5)*3.14159265;vec3 d=vec3(c
  if(disc>0.&&disc<1.||night>.9){float l=dot(c,vec3(.3,.5,.2));c=mix(vec3(l),c,.62);}
  else if(disc>1.){float l=dot(c,vec3(.3,.5,.2));c=max(mix(vec3(l),c,1.22),0.)*(m>.9998?1.:.86);}
  if(d.y<0.)c=mix(hor*.75,gnd,smoothstep(0.,-.10,d.y));gl_FragColor=vec4(c,1.);}`;
-export class Sky{constructor(r){this.r=r;this.pm=new THREE.PMREMGenerator(r);this.u={};for(const k of['sun','zen','mid','hor','gnd','cloud','cshade','sc'])this.u[k]={value:new THREE.Vector3()};for(const k of['cov','disc','night'])this.u[k]={value:0};
-  const big=Math.min(4096,r.capabilities.maxTextureSize); this.rt=new THREE.WebGLRenderTarget(big,big/2,{type:THREE.HalfFloatType,depthBuffer:false,generateMipmaps:false,minFilter:THREE.LinearFilter});this.rt.texture.mapping=THREE.EquirectangularReflectionMapping;this.rt.texture.wrapS=THREE.RepeatWrapping;
+export class Sky{constructor(r,max=4096){this.r=r;this.pm=new THREE.PMREMGenerator(r);this.u={};for(const k of['sun','zen','mid','hor','gnd','cloud','cshade','sc'])this.u[k]={value:new THREE.Vector3()};for(const k of['cov','disc','night'])this.u[k]={value:0};
+  const big=Math.min(max,r.capabilities.maxTextureSize); this.rt=new THREE.WebGLRenderTarget(big,big/2,{type:THREE.HalfFloatType,depthBuffer:false,generateMipmaps:false,minFilter:THREE.LinearFilter});this.rt.texture.mapping=THREE.EquirectangularReflectionMapping;this.rt.texture.wrapS=THREE.RepeatWrapping;
   this.small=new THREE.WebGLRenderTarget(1024,512,{type:THREE.HalfFloatType,depthBuffer:false});this.small.texture.mapping=THREE.EquirectangularReflectionMapping;
   this.mat=new THREE.ShaderMaterial({uniforms:this.u,fragmentShader:fs,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',depthTest:false,depthWrite:false});
   this.sc=new THREE.Scene();const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.mat);q.frustumCulled=false;this.sc.add(q);this.cam=new THREE.Camera();

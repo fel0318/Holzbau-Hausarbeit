@@ -103,6 +103,7 @@ def resA():
         with at(s,x,9.58,180): art(s,w,1.1,i,1.6)
     # --- lavanderia
     with at(s,20.93,13.6,-90): washer(s,3)
+    with at(s,19.8,13.3): s.light(0,0,2.55,14,.12)
     with at(s,18.6,13.4,90): s.box('cab',-1.3,-.34,1.5,2.6,.32,1.3); [s.box('cab',-1.3+i*.65+.003,-.362,1.5,.644,.022,1.295,r=.003) for i in range(4)]; s.rod('chrome',(-1.2,-.3,1.35),(1.2,-.3,1.35),.012)
     # --- aseo invitados
     with at(s,23.5,15.12): vanity(s,1.2,1)
@@ -156,8 +157,8 @@ def resA():
     with at(s,27.3,13.6): pendant(s,h,.6,.26,'rattan',12)
     s.layer='base'
     R=s.room
-    R('salon','Salón',(1.4,1.4,12.9,9.5),(11.0,8.7,1.6),(5,3.4,1.15),'Living room'); R('comedor','Comedor',(12.9,1.4,19,9.5),(13.3,8.7,1.62),(16.9,3.4,1.0),'Dining room'); R('cocina','Cocina',(19,1.4,25,9.5),(19.7,1.9,1.62),(23.6,7.4,1.05),'Kitchen'); R('estudio','Estudio',(25,1.4,29.65,9.5),(28.9,9.0,1.62),(26.4,3.6,1.15),'Home office'); R('hall','Recibidor',(12.5,9.5,18.5,14.5),(15.0,14.1,1.62),(15.7,8,1.2),'Entrance hall'); R('biblio','Biblioteca',(9,9.5,12.5,15.8),(11.2,15.2,1.62),(10.0,11.4,1.2),'Library')
-    R('master','Dormitorio principal',(1.4,9.5,9,15.8),(8.4,10.1,1.62),(3.8,14.6,.8),'Master bedroom'); R('vestidor','Vestidor',(1.4,15.8,6,21.65),(2.0,16.4,1.62),(5.4,20.6,1.1),'Dressing room'); R('bano','Baño principal',(6,15.8,12.5,21.65),(11.9,16.3,1.62) if False else (6.9,16.5,1.62),(10.2,20.8,.9),'Master bathroom'); R('lavanderia','Lavandería',(18.5,11.3,21,15.2),(19.2,11.8,1.62),(20.6,14.8,1.0),'Laundry'); R('aseo','Aseo',(22.4,11.3,24.6,15.2),(22.9,11.9,1.62),(23.7,15,1.2),'Guest WC')
+    R('salon','Salón',(1.4,1.4,12.9,9.5),(11.0,8.7,1.6),(5,3.4,1.15),'Living room'); R('comedor','Comedor',(12.9,1.4,19,9.5),(13.3,8.7,1.62),(16.9,3.4,1.0),'Dining room'); R('cocina','Cocina',(19,1.4,25,9.5),(19.7,1.9,1.62),(23.6,7.4,1.05),'Kitchen'); R('estudio','Estudio',(25,1.4,29.65,9.5),(28.9,9.0,1.62),(26.4,3.6,1.15),'Home office'); R('hall','Recibidor',(12.5,9.5,18.5,14.5),(15.0,14.1,1.62),(15.7,8,1.2),'Entrance hall'); R('biblio','Biblioteca',(9,9.5,12.5,15.8),(10.2,10.4,1.62),(11.6,15.0,1.15),'Library')
+    R('master','Dormitorio principal',(1.4,9.5,9,15.8),(8.4,10.1,1.62),(3.8,14.6,.8),'Master bedroom'); R('vestidor','Vestidor',(1.4,15.8,6,21.65),(2.0,16.4,1.62),(5.4,20.6,1.1),'Dressing room'); R('bano','Baño principal',(6,15.8,12.5,21.65),(11.9,16.3,1.62) if False else (6.9,16.5,1.62),(10.2,20.8,.9),'Master bathroom'); R('lavanderia','Lavandería',(18.5,11.3,21,15.2),(19.1,14.6,1.62),(20.8,12.6,.75),'Laundry'); R('aseo','Aseo',(22.4,11.3,24.6,15.2),(22.9,11.9,1.62),(23.7,15,1.2),'Guest WC')
     R('ninos','Dormitorio infantil',(24.6,11.3,29.65,17),(29.1,11.8,1.55),(25.9,15.8,.7),"Children's room"); R('banon','Baño infantil',(24.6,17,29.65,21.65),(29.1,20.9,1.6),(26,18.2,.8),"Children's bathroom"); R('invitados','Dormitorio de invitados',(18.5,15.2,24.6,21.65),(19.4,21.1,1.62),(23.4,17.4,.8),'Guest bedroom'); R('terraza','Terraza',(1.4,.1,29.6,1.35),(20.5,.75,1.65),(4,.4,1.2),'Terrace')
     return s
 # =====================================================================  RESIDENCE B
