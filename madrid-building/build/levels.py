@@ -54,7 +54,7 @@ def resA():
     with at(s,28.3,5.0,-90): ochair(s)
     with at(s,25.08,5.4,90): shelf(s,5.2,2.95,.36,6,6)
     with at(s,27.3,5.0): rug(s,3.4,2.6)
-    with at(s,28.6,8.4,-40): k_leathersofa(s) if False else armchair(s,'leatherc')
+    with at(s,28.6,8.4,-40): armchair(s,'leatherc')
     with at(s,28.9,2.4): plant(s,1.8,0)
     # --- hall
     with at(s,15.5,11.9): rug(s,2.4,2.4,'rug2',True); s.cyl('counter',0,0,.7,.55,.04,40,bev=.01); s.lathe('brass',0,0,0,[(.3,0),(.28,.03),(.05,.1),(.05,.6),(.2,.7)],24); vase(s,0,0,.74,.5); books(s,.3,.15,.74,2)
@@ -287,5 +287,5 @@ def resB():
     s.layer='base'
     R=s.room
     R('cocina','Cocina y comedor',(1.4,1.4,11,9.5),(10.6,8.9,1.62),(4.6,4.2,1.0),'Kitchen & dining'); R('salon','Salón con chimenea',(11,1.4,22,9.5),(11.5,8.6,1.62),(19,4.0,1.0),'Living room'); R('master','Suite principal',(22,1.4,29.65,9.5),(29.0,8.7,1.62),(23.6,4,.9),'Master suite'); R('vestidor','Vestidor',(24.6,9.5,29.65,13.5),(29.2,10,1.62),(25,12.6,1.2),'Dressing room'); R('bano','Baño principal',(24.6,13.5,29.65,21.65),(27.6,14.1,1.62) if False else (25.6,14.0,1.62),(27.6,21,.8),'Master bathroom'); R('hall','Recibidor',(12.5,9.5,18.5,14.5),(15,14.1,1.62),(15.8,8,1.2),'Entrance hall'); R('biblio','Galería',(8,9.5,12.5,15.2),(8.6,10.0,1.62),(11.2,14.8,1.2),'Gallery')
-    R('ninos','Dormitorio de los niños',(1.4,9.5,8,15.2),(7.4,10.1,1.55),(3.4,14,.7),"Children's room"); R('invitados','Dormitorio de invitados',(1.4,15.2,9,21.65),(8.2,21,1.62),(3.8,16.6,.8),'Guest bedroom'); R('bano2','Baño',(9,15.2,12.5,21.65),(9.6,15.8,1.62),(11.6,20,1.0),'Bathroom'); R('cine','Cine en casa',(19.9,11.3,24.6,16),(23.9,11.75,1.62),(21.8,15.9,1.5),'Home cinema'); R('estudio','Despacho',(18.5,16,24.6,21.65),(23.9,21.1,1.62),(20,17.2,.9),'Study'); R('terraza','Terraza',(1.4,.1,29.6,1.35),(20.5,.75,1.65),(4,.4,1.2),'Terrace')
+    R('ninos','Dormitorio de los niños',(1.4,9.5,8,15.2),(7.4,10.1,1.55),(3.4,14,.7),"Children's room"); R('invitados','Dormitorio de invitados',(1.4,15.2,9,21.65),(8.2,21,1.62),(3.8,16.6,.8),'Guest bedroom'); R('bano2','Baño',(9,15.2,12.5,21.65),(9.6,15.8,1.62),(11.6,20,1.0),'Bathroom'); R('cine','Cine en casa',(19.9,11.3,24.6,16),(23.9,11.75,1.62),(21.8,15.9,1.5),'Home cinema'); R('estudio','Despacho',(18.5,16,24.6,21.65),(19.0,17.0,1.62),(23.4,20.6,.95),'Study'); R('terraza','Terraza',(1.4,.1,29.6,1.35),(20.5,.75,1.65),(4,.4,1.2),'Terrace')
     return s

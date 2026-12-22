@@ -55,7 +55,7 @@ def atico():
     with at(s,12.42,16.0,-90): shelf(s,1.8,3.1,.36,2,6)
     with at(s,5.6,16.92): shelf(s,2.4,3.1,.36,3,6)
     with at(s,8.2,14.6): rug(s,3.4,2.6,'rug2')
-    with at(s,6.2,14.4,70): k_leathersofa(s) if False else armchair(s,'leatherc')
+    with at(s,6.2,14.4,70): armchair(s,'leatherc')
     with at(s,10.4,14.9,-70): armchair(s,'leatherc')
     with at(s,8.3,14.5): side(s,'counter',.35,.42); k_chess(s.P(0,0,.42)); s.pop()
     with at(s,11.0,12.09,180): winewall(s,2.0,2.6)
@@ -229,7 +229,9 @@ def club():
         for y in(16.9,18.0,19.1,20.2):
             with at(s,x,y,-90,.16*i+.02): s.box('leatherc',-.5,-.45,.08,1.0,.9,.3,r=.05,seg=2); s.box('leatherc',-.5,.2,.2,1.0,.25,.85,r=.08,seg=3); s.box('leatherc',-.53,-.45,.1,.18,.9,.5,r=.05,seg=2); s.box('leatherc',.35,-.45,.1,.18,.9,.5,r=.05,seg=2); s.cushion('leatherc',0,-.1,.45,.7,.7,.2,n=8,p=6)
     # blackout drapes in front of all cinema windows
-    curtains_w(s,[(15.5,21.6)],1.72,h,'drape'); curtains_s(s,[(1.6,12.4)],21.52,h,'drape')
+    # full height and lapped at the corner, with a pelmet, so no daylight gets past them
+    s.P(1.74,0,0,90); curtain(s,15.42,21.46,-.004,h-.01,'drape'); s.pop(); s.P(0,21.34); curtain(s,1.6,12.46,-.004,h-.01,'drape'); s.pop()
+    s.box(BLK,1.5,15.42,h-.16,.40,6.05,.158); s.box(BLK,1.5,21.2,h-.16,10.95,.28,.158)
     # coworking
     with at(s,24.2,14.0): rug(s,7,3.2)
     with at(s,24.2,14.0,0): dtable(s,4.6,1.3); [ (s.P(x,1.0,0,0),ochair(s),s.pop(),s.P(x,-1.0,0,180),ochair(s),s.pop()) for x in(-1.6,-.5,.6,1.7)]; [ (s.box('steel',x-.16,-.4,.75,.32,.22,.012), s.box('steel',x-.16,-.18,.76,.32,.012,.21)) for x in(-1.4,.7)]; mug(s,.2,.3,.75); books(s,-.3,.2,.75,3)
