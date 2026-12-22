@@ -1,0 +1,5 @@
+// node compress.mjs in.glb out.glb  -> quantised + meshopt-compressed GLB
+import {NodeIO} from '@gltf-transform/core'; import {EXTMeshoptCompression,KHRMeshQuantization} from '@gltf-transform/extensions'; import {dedup,prune,quantize,reorder,weld} from '@gltf-transform/functions'; import {MeshoptEncoder} from 'meshoptimizer'; import fs from 'fs';
+await MeshoptEncoder.ready; console.warn=()=>{}; const [,,a,b]=process.argv; const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization]).registerDependencies({'meshopt.encoder':MeshoptEncoder}); const d=await io.read(a); d.setLogger({debug(){},info(){},warn(){},error:console.error});
+await d.transform(weld(),reorder({encoder:MeshoptEncoder}),quantize({quantizePosition:16,quantizeNormal:8,quantizeTexcoord:16,quantizeColor:8,quantizeGeneric:8,pattern:/^(POSITION|NORMAL|TEXCOORD_\d)$/}));
+d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE}); await io.write(b,d); console.log(b,(fs.statSync(b).size/1e6).toFixed(2),'MB');

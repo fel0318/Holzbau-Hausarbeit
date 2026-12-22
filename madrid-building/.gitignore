@@ -1,0 +1,4 @@
+site/assets/
+build/__pycache__/
+build/assets
+build/preview/

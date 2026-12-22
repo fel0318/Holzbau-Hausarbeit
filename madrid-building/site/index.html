@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mirador de Alcalá</title>
+<meta name="claude:search" content="Interactive 3D model of Mirador de Alcalá, a fictional luxury apartment building on the Plaza de la Independencia in Madrid. Look at the whole building with moving traffic and pedestrians, open any of its ten floors from above, then step into each room: residences, penthouse, café, pool, cinema, garage and rooftop. Day, sunset and night light.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e2d5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-mode="ext">
+<canvas id="c" tabindex="0" aria-label="3D view of the building. Drag to turn, scroll to zoom, click a floor or a room to open it."></canvas>
+<div id="labels"></div>
+<header id="head"><p id="kick">Plaza de la Independencia, Madrid</p><h1 id="title">Mirador de Alcalá</h1><p id="note">Choose a floor on the building or in the lift panel.</p>
+<button id="back" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg><span>Whole building</span></button></header>
+<nav id="lift" aria-label="Floors"></nav>
+<div id="tools"><div id="time" role="group" aria-label="Time of day"><button type="button" data-t="day" aria-pressed="true">Day</button><button type="button" data-t="dusk" aria-pressed="false">Sunset</button><button type="button" data-t="night" aria-pressed="false">Night</button></div>
+<button id="run" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span>Pause city</span></button>
+<button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+<button id="info" type="button" aria-label="Help and credits"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.4M10 6.4v.2"/></svg></button></div>
+<div id="chips" role="group" aria-label="Views and rooms"></div>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div><div id="live" class="sr" aria-live="polite"></div>
+<dialog id="about" aria-labelledby="ah"><h2 id="ah">Finding your way</h2>
+<dl><dt>Whole building</dt><dd>Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Click a floor to open it.</dd><dt>Floor plan</dt><dd>Drag to move, scroll to zoom. Click a room to go in.</dd><dt>Inside a room</dt><dd>Drag to look around, click the floor to walk there, or use W A S D. Scroll zooms the lens. Esc goes back.</dd></dl>
+<h2>About this model</h2><p>The building is invented; the plaza, its gate and the streets are modelled loosely on Madrid. Light inside the rooms was computed with Blender Cycles, and sun, reflections and traffic are drawn live.</p>
+<p>Some objects come from the Khronos glTF Sample Assets: SheenWoodLeatherSofa, GlamVelvetSofa, SheenChair, DiffuseTransmissionPlant, GlassVaseFlowers, A Beautiful Game, LightsPunctualLamp and CarConcept, under CC BY 4.0 and CC0, simplified for this page. Pedestrians are based on the MakeHuman base mesh (CC0). Water ripples use a normal map from the three.js examples (MIT). Drawn with three.js.</p>
+<button id="close" type="button">Close</button></dialog>
+<div id="load"><div><p>Plaza de la Independencia, Madrid</p><strong>Mirador de Alcalá</strong><div class="track"><div id="bar"></div></div><p><span id="ltext" role="status">Bringing in the building and the city</span> <span id="pct">0 %</span></p></div></div>
+<noscript>This page draws a 3D building and needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
