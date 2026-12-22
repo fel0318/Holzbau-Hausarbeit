@@ -39,6 +39,16 @@ def k_flowers(b): putk(b,khr('GlassVaseFlowers',5200,[('Flowers1','k_flower'),('
 def k_lamp(b): putk(b,khr('LightsPunctualLamp',6000,[('','k_lamp')]))
 def k_chess(b):
     putk(b,khr('ABeautifulGame',9000,[('Chessboard','k_board'),('White','k_cw'),('Black','k_cb')]))
+_sc=None
+def scan(b,name,x=0,y=0,z=0,r=0,sc=1,col=None):
+    """scanned Poly Haven model prepared by models.py; col tints one material"""
+    global _sc
+    if _sc is None:
+        d=np.load(os.environ.get('MODELS','models.npz')); _sc={}
+        for k in d.files: n,i,m,a=k.split('.'); _sc.setdefault(n,{}).setdefault((int(i),m),{})[a]=d[k].astype(float if a!='F' else int)
+    b.push(x,y,z,r,sc)
+    for (i,m),p in _sc[name].items(): b.add(m,p['V'],p['F'],p['N'],p['U'],(col or {}).get(m,'#ffffff'))
+    b.pop()
 # ---------- seating
 def legs(b,w,d,h,r=.018,mat=BLK,inset=.06,splay=0):
     for sx in(-1,1):
@@ -57,7 +67,12 @@ def sofa(b,w=2.6,d=.98,seats=3,m='fab_sofa',chaise=0,arms=(1,1),pil=('fab_a','fa
         sx=-1 if i%2==0 else 1; b.cushion(pil[i],sx*(w/2-a-.24-(i//2)*.3),d/2-.42,.7,.48,.48,.17,n=10,p=3.2,rx=68,rz=sx*-14)
     for sx in(-1,1):
         for sy in(-1,1): b.box(BLK,sx*(w/2-.12)-.03,sy*(d/2-.12)-.03,0,.06,.06,.13)
-def armchair(b,m='fab_a',swivel=True):
+def armchair(b,m=None,swivel=True):
+    """leather lounge chair, mid-century chair or an upholstered one in the given fabric"""
+    if m=='leatherc': return scan(b,'armc',sc=.94)
+    if m in(None,'fab_b'): return scan(b,'lounge',sc=.86)
+    k_sheenchair(b,m)
+def armchair_old(b,m='fab_a',swivel=True):
     pts=arc(0,0,.4,-20,200,18); t=.11
     o=np.array(pts); inn=np.array(arc(0,0,.29,-20,200,18)); hh=np.linspace(0,1,18); hh=.34+.3*np.sin(hh*math.pi)**.7
     prof=[]; k=9
@@ -76,6 +91,7 @@ def armchair(b,m='fab_a',swivel=True):
     b.cushion(m,0,-.05,.36,.62,.66,.2,n=10,p=5); b.cushion('fab_b',0,.2,.56,.44,.34,.13,n=8,rx=70)
     b.cyl(BRASS,0,0,0,.26,.025,24,bev=.006); b.cyl(BRASS,0,0,.02,.03,.2,10)
 def dchair(b,m='fab_c',wood='wood'):
+    if wood=='teak': return scan(b,'chair')
     for sx in(-1,1):
         b.rod(wood,(sx*.23,-.24,0),(sx*.2,-.2,.44),.016); b.tube(wood,[(sx*.23,.27,0),(sx*.2,.22,.44),(sx*.21,.27,.82)],.016)
     b.cushion(m,0,-.01,.46,.48,.48,.09,n=8,p=6,crown=.2)
@@ -95,9 +111,10 @@ def bench(b,w=1.4,m='fab_a'): b.cushion(m,0,0,.42,w,.42,.14,n=10,p=8); legs(b,w,
 def pouf(b,m='fab_b',r=.3): b.lathe(m,0,0,0,[(0,0),(r*.9,0),(r,.05),(r*1.03,.2),(r*.98,.34),(r*.7,.4),(0,.42)],24)
 # ---------- tables
 def coffee(b,r=.55,top='counter'):
-    b.cyl(top,0,0,.33,r,.04,40,bev=.008); b.lathe(BRASS,0,0,0,[(.3,0),(.3,.015),(.06,.04),(.05,.2),(.12,.33)],24)
-    b.cyl(top,r*.95,-.35,.24,r*.55,.03,32,bev=.006); b.cyl(BLK,r*.95,-.35,0,.02,.24,8); b.cyl(BLK,r*.95,-.35,0,.16,.012,20)
-    books(b,-.12,.1,.37,3); bowl(b,.2,-.12,.37)
+    scan(b,'ctab',sc=max(.8,r/.62)); h=.49*max(.8,r/.62); bookz=CTZ(h); books(b,-.12,.14,bookz,3); scan(b,'bowl',.16,-.14,bookz,sc=.9); scan(b,'pears',.16,-.14,bookz+.02,sc=1.1)
+def CTZ(h):
+    p=[q['V'] for q in _sc['ctab'].values()]; V=np.concatenate(p)*(h/.49); c=V[(np.abs(V[:,0])<.2)&(np.abs(V[:,1])<.2)]; return float((c if len(c) else V)[:,2].max())+.002
+
 def side(b,top='wood',r=.24,h=.5): b.cyl(top,0,0,h-.03,r,.03,28,bev=.006); b.cyl(BRASS,0,0,0,.014,h-.02,8); b.cyl(BRASS,0,0,0,r*.7,.012,24)
 def dtable(b,w=2.8,d=1.1,top='wood',set_=True):
     b.poly(top,rrect(-w/2,-d/2,w,d,min(d*.48,.4),9),.71,.04)
@@ -137,18 +154,22 @@ def bookrow(b,x0,x1,y,z,h=.28,d=.2,fill=.85):
         if x+w>x1: break
         b.box('matte',x,y,z,w*.95,D,H,col=PAL[rng.integers(12)]); x+=w
 def bowl(b,x,y,z,r=.13,m='ceramic',col='#c9b79a',fruit=True):
-    b.lathe(m,x,y,z,[(0,0),(r*.4,0),(r*.45,.01),(r*.85,.045),(r,.085),(r*.96,.085),(r*.8,.05),(0,.018)],20,col)
-    if fruit:
-        for i in range(5): a=i*1.26; b.sphere('matte',x+r*.45*math.cos(a),y+r*.45*math.sin(a),z+.07,.036,10,col=['#e07b1d','#d8891f','#c93f22','#e3a02a','#7f9a35'][i])
+    scan(b,'bowl',x,y,z,r=rng.uniform(0,360),sc=r/.155)
+    if fruit: scan(b,'pears',x,y,z+.02,sc=r/.12)
+
 def mug(b,x,y,z,c='#ebe5da'): b.lathe('ceramic',x,y,z,[(0,0),(.035,0),(.038,.005),(.038,.09),(.034,.09),(.034,.02),(0,.02)],16,c)
 def vase(b,x,y,z,h=.35,c='#d8cdbb',branches=True):
-    b.lathe('ceramic',x,y,z,[(0,0),(.05*h/.35,0),(.1*h/.35,h*.25),(.105*h/.35,h*.45),(.05*h/.35,h*.8),(.03*h/.35,h*.9),(.045*h/.35,h)],20,c)
+    n,H=[('v1',.40),('v2',.31),('v3',.41),('v4',.34)][rng.integers(4)]; scan(b,n,x,y,z,r=rng.uniform(0,360),sc=h/H,col={'m_'+n:c if c not in('#d8cdbb',) else '#ffffff'})
     if branches:
         for i in range(7):
-            a=rng.uniform(0,6.3); L=h*rng.uniform(.9,1.6); p=[(x,y,z+h*.8)]
+            a=rng.uniform(0,6.3); L=h*rng.uniform(.9,1.5); p=[(x,y,z+h*.8)]
             for k in range(1,5): p.append((x+math.cos(a)*L*.12*k*k*.3,y+math.sin(a)*L*.12*k*k*.3,z+h+L*k/4))
-            b.tube('matte',p,.0025,4,col='#5d4a32',cap=False)
-            for k in range(10): t=rng.uniform(1.4,4); q=np.array(p[int(t)])*(1-t%1)+np.array(p[min(int(t)+1,4)])*(t%1); leafq(b,q,.035,'#7d8a5c')
+            b.tube('matte',p,.0022,4,col='#5d4a32',cap=False)
+            for k in range(4): t=rng.uniform(1.8,3.9); q=np.array(p[int(t)])*(1-t%1)+np.array(p[min(int(t)+1,4)])*(t%1); twig(b,q,L*.30,.85)
+def twig(b,p,s,ao=1.):
+    n=rng.normal(size=3); n/=np.linalg.norm(n); t=np.cross(n,rng.normal(size=3)); t/=np.linalg.norm(t); w=np.cross(n,t); p=np.array(p,float); U,W_=rng.integers(2)/2,rng.integers(2)/2
+    b.add('m_tree',np.array([p-t*s-w*s,p+t*s-w*s,p+t*s+w*s,p-t*s+w*s]),[[0,1,2,3]],np.tile(n if n[2]>0 else -n,(4,1)),[(U+.004,W_+.496),(U+.496,W_+.496),(U+.496,W_+.004),(U+.004,W_+.004)],np.tile([ao]*3,(4,1)))
+
 def leafq(b,q,s,c,m='matte'):
     d=rng.normal(size=3); d/=np.linalg.norm(d); u=np.cross(d,[.3,.1,1]); u/=np.linalg.norm(u); V=np.array([q,q+d*s*.6+u*s*.27,q+d*s*1.4+u*s*.24,q+d*s*2,q+d*s*1.4-u*s*.24,q+d*s*.6-u*s*.27]); F=np.array([[0,1,2,3],[0,3,4,5]]); n=np.cross(V[1]-V[0],V[2]-V[0]); n=n if n[2]>0 else -n
     b.add(m,np.r_[V,V],np.r_[F,F[:,::-1]+6],np.tile(n,(12,1)),None,c)
@@ -212,6 +233,8 @@ def shelf(b,w=2.4,h=2.7,d=.34,cols=3,rows=6,lit=True):
             if q<.62: bookrow(b,x0+.02,x1-.02,-d+.05,zz,H*.92,.2,.9)
             elif q<.78: vase(b,(x0+x1)/2,-d/2,zz,H*.6,['#d8cdbb','#36454f','#a5532f'][rng.integers(3)],False); 
             elif q<.9: books(b,(x0+x1)/2,-d/2,zz,4)
+            elif q<.95: scan(b,'horse',(x0+x1)/2,-d/2,zz,rng.uniform(-40,40),1.1)
+            elif H>.36: scan(b,'bust',(x0+x1)/2,-d/2,zz,rng.uniform(-25,25),min(.7,H*.9/.52))
             else: b.sphere(BRASS,(x0+x1)/2,-d/2,zz+.09,.09,16)
             if lit: b.box('emis',x0,-.035,zz+H+.008,x1-x0,.01,.008)
     if lit: b.light(0,-.5,1.8,6,.5)
@@ -412,6 +435,16 @@ def winewall(b,w=3,h=2.6):
 def plant(b,h=1.6,kind=0,pot='#d9d2c5'):
     """big indoor plants: 0 fiddle fig, 1 olive tree, 2 palm"""
     R=.2; b.lathe('ceramic',0,0,0,[(0,0),(R*.75,0),(R*.95,.08),(R,.3),(R*1.02,.36),(R*.93,.36),(R*.9,.32)],24,pot); b.disc('matte',0,0,.33,R*.9,20,col='#2e2318')
+    if kind==0:
+        if h>1.75: scan(b,'pach',z=.33,sc=(h-.33)/1.9,r=rng.uniform(0,360))
+        else: scan(b,'pach2',z=.33,sc=(h-.33)/1.15,r=rng.uniform(0,360))
+        return
+    if kind==1:
+        q=rng.uniform(-.06,.06,(3,2)); T=[(0,0,.3),(*q[0],.3+h*.2),(*q[1],.3+h*.42)]; b.tube('m_pachbark',T,[.032,.026,.02],8,cap=False); C=np.array([0,0,h*.80]); R_=np.array([h*.20,h*.20,h*.25])
+        for i in range(9):
+            u=rng.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2])*.9-.2; e=C+u*R_*.8; b.tube('m_pachbark',[T[2],(np.array(T[2])+e)/2+[0,0,.05],e],[.012,.008,.003],5,cap=False)
+        for i in range(95): u=rng.normal(size=3); u/=np.linalg.norm(u); k=rng.uniform(.45,1.); twig(b,C+u*R_*k,h*.062,.45+.5*k)
+        return
     if kind==2:
         for i in range(15):
             a=i*2.4; el=rng.uniform(.5,1.35); L=h*rng.uniform(.6,.85); P=[]

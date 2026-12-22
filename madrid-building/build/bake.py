@@ -4,7 +4,18 @@ K=sys.argv[1]; OUT=sys.argv[2]; Q=float(sys.argv[3]) if len(sys.argv)>3 else 1.;
 Z=dict(s1=-4,p0=0,p1=5,ra=16.2,rb=12.6,p7=27,p8=30.8)[K]; CLR=dict(s1=3.4,p0=4.4,p1=3.4,ra=3.1,rb=3.1,p7=3.3,p8=9)[K]; STO=dict(s1=4,p0=5,p1=4,ra=3.6,rb=3.6,p7=3.8,p8=0)[K]
 ALB=dict(wall='#eee9df',wallx='#6f7a6d',wallk='#c9d6d3',wallc='#2a2428',ceiling='#f4f1ea',floor='#a47c55',floor_k='#cfc6b6',floor_h='#d8d0c2',floor_cafe='#b59b7c',marble='#e6e3dd',marble_l='#d9d2c4',marble_d='#1d1d1f',hydraulic='#b9b3a5',tile='#dfe3df',stone='#d9cdb6',stone2='#c9bda8',stone2f='#c9bda8',granite='#a8a49c',travertine='#d3c5ad',carpet='#4a3c3a',deck='#a08c74',deck2='#ab8a67',soffit='#e9e2d4',concrete='#a9a7a2',epoxy='#8b8e90',counter='#e4dfd5',cab='#9a978c',wood='#6b4a30',oakp='#b98f5f',teak='#a5794a',linen='#f3efe7',cloth='#ffffff',fab_sofa='#cfc6b6',fab_a='#55645a',fab_b='#a4582f',fab_c='#8a6a4c',leatherc='#6a3d22',leather='#ffffff',rug='#c4b79f',rug2='#cbb9a4',bronze='#4a3a2a',brass='#b08d57',pooltile='#7fb6bd',rubberm='#454545',rubberc='#4d7f8f',foliage='#ffffff',k_leaf='#3f6132',k_pot='#6d6258',k_brown='#6b4a35',k_paisley='#8a7a60',k_frame='#5a3a24',k_ffab='#7a6a58',k_fringe='#8a6a4a',solar='#0e1626',awn='#e9dfc9',curtain='#f6f1e6',emis='#ffe8c4',rattan='#b48a58',carp='#ffffff',screen='#224466',tv='#0a0a0a',cinema='#1c2430',art='#a08c74',k_flower='#b05a6a',black='#111111')
 for k,v in ALB.items(): BASE[k]=(v,.8,0)
-SKIP={'glass','glassy','water','water2','carglass','mirror'}; SEMI={'curtain':.55,'emis':.5,'awn':.25,'rattan':.3}
+# scanned materials: the light bounces off the measured mean colour of each scan (times its tint)
+TX=os.environ['TEX']; NEU={'wall':'#f3efe6','wallx':'#8c9284','wallk':'#cfdad6','ceiling':'#f7f4ee','fab_sofa':'#d8cfbf','fab_a':'#46574c','fab_b':'#a4693f','fab_c':'#8b6c50','leatherc':'#7a4627','rug':'#cfc1a8','carpet':'#5b4844','epoxy':'#a6a9ab'}
+def mean(f): a=np.asarray(Image.open(f'{TX}/{f}.webp').convert('RGB').resize((64,64)),float)/255; return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4).reshape(-1,3).mean(0)
+def srgb(c): c=np.clip(c,0,1); c=np.where(c<=.0031308,c*12.92,1.055*c**(1/2.4)-.055); return '#%02x%02x%02x'%tuple(int(v*255+.5) for v in c)
+for k,(f,t) in dict(floor=('x_oakh','#ffffff'),stone=('x_ashlar','#fffaf0'),granite=('x_slabs','#ffffff'),concrete=('x_concrete','#ffffff'),deck=('x_oak','#d2ac8c'),deck2=('x_oak','#c99b73'),wood=('x_walnut','#ffffff'),oakp=('x_oakp','#ffffff'),teak=('x_teak','#ffffff')).items(): BASE[k]=(srgb(mean(f)*np.array(hexc(t))),.8,0)
+for k,v in NEU.items(): BASE[k]=(v,.8,0)
+import glob
+for f in glob.glob(TX+'/m_*.webp'):
+    n=os.path.basename(f)[:-5]
+    if not n.endswith(('_n','_r')): BASE[n]=(srgb(mean(n)),.8,0)
+BASE['m_tree']=(srgb(mean('x_leaf')*1.6),.8,0)
+SKIP={'glass','glassy','water','water2','carglass','mirror'}; SEMI={'m_tree':.6,'curtain':.55,'emis':.5,'awn':.25,'rattan':.3}
 s=L2.ALL[K]()
 # ---- pack charts
 ch=np.array(s.charts,float); PAD=3; SZ=2048 if K in('ra','rb','p7','p0','p1','s1') else 1024
@@ -73,15 +84,14 @@ g=bpy.data.meshes.new('g'); g.from_pydata([(-300,-300,-Z-.02),(300,-300,-Z-.02),
 gc=g.color_attributes.new('Col','FLOAT_COLOR','POINT'); gc.data.foreach_set('color',np.ones(16,'f')); g.materials.append(bmat('granite')); 
 if K!='s1' : sc.collection.objects.link(go)
 from mathutils import Vector
-sun=bpy.data.lights.new('sun','SUN'); sun.energy=5; sun.color=(1,.93,.83); sun.angle=.01; so=bpy.data.objects.new('sun',sun); so.rotation_euler=(-Vector((-.50,-.62,.60))).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(so)
+sun=bpy.data.lights.new('sun','SUN'); sun.energy=7.6; sun.color=(1,.863,.694); sun.angle=.01; so=bpy.data.objects.new('sun',sun); so.rotation_euler=(-Vector((-.605,-.508,.613))).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(so)
 lamps=[]
 for i,l in enumerate(s.lights):
     a=bpy.data.lights.new('l','SPOT' if l['kind']=='s' else 'POINT'); a.energy=l['pw']*(2.2 if l['kind']=='s' else 1.); a.color=l['col']; a.shadow_soft_size=min(l['size'],.35); 
     if l['kind']=='s': a.spot_size=2.1; a.spot_blend=.8
     o=bpy.data.objects.new('l',a); o.location=l['p']; sc.collection.objects.link(o); lamps.append(o)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background'] if 'Background' in nt.nodes else nt.nodes.new('ShaderNodeBackground')
-tc=nt.nodes.new('ShaderNodeTexCoord'); sx=nt.nodes.new('ShaderNodeSeparateXYZ'); cr=nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'],sx.inputs[0]); nt.links.new(sx.outputs[2],cr.inputs[0]); nt.links.new(cr.outputs[0],bg.inputs[0])
-e=cr.color_ramp.elements; e[0].position=0; e[0].color=(.80,.86,.95,1); e[1].position=.8; e[1].color=(.26,.42,.78,1); m_=e.new(.25); m_.color=(.50,.64,.90,1)
+SK=np.load(os.environ['SKY']).astype('f4'); SK=SK[::-1,:,:3]; im_=bpy.data.images.new('sky',SK.shape[1],SK.shape[0],float_buffer=True); im_.pixels.foreach_set(np.dstack([SK,np.ones(SK.shape[:2],'f4')]).ravel()); env=nt.nodes.new('ShaderNodeTexEnvironment'); env.image=im_; nt.links.new(env.outputs[0],bg.inputs[0])
 def bake(ob,target,flt,spp):
     sc.cycles.samples=max(8,int(spp*Q)); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active=ob; t=time.time()
     if target=='I': bpy.ops.object.bake(type='DIFFUSE',pass_filter=flt,margin=4,use_clear=True); a=np.empty(SZ*SZ*4,'f'); img.pixels.foreach_get(a); r=a.reshape(SZ,SZ,4)[:,:,:3].copy()
@@ -101,7 +111,7 @@ for t in('I','V'):
     if ('lamp',t) not in res: continue
     z=np.zeros_like(res['lamp',t]); out['d',t]=res.get(('sun',t),z)+res.get(('sky',t),z); out['l',t]=res['lamp',t]
 if RE: z=np.load(f'{OUT}/{K}_raw.npz'); out={tuple(k.split('_')):z[k].astype('f4') for k in z}
-MAX=dict(d=1.6,l=1.2)
+MAX=dict(d=2.4,l=1.2)
 if not RE: np.savez(f'{OUT}/{K}_raw.npz',**{a+'_'+b:v.astype('f2') for (a,b),v in out.items()})
 # mask of used texels, denoise inside charts
 if olm:

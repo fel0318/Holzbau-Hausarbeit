@@ -13,14 +13,16 @@
 </head>
 <body data-mode="ext">
 <canvas id="c" tabindex="0" aria-label="3D view of the building. Drag to turn, scroll to zoom, click a floor or a room to open it."></canvas>
-<div id="labels"></div>
+<div id="labels"></div><div id="forces" hidden></div>
 <header id="head"><p id="kick">Plaza de la Independencia, Madrid</p><h1 id="title">Mirador de Alcalá</h1><p id="note">Choose a floor on the building or in the lift panel.</p>
 <button id="back" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg><span>Whole building</span></button></header>
 <nav id="lift" aria-label="Floors"></nav>
 <div id="tools"><div id="time" role="group" aria-label="Time of day"><button type="button" data-t="day" aria-pressed="true">Day</button><button type="button" data-t="dusk" aria-pressed="false">Sunset</button><button type="button" data-t="night" aria-pressed="false">Night</button></div>
+<button id="struct" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3h14v14M3 10h14M3 3l14 7M3 17l14-7"/></svg><span>Structure</span></button>
 <button id="run" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span>Pause city</span></button>
 <button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
 <button id="info" type="button" aria-label="Help and credits"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.4M10 6.4v.2"/></svg></button></div>
+<section id="tech" aria-label="Forces in this wall" hidden></section>
 <div id="chips" role="group" aria-label="Views and rooms"></div>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div><div id="live" class="sr" aria-live="polite"></div>
 <dialog id="about" aria-labelledby="ah"><h2 id="ah">Finding your way</h2>

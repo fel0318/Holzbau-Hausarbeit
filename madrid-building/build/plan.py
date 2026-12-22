@@ -116,7 +116,7 @@ def awning(s,x0,x1,z,out=1.1,c='#e9dfc9'):
     s.layer='shell'; n=int((x1-x0)/.2); V=np.array([[(x0+(x1-x0)*i/n,.42-.0-out*k,z-.42*k) for k in(0,.5,1)]+[(x0+(x1-x0)*i/n,.42-out,z-.6)] for i in range(n+1)]); s.sheet('awn',V,two=True); s.layer='base'
 def core(s,h,entrance=True,ap=True):
     """stairs + two lifts, x 12.5-18.5, y 14.5-21.65"""
-    s.wall(12.5,14.5,18.5,14.5,[(3.,1.5,0,2.4,'ddoor')] if ap else [(3,3.4,0,2.8,'open')],('wall','stone2')); s.wall(12.5,21.65,12.5,14.5,(),('wall','stone2')); s.wall(18.5,14.5,18.5,21.65,(),('wall','stone2'))
+    s.wall(12.5,14.5,18.5,14.5,[(3.,1.5,0,2.4,'ddoor')] if ap else [(3,3.4,0,2.8,'open')],('wall','stone2')); s.wall(12.59,21.65,12.59,14.5,(),('wall','stone2'),t=.32); s.wall(18.41,14.5,18.41,21.65,(),('wall','stone2'),t=.32)   # thick enough for the steel inside: outer faces stay at 12.43 / 18.57
     s.slabrect('travertine',12.5,14.5,18.5,21.65,.006); 
     n=9; r=h/ (2*n) if False else .18
     for k in range(n): s.box('travertine',12.62,16.2+k*.29,0,1.15,.30,.17*(k+1))

@@ -93,9 +93,10 @@ def hiproof(x0,y0,x1,y1,z,h=2.6,o=.7,mat='rooftile'):
 def rect_build(x0,y0,x1,y1,sides,near,fl=None,st=None,roof=None,extra=True):
     """sides: string of street-facing sides 'SENW'"""
     fl=fl or int(R.integers(4,7)); st=int(R.integers(4)) if st is None else st; col=STY[st][R.integers(len(STY[st]))]; H=4.8+3.4*fl+.7; E=dict(S=((x0,y0),(x1,y0)),E=((x1,y0),(x1,y1)),N=((x1,y1),(x0,y1)),W=((x0,y1),(x0,y0)))
+    cl=math.hypot((x0+x1)/2-37,(y0+y1)/2-34)<75
     for s,(a,b_) in E.items():
-        if s in sides:
-            (facade_near if near and s in near else facade_far)(a,b_,fl,st,col)
+        if s in sides or cl:
+            (facade_near if (near and s in near) or cl else facade_far)(a,b_,fl,st,col)
         else:
             L=math.dist(a,b_); static.add('patio',[(*a,0),(*b_,0),(*b_,H),(*a,H)],[[0,1,2,3]],None,[(0,0),(L/6.2,0),(L/6.2,H/6.8),(0,H/6.8)],col)
     r=roof or ('flat' if st==2 or R.random()<.25 else 'hip')
@@ -322,21 +323,27 @@ b=mod('flower');
 for i in range(26): q=np.array([R.uniform(-.8,.8),R.uniform(-.8,.8),R.uniform(.1,.35)]); s=.12; V=[q+[-s,0,0],q+[0,-s,.03],q+[s,0,0],q+[0,s,.03]]; b.add('petal',np.r_[V,V],[[0,1,2,3],[7,6,5,4]],np.tile([0,0,1.],(8,1)),None)
 b.lathe('leafy',0,0,-.05,[(1.1,0),(.9,.18),(0,.26)],10)
 b=mod('metro'); b.cyl('ironb',0,0,0,.06,3.4,10); b.push(0,-.05,3.1); b.add('metrosign',[(-.75,0,0),(0,0,-.5),(.75,0,0),(0,0,.5)],[[0,1,2,3],[3,2,1,0]],None,[(0,.5),(.5,0),(1,.5),(.5,1)]); b.pop(); [b.box('fstone',x,0 if False else .6,0,.2,4.4,1.0) for x in(-1.6,1.4)]; b.box('fstone',-1.6,4.8,0,3.2,.2,1.0); b.add('blackhole',[(-1.4,.6,.02),(1.4,.6,.02),(1.4,4.8,.02),(-1.4,4.8,.02)],[[0,1,2,3]])
-b=mod('cafe'); b.cyl('alloy',0,0,.72,.35,.025,20); b.cyl('ironb',0,0,0,.03,.72,8); b.cyl('ironb',0,0,0,.22,.02,14)
-for a in(0,120,240):
-    t=math.radians(a); b.push(.62*math.cos(t),.62*math.sin(t),0,a-90); b.box('rattanc',-.2,-.2,.43,.4,.4,.04,r=.015); b.box('rattanc',-.2,.17,.47,.4,.03,.36,r=.012); [b.box('ironb',x,y,0,.025,.025,.43) for x in(-.19,.165) for y in(-.19,.165)]; b.pop()
+b=mod('cafe'); import furn as FU; FU.scan(b,'table')
+for a in(20,140,260): t=math.radians(a); FU.scan(b,'chair',.68*math.cos(t),.68*math.sin(t),0,a-90)
 b=mod('umbrella'); b.cyl('fstone',0,0,0,.25,.08,12); b.cyl('teakc',0,0,0,.025,2.5,6); t=np.linspace(0,2*math.pi,9); b.sheet('awnc',np.array([[(1.6*k*math.cos(a),1.6*k*math.sin(a),2.6-.45*k) for a in t] for k in(.02,.5,1)]),two=True,col='#f0e8d8')
 b=mod('busstop'); b.box('ironb',-2,.6,0,.06,.06,2.4); b.box('ironb',1.94,.6,0,.06,.06,2.4); b.box('fglassd',-2,.62,.3,4,.02,1.9); b.box('ironb',-2.1,-.7,2.4,4.2,1.5,.08); b.box('teakc',-1.4,.2,.45,2.2,.35,.04); b.box('shop',1.96,-.5,.4,.08,1.1,1.8)
-def tree(name,h,cr,ch,n,trunk=.17,lean=0,col=('#ffffff',),flat=1.,seed=0):
-    b=mod(name); q=np.random.default_rng(seed); zt=h-ch
-    b.tube('bark',[(0,0,0),(.03,.02,zt*.5),(.08,-.05,zt),(.1,0,zt+ch*.4)],[trunk*1.35,trunk,trunk*.8,trunk*.4],8,cap=False)
-    for i in range(7): a=i*2.4; e=np.array([math.cos(a)*cr*.62,math.sin(a)*cr*.62,zt+ch*q.uniform(.35,.8)]); s=np.array([.08,0,zt*q.uniform(.75,1.05)]); b.tube('bark',[s,(s+e)/2+[0,0,.35],e],[trunk*.5,trunk*.32,trunk*.12],5,cap=False)
-    C=np.array([0,0,zt+ch*.5]); lob=[(np.array([math.cos(a)*cr*.45,math.sin(a)*cr*.45,z*ch*.22]),q.uniform(.5,.68)) for a,z in zip(np.arange(7)*2.4,[1,-.4,.5,-.8,.9,0,-.3])]+[(np.array([0,0,ch*.25]),.6)]
+def tree(name,h,cr,ch,n,trunk=.17,flat=1.,seed=0,far=False):
+    """plane tree: forked trunk, limbs, branch tips carrying scanned leaf clusters (2x2 atlas)"""
+    b=mod(name); q=np.random.default_rng(seed); zt=h-ch; ax=np.array([cr,cr,ch*.5*flat]); C=np.array([0,0,zt+ch*.52]); tips=[]
+    b.tube('bark',[(0,0,-.1),(0,0,.12),(.02,.02,zt*.5),(.07,-.05,zt*1.02),(.1,0,zt+ch*.35)],[trunk*1.7,trunk*1.18,trunk,trunk*.86,trunk*.4],6 if far else 10,cap=False)
+    m=5 if far else 9
+    for i in range(m):
+        a=i*2.39996+q.uniform(-.3,.3); el=q.uniform(-.55,.95) if i<m-2 else q.uniform(.8,1.); e=C+ax*np.array([math.cos(a)*math.sqrt(1-min(el*el,.96)),math.sin(a)*math.sqrt(1-min(el*el,.96)),el])*q.uniform(.6,.82); s0=np.array([.08,-.02,zt*q.uniform(.82,1.)+ch*.22*(i/m)]); mid=(s0+e)/2+[0,0,.05*cr+.25]; b.tube('bark',[s0,mid*.6+s0*.4,mid,e],[trunk*.55,trunk*.42,trunk*.3,trunk*.1],4 if far else 6,cap=False); tips.append((e,q.uniform(.40,.58)))
+        if not far:
+            for k in range(3): u=q.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2])*.7; e2=e+u*ax*.32; b.tube('bark',[mid+(e-mid)*q.uniform(.1,.6),e2],[trunk*.16,trunk*.04],4,cap=False)
+    tips.append((C+[0,0,ch*.12],.62))
     for i in range(n):
-        c,rr=lob[i%len(lob)]; u=q.normal(size=3); u/=np.linalg.norm(u); u[2]*=flat; p=C+c+u*np.array([cr,cr,ch*.5])*rr*q.uniform(.72,1.02); nn=(p-C)/np.array([cr,cr,ch*.6]); nn/=np.linalg.norm(nn)+1e-6
-        d=q.normal(size=3); t=np.cross(u,d); t/=np.linalg.norm(t); w=np.cross(t,u+q.normal(size=3)*.5); w/=np.linalg.norm(w); s=q.uniform(.75,1.2)*cr*.36; ao=.45+.55*np.clip(np.linalg.norm((p-C)/np.array([cr,cr,ch*.5]))*.75+.35*(p[2]-C[2])/ch,0,1)
-        V=np.array([p-t*s-w*s,p+t*s-w*s,p+t*s+w*s,p-t*s+w*s]); b.add('leaves',V,[[0,1,2,3]],np.tile(nn*.75+[0,0,.35],(4,1)),[(0,0),(1,0),(1,1),(0,1)],np.tile(np.array([ao*q.uniform(.85,1.1)]*3),(4,1)))
-tree('tree0',11.5,3.9,7.2,210,seed=1); tree('tree1',9.5,3.2,6.0,170,.14,seed=2); tree('tree2',7.0,2.3,4.4,120,.1,seed=3); tree('tree3',12,5.2,7.6,64,.22,seed=4); tree('tree4',11,4.6,3.4,46,.2,flat=.6,seed=5)
+        c,rr=tips[i%len(tips)]; u=q.normal(size=3); u/=np.linalg.norm(u); p=c+u*np.array([cr,cr,ch*.42*flat])*rr*q.uniform(.55,1.); e=(p-C)/ax; l=np.linalg.norm(e); 
+        if l>1.08: p=C+(p-C)*1.08/l; e=(p-C)/ax; l=1.08
+        nn=e/(l+1e-6); nn=nn*.6+u*.55+[0,0,.22]; nn/=np.linalg.norm(nn); t=np.cross(nn,q.normal(size=3)); t/=np.linalg.norm(t); f=nn+q.normal(size=3)*.45; f/=np.linalg.norm(f); t=np.cross(f,t); t/=np.linalg.norm(t); w=np.cross(f,t); s=q.uniform(.8,1.2)*(cr*.33 if not far else cr*.42)
+        ao=np.clip(.22+.60*l**1.6+.24*(p[2]-C[2])/ch,.16,1.); U,W_=(q.integers(2)/2,q.integers(2)/2) if q.random()>.0 else (0,0); V=np.array([p-t*s-w*s,p+t*s-w*s,p+t*s+w*s,p-t*s+w*s]); V[:,2]-=.10*s; g=[(U+.004,W_+.496),(U+.496,W_+.496),(U+.496,W_+.004),(U+.004,W_+.004)]
+        k=np.tile(np.array([ao*q.uniform(.86,1.12)]*3),(4,1)); vn=nn+0*V; vn=nn*1.+ (V-p)/s*.35; vn/=np.linalg.norm(vn,axis=1,keepdims=True); b.add('leaves',V,[[0,1,2,3]],vn,g,k)
+tree('tree0',11.5,3.9,7.4,460,.19,seed=1); tree('tree1',9.6,3.3,6.2,380,.16,seed=2); tree('tree2',7.0,2.3,4.4,240,.11,seed=3); tree('tree3',12,5.2,7.8,120,.24,seed=4,far=True); tree('tree4',11,4.6,4.2,90,.22,flat=.8,seed=5,far=True)
 def T(x,y,ks=(0,1),z=.16,s=None): inst(f'tree{R.choice(ks)}',x,y,z,R.uniform(0,360),(s or 1)*R.uniform(.88,1.12),['#ffffff','#e6efcf','#f3e9c4','#dfe8d4'][R.integers(4)])
 for x in np.arange(46,410,9.5):
     if x<56: continue
