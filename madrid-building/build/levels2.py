@@ -230,8 +230,8 @@ def club():
             with at(s,x,y,-90,.16*i+.02): s.box('leatherc',-.5,-.45,.08,1.0,.9,.3,r=.05,seg=2); s.box('leatherc',-.5,.2,.2,1.0,.25,.85,r=.08,seg=3); s.box('leatherc',-.53,-.45,.1,.18,.9,.5,r=.05,seg=2); s.box('leatherc',.35,-.45,.1,.18,.9,.5,r=.05,seg=2); s.cushion('leatherc',0,-.1,.45,.7,.7,.2,n=8,p=6)
     # blackout drapes in front of all cinema windows
     # full height and lapped at the corner, with a pelmet, so no daylight gets past them
-    s.P(1.74,0,0,90); curtain(s,15.42,21.46,-.004,h-.01,'drape'); s.pop(); s.P(0,21.34); curtain(s,1.6,12.46,-.004,h-.01,'drape'); s.pop()
-    s.box(BLK,1.5,15.42,h-.16,.40,6.05,.158); s.box(BLK,1.5,21.2,h-.16,10.95,.28,.158)
+    s.P(1.83,0,0,90); curtain(s,15.42,21.46,-.004,h-.01,'drape'); s.pop(); s.P(0,21.34); curtain(s,1.6,12.46,-.004,h-.01,'drape'); s.pop()
+    s.box(BLK,1.5,15.42,h-.16,.42,6.05,.158); s.box(BLK,1.5,21.2,h-.16,10.95,.28,.158)
     # coworking
     with at(s,24.2,14.0): rug(s,7,3.2)
     with at(s,24.2,14.0,0): dtable(s,4.6,1.3); [ (s.P(x,1.0,0,0),ochair(s),s.pop(),s.P(x,-1.0,0,180),ochair(s),s.pop()) for x in(-1.6,-.5,.6,1.7)]; [ (s.box('steel',x-.16,-.4,.75,.32,.22,.012), s.box('steel',x-.16,-.18,.76,.32,.012,.21)) for x in(-1.4,.7)]; mug(s,.2,.3,.75); books(s,-.3,.2,.75,3)

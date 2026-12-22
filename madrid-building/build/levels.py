@@ -92,7 +92,7 @@ def resA():
     with at(s,12.42,17.3,-90): shower(s,2.0,1.6)
     with at(s,12.42,19.6,-90): toilet(s)
     with at(s,12.42,20.6,-90): toilet(s,True)
-    with at(s,7.4,17.15): plant(s,1.6,2)
+    with at(s,10.0,16.4): plant(s,1.6,2)
     with at(s,9.0,19.2): rug(s,1.5,.9)
     with at(s,10.7,18.9): pouf(s,'linen',.24)
     with at(s,6.09,16.45,90): art(s,.8,1.1,2,1.6)
