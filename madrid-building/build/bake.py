@@ -93,29 +93,23 @@ def passes(tag,sunon,skyon,lampon,flt,spp):
     for l in lamps: l.hide_render=not lampon
     if olm: opx.hide_render=True; res[tag,'I']=bake(olm,'I',flt,spp); opx.hide_render=False
     res[tag,'V']=bake(opx,'V',flt,spp*1.6)
-if K!='s1': passes('sun',1,0,0,{'INDIRECT'},56); passes('sky',0,1,0,A,72)
-passes('lamp',0,0,1,A,48)
+RE=os.environ.get('RE') and os.path.exists(f'{OUT}/{K}_raw.npz')   # RE=1: reuse the raw light of the last bake, only filter and write again
+if not RE and K!='s1': passes('sun',1,0,0,{'INDIRECT'},56); passes('sky',0,1,0,A,72)
+if not RE: passes('lamp',0,0,1,A,48)
 out={}
 for t in('I','V'):
     if ('lamp',t) not in res: continue
     z=np.zeros_like(res['lamp',t]); out['d',t]=res.get(('sun',t),z)+res.get(('sky',t),z); out['l',t]=res['lamp',t]
+if RE: z=np.load(f'{OUT}/{K}_raw.npz'); out={tuple(k.split('_')):z[k].astype('f4') for k in z}
 MAX=dict(d=1.6,l=1.2)
-np.savez(f'{OUT}/{K}_raw.npz',**{a+'_'+b:v.astype('f2') for (a,b),v in out.items()})
+if not RE: np.savez(f'{OUT}/{K}_raw.npz',**{a+'_'+b:v.astype('f2') for (a,b),v in out.items()})
 # mask of used texels, denoise inside charts
 if olm:
     ids=np.full((SZ,SZ),-1); 
     for i,(x,y) in enumerate(P): a,b=np.ceil(ch[i]*d).astype(int)+2*PAD; a,b=(b,a) if rot[i] else (a,b); ids[y:y+b,x:x+a]=i
-    def den(im):   # firefly clamp, then edge-aware a-trous wavelet filter that never crosses chart borders
-        im=np.clip(im,0,8); md=np.stack([ndimage.median_filter(im[...,k],3) for k in range(3)],-1); im=np.minimum(im,md*1.6+.004); L_=np.log(im+.006)
-        for i in range(5):
-            st=2**i; g=ndimage.gaussian_filter(L_.mean(2),1.0+.5*i); o=np.zeros_like(L_); w=np.zeros(g.shape); sg=.20/(1+.55*i)
-            for dy in(-2,-1,0,1,2):
-                for dx in(-2,-1,0,1,2):
-                    k0=(6,4,1)[abs(dx)]*(6,4,1)[abs(dy)]; sh=(dy*st,dx*st); S=np.roll(L_,sh,(0,1)); G=np.roll(g,sh,(0,1)); J=np.roll(ids,sh,(0,1))==ids; k=k0*np.exp(-((G-g)/sg)**2)*J; o+=S*k[...,None]; w+=k
-            L_=o/np.maximum(w,1e-6)[...,None]
-        return np.exp(L_)-.006
+    from denoise import den,valid; okm=valid(out['d','I'],out['l','I'])
     for t in('d','l'):
-        im=den(np.clip(out[t,'I'],0,8)); e=np.cbrt(np.clip(im/MAX[t],0,1)); Image.fromarray((e*255+rng.uniform(0,1,e.shape)).clip(0,255).astype('u1')).save(f'{OUT}/{K}_{t}.webp',quality=88,method=5)
+        im=den(out[t,'I'],ids,okm); e=np.cbrt(np.clip(im/MAX[t],0,1)); Image.fromarray((e*255+rng.uniform(0,1,e.shape)).clip(0,255).astype('u1')).save(f'{OUT}/{K}_{t}.webp',quality=88,method=5)
 # back to vertices: average corners, then weld equal position+normal
 gp=[]; o=0
 for p in prims:
