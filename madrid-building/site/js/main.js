@@ -16,7 +16,7 @@ const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62};
 // ------------------------------------------------------------------ loading
-const FILES={city:3.62,p0:3.17,p1:2.05,ra:3.7,rb:3.84,p7:4.05,p8:2.73,s1:4.77};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.2e6;
+const FILES={city:3.76,p0:3.25,p1:2.06,ra:3.88,rb:3.99,p7:4.06,p8:2.95,s1:4.64};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.2e6;
 const prog=()=>{if(!$('#bar'))return;const p=Math.min(99,Math.round(got/total*100));$('#bar').style.transform=`scaleX(${p/100})`;$('#pct').textContent=p+' %'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;got+=value.length;prog()}const o=new Uint8Array(n);n=0;for(const x of c){o.set(x,n);n+=x.length}return o.buffer}
 const json=async u=>JSON.parse(new TextDecoder().decode(await bytes(u)));
@@ -63,20 +63,20 @@ function shadow(c,half,cfg){shCfg=[c,half,cfg];const d=V3(...TIMES[time].sun).no
 const tiny=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),away=new THREE.PerspectiveCamera(1,1,.1,1);away.position.set(0,5000,0);away.lookAt(0,9000,1);away.updateMatrixWorld();
 const facRT=new THREE.WebGLCubeRenderTarget(512,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),facCam=new THREE.CubeCamera(.5,8000,facRT);
 const roomRT=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType,generateMipmaps:false}),roomCam=new THREE.CubeCamera(.05,8000,roomRT);U.env.value=facRT.texture;U.inner.value=roomRT.texture;let roomPM=null,skyTex;
-function setTime(t,first){time=t;const T=TIMES[t];skyTex=sky.paint(t);scene.environment=skyTex;scene.environmentIntensity=T.ei;sun.intensity=T.si;sun.color.set(T.sc);U.sun.value.set(...T.sun).normalize();U.sunCol.value.set(T.sc).multiplyScalar(t==='night'?.02:t==='dusk'?2.4:1.6);U.day.value=T.uDay;U.tint.value.set(T.tint);U.lamp.value=T.lamp;U.night.value=T.night;U.gin.value=T.glass;scene.fog.color.set(T.fog);
+function setTime(t,first){time=t;const T=TIMES[t];skyTex=sky.paint(t);scene.environment=skyTex;scene.environmentIntensity=T.ei;sun.intensity=T.si;sun.color.set(T.sc);U.sun.value.set(...T.sun).normalize();U.sunCol.value.set(T.sc).multiplyScalar(t==='night'?.02:t==='dusk'?2.4:1.6);U.day.value=T.uDay;U.tint.value.set(T.tint);U.lamp.value=T.lamp;U.night.value=T.night;for(const w of waters)w.emissiveIntensity=T.night*.22;U.gin.value=T.glass;scene.fog.color.set(T.fog);
  for(const[m,a,b]of emi)m.emissiveIntensity=lerp(a,b,T.night);for(const m of lampMats)m.color.set('#ffdcae').multiplyScalar(lerp(1.5,3.2,T.night));city.poolMat.opacity=T.night>.3?T.night*.34:0;city.beamMat.opacity=T.night>.3?T.night*.2:0;city.shMat.opacity=t==='day'?.62:t==='dusk'?.4:.5;
  if(S.mode==='room')shadowRoom();else if(S.mode==='plan')shadowPlan();else shadowExt();
  const v=bld.visible,lv=city.live.visible;bld.visible=false;city.live.visible=false;facCam.position.set(17,15,-18);facCam.update(R,scene);bld.visible=v;city.live.visible=lv;
  if(S.mode==='room')probe(S.room);else setProbe(skyTex,.8);
  document.body.dataset.time=t;document.querySelectorAll('#time button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(first)S.exp=wantExp()}
 const outdoors=r=>/terraza|piscinaz|azotea|solarium|deck|bar$/.test(r?.id||'')||S.i===9;
-const wantExp=()=>{const T=TIMES[time];return S.mode==='ext'?T.expOut:S.i===9?T.expOut:S.mode==='room'&&outdoors(S.room)?lerp(T.expOut,T.expIn,.25):S.mode==='plan'?lerp(T.expOut,T.expIn,.72):T.expIn*(S.adapt||1)};
+const wantExp=()=>{const T=TIMES[time];return S.mode==='ext'?T.expOut:S.i===9?T.expOut*(time==='night'?1.7:1):S.mode==='room'&&outdoors(S.room)?lerp(T.expOut,T.expIn,.25):S.mode==='plan'?lerp(T.expOut,T.expIn,.72):T.expIn*(S.adapt||1)};
 const all=()=>LV.filter(Boolean);
 const shadowExt=()=>shadow(V3(30,0,-22),135,()=>all().forEach(L=>show(L,L.st.k!=='s1',L.st.k!=='s1',false,L.st.k!=='s1')));
 const caster=()=>all().forEach((L,j)=>{const me=LV.indexOf(L)===S.i;show(L,L.st.z>=0||me,me||L.st.z>LV[S.i].st.z,me,L.st.z>=0||me)});
 const shadowPlan=()=>shadow(V3(37,LV[S.i].st.z,-34),21.5,caster),shadowRoom=()=>shadow(V3(37,LV[S.i].st.z,-34),21.5,caster);
 const NEAR=46;let near=false;
-function view(){if(!city)return;const pl=S.mode==='plan'?1.9:1;U.day.value=TIMES[time].uDay*pl;U.lamp.value=TIMES[time].lamp*(S.mode==='plan'?1.5:1)*(S.i===0&&S.mode!=='ext'?1.35:1);const under=S.i===0&&S.mode!=='ext'&&!lift.on;city.group.visible=!under;sky.dome.visible=!under;scene.background=DARK;
+function view(){if(!city)return;const pl=S.mode==='plan'?1.9:1;U.day.value=TIMES[time].uDay*pl;U.lamp.value=TIMES[time].lamp*(S.mode==='plan'?1.5:1)*(S.i===0&&S.mode!=='ext'?1.35:S.i===9&&S.mode!=='ext'?2.4:1);const under=S.i===0&&S.mode!=='ext'&&!lift.on;city.group.visible=!under;sky.dome.visible=!under;scene.background=DARK;
  LV.forEach((L,j)=>{if(!L)return;const me=j===S.i;if(S.mode==='ext'){const s=L.st.k!=='s1';show(L,s,s,s&&near,s)}else if(S.mode==='plan'){const up=j>S.i;if(up&&!lift.on)show(L,false,false,false,false);else show(L,L.st.z>=0||me,me||up&&lift.on,me,up&&lift.on)}else show(L,L.st.z>=0||me,me,me,me&&!S.descend)});glass.uniforms.uInside.value=S.mode==='room'&&!outdoors(S.room)?1:0;
  mirrors.forEach(m=>m.visible=S.mode==='room')}
 const DARK=new THREE.Color('#24211e');const lift={on:false,t:0,dir:1};
@@ -167,6 +167,6 @@ async function start(){runNote();const dec=await decoder(),GL=new GLTFLoader().s
  const T0=['day','dusk','night'].includes(Q.get('t'))?Q.get('t'):'day';setTime(T0,true);view();const o=setOrb(...PRE.building);Object.assign(orb,o,{fov:extFov()});orb.t=o.t;Object.assign(want,{yaw:o.yaw,pitch:o.pitch,d:o.d,t:o.t.clone()});cam.position.copy(orbPos(orb));cam.fov=extFov();ui();step(.016);
  got=total;$('#bar').style.transform='scaleX(1)';$('#pct').textContent='100 %';document.body.classList.add('ready');setTimeout(()=>$('#load').remove(),900);const p=late();
  const h=location.hash.slice(1).split('-');if(h[0]){const i=STOREYS.findIndex(s=>s.b.toLowerCase()===h[0].toLowerCase());if(i>=0){if(i===0)await p;toPlan(i,.01);step(2);step(2);const r=h[1]&&LV[i].js.rooms.find(r=>r.id===h[1]);if(r){toRoom(r,.01);step(1)}}}
- window.__app={U,S,LV,city,cam,R,scene,toExt,toPlan,toRoom,setTime,step,PRE,goOrbit,STOREYS,orb,want,fp,post,late:p,fly:()=>fly,V3,sun};if(!Q.has('manual'))requestAnimationFrame(loop)}
+ window.__app={roomRT,roomCam,U,S,LV,city,cam,R,scene,toExt,toPlan,toRoom,setTime,step,PRE,goOrbit,STOREYS,orb,want,fp,post,late:p,fly:()=>fly,V3,sun};if(!Q.has('manual'))requestAnimationFrame(loop)}
 function runNote(){prog()}
 start().catch(e=>{console.error(e);fail('The building could not be loaded. Check the connection and reload the page.')});

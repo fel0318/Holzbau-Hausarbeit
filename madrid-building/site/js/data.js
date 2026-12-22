@@ -1,7 +1,7 @@
 export const BX=22,BY=23;
 export const STOREYS=[
  {k:'s1',z:-4,b:'S',name:'Garage & wine cellar',es:'Sótano',note:'Residents’ cars, bicycle store and the shared bodega.',pal:'A'},
- {k:'p0',z:0,b:'PB',name:'Lobby, café & boutique',es:'Planta baja',note:'The entrance from the plaza, a corner café and a small shop.',pal:'A'},
+ {k:'p0',z:.02,b:'PB',name:'Lobby, café & boutique',es:'Planta baja',note:'The entrance from the plaza, a corner café and a small shop.',pal:'A'},
  {k:'p1',z:5,b:'1',name:'Residents’ club',es:'Planta 1',note:'Pool and hammam, gym, cinema and a shared workspace.',pal:'A'},
  {k:'ra',z:9,b:'2',name:'Residence Castizo',es:'Planta 2',note:'Oxblood, ochre and hydraulic tile, after the old Madrid apartments.',pal:'castizo'},
  {k:'rb',z:12.6,b:'3',name:'Residence Mediterráneo',es:'Planta 3',note:'Pale oak, linen and travertine.',pal:'mediterraneo'},

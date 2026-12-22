@@ -68,7 +68,7 @@ def blocker(z,h,inset=-.1,name='blk',col='stone',holes=()):
     t=Bucket(); t.poly(col,L2.fp(inset)[:-1]+[(inset,22.)],z,h); me_=t.merged(); 
     for (m,_),(V,N,uv,c,F,l) in me_.items(): o=bpy.data.objects.new(name,tomesh(name,V,N,None,c,F)); o.data.materials.append(bmat(m)); sc.collection.objects.link(o)
 if K not in('p8',): blocker(STO-.38 if K!='s1' else 3.5,.36); blocker(STO+3.0,.4) if K in('ra','rb','p1') else None
-if K not in('s1',): blocker(-.5-.35 if K!='p0' else -.6,.3,.3)
+if K not in('s1',): blocker(-.5-.35 if K!='p0' else -.6,.3,4.2 if K=='p8' else .3)
 g=bpy.data.meshes.new('g'); g.from_pydata([(-300,-300,-Z-.02),(300,-300,-Z-.02),(300,300,-Z-.02),(-300,300,-Z-.02)],[],[(0,1,2,3)]) ; go=bpy.data.objects.new('g',g); 
 gc=g.color_attributes.new('Col','FLOAT_COLOR','POINT'); gc.data.foreach_set('color',np.ones(16,'f')); g.materials.append(bmat('granite')); 
 if K!='s1' : sc.collection.objects.link(go)

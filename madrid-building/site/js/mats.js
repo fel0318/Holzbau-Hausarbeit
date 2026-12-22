@@ -1,5 +1,8 @@
 // Materials: PBR surfaces lit by light baked in Blender/Cycles (day + lamps) plus a live sun and reflections.
 import * as THREE from 'three';
+// one invalid pixel in a reflection capture would spread over the whole room, so every material drops such values
+export const SAFE='gl_FragColor.rgb=(any(isnan(gl_FragColor.rgb))||any(isinf(gl_FragColor.rgb)))?vec3(0.):clamp(gl_FragColor.rgb,0.,64.);';
+THREE.ShaderChunk.opaque_fragment+='\n'+SAFE;THREE.ShaderChunk.beginnormal_vertex+='\nif(dot(objectNormal,objectNormal)<.01)objectNormal=vec3(0.,1.,0.);';
 export const U={day:{value:1},lamp:{value:.4},tint:{value:new THREE.Color(1,1,1)},night:{value:0},time:{value:0},bmin:{value:new THREE.Vector3()},bmax:{value:new THREE.Vector3()},bpos:{value:new THREE.Vector3()},box:{value:0},occ:{value:1},sun:{value:new THREE.Vector3(0,1,0)},sunCol:{value:new THREE.Color()},env:{value:null},inner:{value:null},inside:{value:0},sig:{value:new THREE.Vector2(1,0)},gin:{value:.5}};
 export const LM=new THREE.LoadingManager(); let wT=[]; LM.onLoad=()=>{wT.forEach(f=>f());wT=[]}; const TL=new THREE.TextureLoader(LM); export const texReady=()=>new Promise(r=>{LM.itemStart('q');wT.push(r);setTimeout(()=>LM.itemEnd('q'))}); const cache={}; let aniso=8; export const setAniso=a=>aniso=a;
 export const texList=[]; 
@@ -40,8 +43,8 @@ export const WP=`\nvWp=(modelMatrix*
 #endif
  vec4(transformed,1.)).xyz;\n`;
 function bakedPatch(m,mode,lm,shell){m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uDay:U.day,uLamp:U.lamp,uTint:U.tint,uNight:U.night,uBmin:U.bmin,uBmax:U.bmax,uBpos:U.bpos,uBox:U.box,uOcc:U.occ}); if(mode==='lm'){s.uniforms.tD={value:lm.d};s.uniforms.tL={value:lm.l}}
-  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vWp;${mode==='lm'?'attribute vec2 uv1;varying vec2 vLm;':'attribute vec4 _day,_lamp;varying vec3 vD,vL;'}`).replace('#include <project_vertex>','#include <project_vertex>'+WP+(mode==='lm'?'vLm=uv1;':'vD=_day.rgb;vL=_lamp.rgb;'));
-  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vWp;uniform float uDay,uLamp,uNight,uBox,uOcc;uniform vec3 uTint,uBmin,uBmax,uBpos;${mode==='lm'?'uniform sampler2D tD,tL;varying vec2 vLm;':'varying vec3 vD,vL;'}`)
+  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\ncentroid varying vec3 vWp;${mode==='lm'?'attribute vec2 uv1;centroid varying vec2 vLm;':'attribute vec4 _day,_lamp;centroid varying vec3 vD,vL;'}`).replace('#include <project_vertex>','#include <project_vertex>'+WP+(mode==='lm'?'vLm=uv1;':'vD=_day.rgb;vL=_lamp.rgb;'));
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\ncentroid varying vec3 vWp;uniform float uDay,uLamp,uNight,uBox,uOcc;uniform vec3 uTint,uBmin,uBmax,uBpos;${mode==='lm'?'uniform sampler2D tD,tL;centroid varying vec2 vLm;':'centroid varying vec3 vD,vL;'}`)
    .replace('#include <envmap_physical_pars_fragment>',envChunk()).replace('#include <lights_fragment_maps>',`
    ${mode==='lm'?'vec3 bd=texture2D(tD,vLm).rgb,bl=texture2D(tL,vLm).rgb;':'vec3 bd=vD,bl=vL;'}
    bd=bd*bd*bd*1.6;bl=bl*bl*bl*1.2;vec3 bk=bd*uDay*uTint+bl*uLamp;
@@ -72,7 +75,7 @@ export function special(name){if(sp[name])return sp[name]; let m;
   if(name==='screen2')m=new THREE.MeshBasicMaterial({color:'#8fd3ff'});
   if(name==='tv'||name==='cinema')m=new THREE.MeshBasicMaterial({map:canv(1024,576,(g,w,h)=>{g.fillStyle=lin(g,h,[0,'#22365e'],[.45,'#c96f54'],[.62,'#f3c27a'],[1,'#3a2430']);g.fillRect(0,0,w,h);g.fillStyle='#ffe9b8';g.beginPath();g.arc(w*.66,h*.5,44,0,7);g.fill();skyline(g,w,h,h*.66,'#6d4a5a',77);skyline(g,w,h,h*.78,'#3b2a3c',9);skyline(g,w,h,h*.92,'#171320',1234)}),color:name==='tv'?'#7d7d7d':'#dddddd'});
   if(name==='glassy')m=new THREE.MeshPhysicalMaterial({color:'#eef6f5',roughness:.02,metalness:0,transparent:true,opacity:.2,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false});
-  if(name==='water'||name==='water2'){m=new THREE.MeshPhysicalMaterial({color:'#5fb3bd',roughness:.04,transparent:true,opacity:.5,normalMap:tex('water_n',false,name==='water'?3.4:1.2),depthWrite:false});m.normalScale.setScalar(.16);m.userData.water=1;waters.push(m)}
+  if(name==='water'||name==='water2'){m=new THREE.MeshPhysicalMaterial({color:'#5fb3bd',roughness:.04,transparent:true,opacity:.5,normalMap:tex('water_n',false,name==='water'?3.4:1.2),depthWrite:false});m.normalScale.setScalar(.16);m.userData.water=1;m.emissive=new THREE.Color('#2fc4d6');m.emissiveIntensity=0;waters.push(m)}
   if(name==='mirror')m=new THREE.MeshStandardMaterial({color:'#e9ecec',roughness:.02,metalness:1});
   if(name==='carglass')m=new THREE.MeshStandardMaterial({color:'#0b0e11',roughness:.05});
   if(m){m.name=name;if(m.envMap!==undefined&&m.isMeshStandardMaterial){probed.add(m);m.envMap=probeTex}} return sp[name]=m}

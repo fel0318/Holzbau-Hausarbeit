@@ -12,7 +12,7 @@ float dens(vec3 q){float w=fbm(q*.55+7.);return smoothstep(1.-cov,1.-cov+.26,fbm
 void main(){float ph=(vUv.x-.5)*6.2831853,th=(vUv.y-.5)*3.14159265;vec3 d=vec3(cos(th)*cos(ph),sin(th),cos(th)*sin(ph));vec3 S=normalize(sun);float y=max(d.y,0.);
  vec3 c=mix(hor,mid,smoothstep(0.,.32,y));c=mix(c,zen,smoothstep(.2,.95,y));float m=max(dot(d,S),0.);
  if(disc>0.){float low=1.-smoothstep(.1,.6,S.y);c+=sc*(pow(m,6.)*.10+pow(m,48.)*.30+pow(m,600.)*1.6)*(.5+low*.9);c=mix(c,c*vec3(.62,.66,.86),low*.55*(1.-m)*smoothstep(.0,.4,y));}
- if(night>.9){vec3 q=floor(d*260.);float r=h(q);c+=vec3(.8,.9,1.)*step(.9975,r)*smoothstep(.12,.5,d.y)*.5*fract(r*913.);c+=vec3(.9,.94,1.)*smoothstep(.99985,.9999,m)*1.6+vec3(.10,.12,.18)*pow(m,220.);}
+ if(night>.9){vec3 q=floor(d*120.);float r=h(q);vec3 o=fract(d*120.)-.3-.4*vec3(fract(r*71.),fract(r*137.),fract(r*311.));c+=vec3(.85,.92,1.)*step(.988,r)*(1.-smoothstep(.05,.24,length(o)))*smoothstep(.12,.5,d.y)*.42*fract(r*913.);c+=vec3(.9,.94,1.)*smoothstep(.99985,.9999,m)*1.6+vec3(.10,.12,.18)*pow(m,220.);}
  if(d.y>.012){vec3 q=vec3(d.xz/(d.y+.13)*1.25,1.3);float k=dens(q);vec3 q2=q+vec3(S.xz*.16,.10);float sh=dens(q2)*.7+dens(q+vec3(S.xz*.34,.2))*.3;vec3 cc=mix(cloud,cshade,smoothstep(.1,1.,sh)*.85);cc+=sc*pow(m,10.)*(1.-sh)*.5*step(.01,disc);float f=smoothstep(.012,.17,d.y);
   float ci=smoothstep(.45,.9,fbm(vec3(d.x*7./(d.y+.35),d.z*2.4/(d.y+.35),4.)))*.35;c=mix(c,mix(c,cloud,.6),ci*f);c=mix(c,cc,k*f*.93);}
  if(disc>0.)c+=sc*disc*smoothstep(.99990,.99996,m);
