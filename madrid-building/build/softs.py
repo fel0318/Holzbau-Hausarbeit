@@ -53,10 +53,14 @@ if 'pillow' in which:       # two squares of cloth sewn along the edge, then fil
 if 'seat' in which:
     for q in range(3):
         V,F=cube(1.,.95,.26,.05,14); V=V+R.normal(size=V.shape)*.0015; pl=np.array([(-1,-1,-.14),(1,-1,-.14),(1,1,-.14),(-1,1,-.14)],float); P=sim(V,F,36,pressure=[3.2,2.6,3.8][q],stiff=(25,12,.6),mass=.4,shrink=-.05,grav=.6,coll=[(pl,[[0,1,2,3]])]); c=(P.max(0)+P.min(0))/2; put(f'seat{q}',(P-c)/np.ptp(P,0),F,V[:,:2]+V[:,2:]*[.7,.7])
-if 'duvet' in which:       # falls over the mattress and hangs down three sides
+if 'bed' in which:       # duvet falls over the mattress and hangs down three sides, then the throw falls over the duvet
+    grid=lambda x,y,z:(np.stack([*np.meshgrid(x,y,indexing='ij'),z],-1).reshape(-1,3))
+    def quads(nx,ny): I=np.arange((nx+1)*(ny+1)).reshape(nx+1,ny+1); return np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1).reshape(-1,4),I
+    B,Bf=cube(2.03,2.16,.46,.06,16); B=B+[0,0,-.245]       # mattress and frame, top at -.015
     for q in range(2):
-        nx,ny=46,40; x=np.linspace(-1.36,1.36,nx+1); y=np.linspace(-1.42,.62,ny+1); X,Y=np.meshgrid(x,y,indexing='ij'); V=np.stack([X,Y,.06+.012*np.sin(X*7+q)*np.cos(Y*5)+R.normal(size=X.shape)*.004],-1).reshape(-1,3); I=np.arange((nx+1)*(ny+1)).reshape(nx+1,ny+1); F=np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1).reshape(-1,4); B,Bf=cube(1.92,2.04,.40,.05,16); B=B+[0,0,-.215]; P=sim(V,F.tolist(),55,stiff=(12,6,2.2),mass=.5,shrink=-.03,pin=[(i,1.) for i in np.r_[I[6:-6,-1],I[6:-6,-2]]],coll=[(B,Bf)]); put(f'duvet{q}',P,F,V[:,:2])
-if 'throw' in which:
-    for q in range(1):
-        nx,ny=54,20; x=np.linspace(-1.42,1.42,nx+1); y=np.linspace(-.36,.36,ny+1); X,Y=np.meshgrid(x,y,indexing='ij'); Y2=Y*(1+.10*np.sin(X*2.2))+.05*np.sin(X*3); V=np.stack([X,Y2,.09+.03*np.sin(Y*26+X*1.5)],-1).reshape(-1,3); I=np.arange((nx+1)*(ny+1)).reshape(nx+1,ny+1); F=np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1).reshape(-1,4); B,Bf=cube(1.99,2.04,.42,.05,16); B=B+[0,0,-.21]; P=sim(V,F.tolist(),45,stiff=(10,5,.5),mass=.3,coll=[(B,Bf)]); put(f'throw{q}',P,F,np.stack([X,Y],-1).reshape(-1,2))
+        nx,ny=46,40; x=np.linspace(-1.38,1.38,nx+1); y=np.linspace(-1.44,.62,ny+1); X,Y=np.meshgrid(x,y,indexing='ij'); V=grid(x,y,.06+.012*np.sin(X*7+q)*np.cos(Y*5)+R.normal(size=X.shape)*.004); F,I=quads(nx,ny)
+        P=sim(V,F.tolist(),55,stiff=(12,6,2.2),mass=.5,shrink=-.03,pin=[(i,1.) for i in np.r_[I[6:-6,-1],I[6:-6,-2]]],coll=[(B,Bf)]); put(f'duvet{q}',P,F,V[:,:2])
+        fn=np.zeros_like(P); a,b_,c=P[F[:,0]],P[F[:,1]],P[F[:,2]]; n=np.cross(b_-a,c-a); [np.add.at(fn,F[:,k],n) for k in range(4)]; fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-9
+        nx,ny=50,16; x=np.linspace(-1.30,1.30,nx+1); y=np.linspace(-.33,.33,ny+1)-.52; X,Y=np.meshgrid(x,y,indexing='ij'); V=grid(x,y,.17+.012*np.sin(Y*26+X*1.5)); V[:,1]+=.03*np.sin(V[:,0]*3+q); G,_=quads(nx,ny)
+        T=sim(V,G.tolist(),60,stiff=(10,5,.5),mass=.3,coll=[(P+fn*.022,F.tolist())]); put(f'throw{q}',T,G,V[:,:2]-[0,-.52])
 np.savez_compressed(OUT,**D)

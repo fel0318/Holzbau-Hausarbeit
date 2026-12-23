@@ -32,7 +32,7 @@ def resA():
     with at(s,4.4,3.7,140): k_glam(s,'fab_c')
     with at(s,12.35,9.42): shelf(s,1.9,2.95,.36,3,6)
     with at(s,5.4,9.42): tvwall(s,4.2,3.05)
-    with at(s,2.4,8.4): plant(s,2.3,2)
+    with at(s,2.4,8.4): plant(s,2.3,2,keep=(0.9,9,9,1.0))
     with at(s,9.4,2.3): plant(s,2.0,0)
     with at(s,4.1,7.2,-25): arclamp(s)
     with at(s,8.95,7.1): side(s); tlamp(s.P(0,0,.5)); s.pop()
@@ -40,7 +40,7 @@ def resA():
     # --- comedor
     with at(s,16,5.0): rug(s,4.4,3.2,'rug2')
     dining(s,16,5.0,90,4,3.2,1.15,'fab_c')
-    with at(s,12.9,8.6,0): plant(s,2.0,1)
+    with at(s,12.9,8.6,0): plant(s,2.0,1,keep=(9,9,9,0.8))
     with at(s,18.9,7.9,-90): console(s,1.8); art(s,1.5,1.1,0,1.85)
     # --- cocina
     with at(s,24.92,5.6,-90): cabrun(s,4.6,True,2.9,hob=None,sink=.6)
@@ -92,7 +92,7 @@ def resA():
     with at(s,12.42,17.3,-90): shower(s,2.0,1.6)
     with at(s,12.42,19.6,-90): toilet(s)
     with at(s,12.42,20.6,-90): toilet(s,True)
-    with at(s,10.0,16.4): plant(s,1.6,2)
+    with at(s,10.0,16.4): plant(s,1.6,2,keep=(9,0.5,2.4,9))
     with at(s,9.0,19.2): rug(s,1.5,.9)
     with at(s,10.7,18.9): pouf(s,'linen',.24)
     with at(s,6.09,16.45,90): art(s,.8,1.1,2,1.6)
@@ -120,7 +120,7 @@ def resA():
     # --- bano infantil
     with at(s,27.0,18.9): rug(s,1.4,.9)
     with at(s,28.9,18.7): pouf(s,'linen',.22)
-    with at(s,24.95,20.4): plant(s,1.3,0)
+    with at(s,24.95,20.4): plant(s,1.3,0,keep=(0.25,9,9,1.15))
     with at(s,28.6,17.09,180): vanity(s,1.6,1)
     with at(s,26.1,21.0,0): tub(s,1.7,.78)
     with at(s,24.7,19.4,90): toilet(s)
@@ -182,7 +182,7 @@ def resB():
     with at(s,5.6,3.75,-45): rug(s,4.2,3.0,'rug2',True)
     with at(s,2.5,6.7): plant(s,2.2,1)
     with at(s,2.4,9.12,0,.915): coffee_m(s)
-    with at(s,10.6,2.4): plant(s,2.2,2)
+    with at(s,10.6,2.4): plant(s,2.2,2,keep=(9,0.9,0.3,9))
     with at(s,1.95,9.1,0,.915): None
     # salon
     with at(s,16.2,5.2): rug(s,5.6,4.0)
@@ -218,7 +218,7 @@ def resB():
     with at(s,29.55,15.0,-90): shower(s,2.0,1.7)
     with at(s,29.55,17.2,-90): toilet(s)
     with at(s,29.55,18.1,-90): toilet(s,True)
-    with at(s,25.2,20.9): plant(s,1.9,2)
+    with at(s,25.2,20.9): plant(s,1.9,2,keep=(0.5,9,9,0.65))
     with at(s,27,19.4): rug(s,1.6,.9)
     # hall, galeria
     with at(s,15.5,12.0): rug(s,3,2.2,'rug2'); pouf(s,'fab_b',.45)

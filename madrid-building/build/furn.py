@@ -323,9 +323,9 @@ def bed(b,w=1.9,m='fab_a',head=1.15,wide=0,duvet='#f3efe7',throw='fab_b'):
     for i in range(n): b.cushion(m,-hw/2+hw*(i+.5)/n,L/2+.05,.1+head/2,hw/n,head,.13,n=6,p=8,rx=90,crown=.3)
     b.box('linen',-w/2,-L/2+.03,.33,w,L-.05,.22,r=.07,seg=3,col='#f7f4ee')
     # duvet and throw fell over this bed in a cloth simulation (softs.py)
-    _soft0(); q=int(rng.integers(2)); kx=w/1.92
-    for n_,m_,c_,off,dy in((f'duvet{q}','linen',duvet,.0,.0),('throw0',throw,'#ffffff',.034,-.42)):
-        V=_so[n_+'.V'].astype(float)*[kx,L/2.04,1]; V[:,1]+=dy; F=_so[n_+'.F']; N=smoothn(V,F); V[:,2]+=.575; V[:,2]=np.maximum(V[:,2],.035); U=_so[n_+'.U'].astype(float); A=V+N*(off+.022 if off==0 else off); I=V+N*(off-.012); b.add(m_,A,F,'s',U,c_); b.add(m_,I,F[:,::-1],'s',U,c_)
+    _soft0(); q=int(rng.integers(2)); kx=(w+.1)/2.0
+    for n_,m_,c_,o1,o0 in((f'duvet{q}','linen',duvet,.022,-.004),(f'throw{q}',throw,'#ffffff',.012,.002)):
+        V=_so[n_+'.V'].astype(float)*[kx,1,1]; F=_so[n_+'.F']; N=smoothn(V,F); V[:,2]=np.maximum(V[:,2]+.565,.035); U=_so[n_+'.U'].astype(float); A=V+N*o1; I=V+N*o0; b.add(m_,A,F,'s',U,c_); b.add(m_,I,F[:,::-1],'s',U,c_)
         E=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1); D_=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]; _,fi,ct=np.unique(E,axis=0,return_index=True,return_counts=True); e=D_[fi[ct==1]]; k=len(e); P=np.r_[A[e[:,0]],A[e[:,1]],I[e[:,1]],I[e[:,0]]]; j=np.arange(k); b.add(m_,P,np.stack([j+3*k,j+2*k,j+k,j],1),None,None,c_)
     for sx in(-1,1):
         soft(b,'pillow','linen',sx*w*.245,L/2-.22,.77,w*.47,.55,.24,rx=50,rz=sx*2,col='#f7f4ee'); soft(b,'pillow',m,sx*w*.225,L/2-.43,.765,w*.40,.48,.20,rx=58,rz=sx*5)
@@ -449,7 +449,19 @@ def winewall(b,w=3,h=2.6):
         for k in range(nz):
             if rng.random()<.72: x=-w/2+(i+.5)*.13; z=.1+k*.13+.04+(.0 if k%2==0 else .0); c=['#14210f','#1a0d0c','#22301a'][rng.integers(3)]; b.tube('glossy',[(x,-.12,z),(x,-.23,z),(x,-.27,z),(x,-.34,z)],[.037,.037,.014,.014],6,col=c,cap=False); b.tube('matte',[(x,-.33,z),(x,-.352,z)],.0155,6,col=['#7c1420','#b38a3a','#1b1b1b'][rng.integers(3)])
     b.box('emis',-w/2,-.31,h-.02,w,.02,.012); b.light(0,-.6,h-.4,8,.6)
-def plant(b,h=1.6,kind=0,pot='#d9d2c5'):
+def plant(b,h=1.6,kind=0,pot='#d9d2c5',keep=None):
+    """keep: free distance to the walls west, south, east, north; leaves that would reach through are bent along the wall"""
+    if keep is None: return _plant(b,h,kind,pot)
+    add=b.add; T=b.stack[-1].copy(); I=np.linalg.inv(T)
+    def soft_(d,k): a=.45*k; return np.where(d>a,a+(k-a)*(1-np.exp(-(d-a)/(k-a))),d)
+    def bent(m,V,*a,**q):
+        M=b.stack[-1]; X=np.asarray(V,float); X=X@M[:3,:3].T+M[:3,3]-T[:3,3]
+        for ax in(0,1): X[:,ax]=np.where(X[:,ax]<0,-soft_(-X[:,ax],keep[ax]),soft_(X[:,ax],keep[ax+2]))
+        X=(X+T[:3,3]-M[:3,3])@np.linalg.inv(M[:3,:3]).T; return add(m,X,*a,**q)
+    b.add=bent
+    try: return _plant(b,h,kind,pot)
+    finally: del b.add
+def _plant(b,h=1.6,kind=0,pot='#d9d2c5'):
     """big indoor plants: 0 fiddle fig, 1 olive tree, 2 palm"""
     R=.2; b.lathe('ceramic',0,0,0,[(0,0),(R*.75,0),(R*.95,.08),(R,.3),(R*1.02,.36),(R*.93,.36),(R*.9,.32)],24,pot); b.disc('matte',0,0,.33,R*.9,20,col='#2e2318')
     if kind==0:

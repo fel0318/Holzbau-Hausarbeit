@@ -47,13 +47,13 @@ export const WP=`\nvWp=(modelMatrix*
  vec4(transformed,1.)).xyz;\n`;
 // fabrics and leather: texture projected per pixel from the main direction of the surface, so nothing stretches on arms and seams
 function triMap(s,size){s.uniforms.uTri={value:1/size};const C=THREE.ShaderChunk,f=n=>C[n].replaceAll('vMapUv','tUv').replaceAll('vNormalMapUv','tUv').replaceAll('vRoughnessMapUv','tUv');let q=s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>\nvec3 tn=abs(cross(dFdx(vWp),dFdy(vWp)));vec2 tUv=(tn.y>tn.x&&tn.y>tn.z?vWp.xz:tn.x>tn.z?vWp.zy:vWp.xy)*uTri;`).replace('#include <common>','#include <common>\nuniform float uTri;');for(const n of['map_fragment','roughnessmap_fragment','normal_fragment_begin','normal_fragment_maps'])q=q.replace(`#include <${n}>`,f(n));s.fragmentShader=q}
-function bakedPatch(m,mode,lm,shell){const leaf=/^(m_tree|m_pachleaf|m_pp.leaf|k_leaf|foliage|m_cala|m_anth)$/.test(m.name),big=/^(stone|granite|concrete|deck|epoxy|floor|travertine)/.test(m.name);m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uDay:U.day,uLamp:U.lamp,uTint:U.tint,uNight:U.night,uMinL:U.minL,uBmin:U.bmin,uBmax:U.bmax,uBpos:U.bpos,uBox:U.box,uOcc:U.occ,uC0:U.c0,uC1:U.c1,uCut:U.cut}); if(mode==='lm'){s.uniforms.tD={value:lm.d};s.uniforms.tL={value:lm.l}}
+function bakedPatch(m,mode,lm,shell){const leaf=/^(m_tree|m_pachleaf|m_pp.leaf|k_leaf|foliage|m_cala|m_anth)$/.test(m.name),pool=m.name==='pooltile',big=/^(stone|granite|concrete|deck|epoxy|floor|travertine)/.test(m.name);m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uDay:U.day,uLamp:U.lamp,uTint:U.tint,uNight:U.night,uMinL:U.minL,uBmin:U.bmin,uBmax:U.bmax,uBpos:U.bpos,uBox:U.box,uOcc:U.occ,uC0:U.c0,uC1:U.c1,uCut:U.cut,uTime:U.time}); if(mode==='lm'){s.uniforms.tD={value:lm.d};s.uniforms.tL={value:lm.l}}
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\ncentroid varying vec3 vWp;${mode==='lm'?'attribute vec2 uv1;centroid varying vec2 vLm;':'attribute vec4 _day,_lamp;centroid varying vec3 vD,vL;'}`).replace('#include <project_vertex>','#include <project_vertex>'+WP+(mode==='lm'?'vLm=uv1;':'vD=_day.rgb;vL=_lamp.rgb;'));
-  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\ncentroid varying vec3 vWp;uniform float uDay,uLamp,uNight,uBox,uOcc,uCut,uMinL;uniform vec3 uTint,uBmin,uBmax,uBpos,uC0,uC1;${MAC}${mode==='lm'?'uniform sampler2D tD,tL;centroid varying vec2 vLm;':'centroid varying vec3 vD,vL;'}`)
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\ncentroid varying vec3 vWp;uniform float uDay,uLamp,uNight,uBox,uOcc,uCut,uMinL,uTime;uniform vec3 uTint,uBmin,uBmax,uBpos,uC0,uC1;${MAC}${mode==='lm'?'uniform sampler2D tD,tL;centroid varying vec2 vLm;':'centroid varying vec3 vD,vL;'}`)
    .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uCut>.5&&all(greaterThan(vWp,uC0))&&all(lessThan(vWp,uC1)))discard;').replace('#include <map_fragment>',`#include <map_fragment>\n${big?'diffuseColor.rgb*=.90+.20*mac(vWp);':''}`)
    .replace('#include <envmap_physical_pars_fragment>',envChunk()).replace('#include <lights_fragment_maps>',`
    ${mode==='lm'?'vec3 bd=texture2D(tD,vLm).rgb,bl=texture2D(tL,vLm).rgb;':'vec3 bd=vD,bl=vL;'}
-   bd=bd*bd*bd*2.4;bl=bl*bl*bl*1.2;vec3 bk=max(bd*uDay*uTint+bl*uLamp,vec3(uMinL));${leaf?'bk=max(bk*2.1,vec3(dot(bk,vec3(.8))));':''}
+   bd=bd*bd*bd*2.4;bl=bl*bl*bl*1.2;vec3 bk=max(bd*uDay*uTint+bl*uLamp,vec3(uMinL));${leaf?'bk=max(bk*2.1,vec3(dot(bk,vec3(.8))));':''}${pool?'{vec3 wn=abs(normalize(cross(dFdx(vWp),dFdy(vWp))));vec2 q=(wn.y>.5?vWp.xz:vec2(vWp.x+vWp.z,vWp.y))*2.1;vec2 z=q+vec2(mn(q*.9+uTime*.35),mn(q*.9-uTime*.31+7.))*1.4;float ca=pow(1.-abs(mn(z+uTime*.12)*2.-1.),7.);bk=max(bk,vec3(.085,.150,.155))*(.86+.75*ca);}':''}
    ${shell?'bk+=uNight*vec3(1.,.62,.32)*(.16*exp(-max(vWp.y,0.)/9.)+.028)*(.6-.4*normalize(inverseTransformDirection(normal,viewMatrix)).y);':''}
    irradiance+=bk*PI;
    #if defined(USE_ENVMAP)&&defined(RE_IndirectSpecular)
@@ -62,7 +62,7 @@ function bakedPatch(m,mode,lm,shell){const leaf=/^(m_tree|m_pachleaf|m_pp.leaf|k
    #ifdef USE_CLEARCOAT
    clearcoatRadiance+=getIBLRadiance(geometryViewDir,geometryClearcoatNormal,material.clearcoatRoughness)*so;
    #endif
-   #endif`);if(m.userData.tri)triMap(s,m.userData.tri)};m.customProgramCacheKey=()=>'bk'+mode+(shell?1:0)+big+leaf+(m.userData.tri?'t':'')}
+   #endif`);if(m.userData.tri)triMap(s,m.userData.tri)};m.customProgramCacheKey=()=>'bk'+mode+(shell?1:0)+big+leaf+pool+(m.userData.tri?'t':'')}
 // neutral scans (mean grey .5) take their colour from the material, so the tint is doubled
 const GREY=/^(plaster|linen|velvet|boucle|satin|leather|brick)$/;
 function scan(m,o,name){const s=o.s||1;if(o.x){m.map=tex('x_'+o.x,true,s);m.normalMap=tex('x_'+o.x+'_n',false,s);m.normalScale.setScalar(o.ns??.6);m.roughnessMap=tex('x_'+o.x+'_r',false,s);if(GREY.test(o.x))m.color.multiplyScalar(2)}
@@ -86,7 +86,7 @@ export function special(name){if(sp[name])return sp[name]; let m;
   if(name==='screen2')m=new THREE.MeshBasicMaterial({color:'#8fd3ff'});
   if(name==='tv'||name==='cinema')m=new THREE.MeshBasicMaterial({map:canv(1024,576,(g,w,h)=>{g.fillStyle=lin(g,h,[0,'#22365e'],[.45,'#c96f54'],[.62,'#f3c27a'],[1,'#3a2430']);g.fillRect(0,0,w,h);g.fillStyle='#ffe9b8';g.beginPath();g.arc(w*.66,h*.5,44,0,7);g.fill();skyline(g,w,h,h*.66,'#6d4a5a',77);skyline(g,w,h,h*.78,'#3b2a3c',9);skyline(g,w,h,h*.92,'#171320',1234)}),color:name==='tv'?'#7d7d7d':'#dddddd'});
   if(name==='glassy')m=new THREE.MeshPhysicalMaterial({color:'#eef6f5',roughness:.02,metalness:0,transparent:true,opacity:.2,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false});
-  if(name==='water'||name==='water2'){m=new THREE.MeshPhysicalMaterial({color:'#5fb3bd',roughness:.04,transparent:true,opacity:.5,normalMap:tex('water_n',false,name==='water'?3.4:1.2),depthWrite:false});m.normalScale.setScalar(.16);m.userData.water=1;m.emissive=new THREE.Color('#2fc4d6');m.emissiveIntensity=0;waters.push(m)}
+  if(name==='water'||name==='water2'){m=new THREE.MeshPhysicalMaterial({color:'#5fb3bd',roughness:.04,transparent:true,opacity:.30,normalMap:tex('water_n',false,name==='water'?3.4:1.2),depthWrite:false});m.normalScale.setScalar(.16);m.userData.water=1;m.emissive=new THREE.Color('#2fc4d6');m.emissiveIntensity=0;waters.push(m)}
   if(name==='mirror')m=new THREE.MeshStandardMaterial({color:'#e9ecec',roughness:.02,metalness:1});
   if(name==='carglass')m=new THREE.MeshStandardMaterial({color:'#0b0e11',roughness:.05});
   if(m){m.name=name;if(m.envMap!==undefined&&m.isMeshStandardMaterial){probed.add(m);m.envMap=probeTex}} return sp[name]=m}

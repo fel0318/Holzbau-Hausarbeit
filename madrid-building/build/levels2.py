@@ -15,7 +15,7 @@ def atico():
     with at(s,8.0,5.9,165): k_glam(s,'fab_c')
     with at(s,11.6,7.0,-80): armchair(s)
     with at(s,8.6,11.92): art(s,2.2,1.5,13,1.85)
-    with at(s,5.0,11.0): plant(s,2.4,2)
+    with at(s,5.0,11.0): plant(s,2.4,2,keep=(0.7,9,9,0.9))
     with at(s,12.0,5.2): plant(s,2.0,1)
     with at(s,6.45,11.3): flamp(s)
     dining(s,14.8,6.6,90,3,2.9,1.15,'fab_b')
@@ -42,7 +42,7 @@ def atico():
     with at(s,24.6,12.09,180): shower(s,2.4,1.4)
     with at(s,21.09,13.4,90): toilet(s)
     with at(s,21.09,14.4,90): toilet(s,True)
-    with at(s,29.0,16.3): plant(s,1.7,2)
+    with at(s,29.0,16.3): plant(s,1.7,2,keep=(9,9,0.55,0.6))
     with at(s,26.6,14.6): rug(s,1.0,1.6)
     with at(s,21.09,19.3,90): wardrobe(s,3.8,3.0)
     with at(s,24.3,17.09,180): mirror(s,1.4,2.3,1.25)
@@ -126,7 +126,7 @@ def baja():
     with at(s,17.0,6.0,-80): armchair(s)
     with at(s,17.0,4.2,-100): armchair(s)
     with at(s,15.6,5.0): coffee(s,.5)
-    with at(s,13.2,2.6): plant(s,3.2,2)
+    with at(s,13.2,2.6): plant(s,3.2,2,keep=(0.65,1.1,9,9))
     with at(s,21.2,2.6): plant(s,3.2,1)
     with at(s,13.3,13.6): plant(s,2.6,0)
     with at(s,12.53,7.4,90): art(s,2.2,1.6,6,2.2)
@@ -195,7 +195,7 @@ def club():
         with at(s,x,8.5,90 if False else 90): None
     for x in(7.4,9.5,11.6):
         with at(s,x,8.72,-90): lounger(s)
-    with at(s,12.7,2.2): plant(s,2.4,2)
+    with at(s,12.7,2.2): plant(s,2.4,2,keep=(9,0.7,0.6,9))
     with at(s,2.2,9.0): plant(s,2.2,0)
     # gym
     for i in range(4):
@@ -221,7 +221,7 @@ def club():
     s.box('oakp',7.9,9.6,.4,.6,2.6,.05); s.box('oakp',8.5,11.6,.4,3.9,.6,.05); s.box('oakp',8.5,12.18,0,3.9,.05,2.4) ; [s.box('oakp',8.5+i*.13,12.12,.06,.1,.05,2.3) for i in range(30)]; pane(s,7.9,12.2,.6,2.4); pane(s.P(7.88,9.6,0,90),0,0,2.6,2.4); s.pop(); s.box(BLK,11.7,9.7,.06,.5,.5,.7); s.light(10,10.8,2.2,12,.3,(1,.6,.3))
     s.cyl('stone2',4.4,12.2,0,1.2,.5,40,bev=.02); s.light(4.4,12.2,2.8,14,.4)
     for y in(10.6,13.6):
-        with at(s,1.75,y): plant(s,1.7,2)
+        with at(s,1.75,y): plant(s,1.7,2,keep=(.25,.95,9,1.6))
     # cine
     with at(s,1.95,18.5,90): s.quad('cinema',(-2.6,-.06,.8),(2.6,-.06,.8),(2.6,-.06,3.1),(-2.6,-.06,3.1)); s.box(BLK,-2.7,-.05,.75,5.4,.04,2.4); s.light(0,-1,1.8,22,1.2,(.55,.68,1))
     for i,x in enumerate((6.0,8.2,10.4)):

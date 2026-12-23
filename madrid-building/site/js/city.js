@@ -9,6 +9,7 @@ const mtx=(x,y,z,r,s,o=_m)=>o.compose(_p.set(x,z,-y),_q.setFromEuler(_e.set(0,r,
 export function flat(mesh){const g=mesh.geometry.clone(),p=g.attributes.position,o=new Float32Array(p.count*3),v=new THREE.Vector3();mesh.updateMatrix();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrix);v.toArray(o,i*3)}g.setAttribute('position',new THREE.BufferAttribute(o,3));g.boundingSphere=null;g.computeBoundingSphere();return g}
 const TINT={fwall:1,leaves:1,petal:1,carpaint:1};
 const rnd=(s=>()=>((s=(s*16807)%2147483647)-1)/2147483646)(20240517);
+const LIGHT=matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900;   // phones get the light trees only
 export class City{
  constructor(gltf,inst,people){this.group=new THREE.Group();this.static=new THREE.Group();this.live=new THREE.Group();this.group.add(this.static,this.live);this.mod={};this.run=true;
   for(const m of [...gltf.scene.children]){const [g,mat]=m.userData.name?m.userData.name.split('|'):m.name.split('|');const col=!!m.geometry.attributes.color;
@@ -17,7 +18,7 @@ export class City{
   this.lawns=inst._grass||[];delete inst._grass;
   for(const [k,L] of Object.entries(inst)){const src=this.mod[k[0]==='P'?'C'+k.slice(1):k];if(!src)continue; const far=/^[FGT]\d/.test(k);
    // split by distance so far blocks can be frustum-culled in quadrants
-   const cells={};for(const i of L){const c=k[0]==='P'?(Math.hypot(i[0],i[1])<110?'n':'f'):(i[0]>0?'e':'w')+(i[1]>0?'n':'s')+(far?0:Math.hypot(i[0]-30,i[1]-30)<150?'n':'f');(cells[c]??=[]).push(i)}
+   const cells={};for(const i of L){const c=k[0]==='P'?(Math.hypot(i[0],i[1])<110?'n':'f'):(i[0]>0?'e':'w')+(i[1]>0?'n':'s')+(far?0:Math.hypot(i[0]-14,i[1]-10)<(LIGHT?0:78)?'n':'f');(cells[c]??=[]).push(i)}
    for(const [ck,li] of Object.entries(cells)){const parts=k[0]==='P'&&ck==='f'?this.mod['LC'+k.slice(1)]:ck.endsWith('f')&&this.mod[k+'f']||src;const im=new THREE.InstancedBufferAttribute(new Float32Array(li.length*16),16),cc=new THREE.InstancedBufferAttribute(new Float32Array(li.length*3),3),c=new THREE.Color();
     li.forEach((i,n)=>{mtx(i[0],i[1],i[2],i[3]*Math.PI/180,i[4]);if(far)_m.compose(_p,_q,_s.set(i[4],1,1));_m.toArray(im.array,n*16);c.set(i[5]||'#ffffff');c.toArray(cc.array,n*3)});
     for(const [mat,geo,col] of parts){const o=new THREE.InstancedMesh(geo,cityMat(mat,col),0);o.count=li.length;o.instanceMatrix=im;if(TINT[mat]&&li[0][5])o.instanceColor=cc;o.receiveShadow=!/leaves|glass/.test(mat);o.castShadow=!/lampglass|fglass|headl|taill|plate/.test(mat)&&!(far&&/iron$|fframe/.test(mat));o.name=k+'|'+mat;o.computeBoundingSphere();this.static.add(o)}}}
