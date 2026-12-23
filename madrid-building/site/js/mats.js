@@ -53,7 +53,7 @@ function bakedPatch(m,mode,lm,shell){const leaf=/^(m_tree|m_pachleaf|m_pp.leaf|k
    .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uCut>.5&&all(greaterThan(vWp,uC0))&&all(lessThan(vWp,uC1)))discard;').replace('#include <map_fragment>',`#include <map_fragment>\n${big?'diffuseColor.rgb*=.90+.20*mac(vWp);':''}`)
    .replace('#include <envmap_physical_pars_fragment>',envChunk()).replace('#include <lights_fragment_maps>',`
    ${mode==='lm'?'vec3 bd=texture2D(tD,vLm).rgb,bl=texture2D(tL,vLm).rgb;':'vec3 bd=vD,bl=vL;'}
-   bd=bd*bd*bd*2.4;bl=bl*bl*bl*1.2;vec3 bk=max(bd*uDay*uTint+bl*uLamp,vec3(uMinL));${leaf?'bk=max(bk*2.1,vec3(dot(bk,vec3(.8))));':''}${pool?'{vec3 wn=abs(normalize(cross(dFdx(vWp),dFdy(vWp))));vec2 q=(wn.y>.5?vWp.xz:vec2(vWp.x+vWp.z,vWp.y))*2.1;vec2 z=q+vec2(mn(q*.9+uTime*.35),mn(q*.9-uTime*.31+7.))*1.4;float ca=pow(1.-abs(mn(z+uTime*.12)*2.-1.),7.);bk=max(bk,vec3(.085,.150,.155))*(.86+.75*ca);}':''}
+   bd=bd*bd*bd*2.4;bl=bl*bl*bl*1.2;vec3 bk=max(bd*uDay*uTint+bl*uLamp,vec3(uMinL));${leaf?'bk=max(bk*2.1,vec3(dot(bk,vec3(.8))));':''}${pool?'{vec3 wn=abs(cross(dFdx(vWp),dFdy(vWp)));vec2 q=(wn.y>max(wn.x,wn.z)?vWp.xz:vec2(vWp.x+vWp.z,vWp.y))*2.1;vec2 z=q+vec2(mn(q*.9+uTime*.35),mn(q*.9-uTime*.31+7.))*1.4;float ca=pow(1.-abs(mn(z+uTime*.12)*2.-1.),7.);bk=max(bk,vec3(.085,.150,.155))*(.86+.75*ca);}':''}
    ${shell?'bk+=uNight*vec3(1.,.62,.32)*(.16*exp(-max(vWp.y,0.)/9.)+.028)*(.6-.4*normalize(inverseTransformDirection(normal,viewMatrix)).y);':''}
    irradiance+=bk*PI;
    #if defined(USE_ENVMAP)&&defined(RE_IndirectSpecular)

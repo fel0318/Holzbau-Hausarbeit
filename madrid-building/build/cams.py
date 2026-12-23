@@ -29,7 +29,8 @@ for k,f in L2.ALL.items():
             hit=np.zeros(len(X),bool)   # first thing in the way counts, the nearer the worse; thin doors are not missed
             for t in np.arange(.2,2.8,.1): h_=(at_(eye,X+t*np.cos(a0+da),Y+t*np.sin(a0+da))<.07)&~hit; hit|=h_; c+=h_*(1.6/t)*(1.0-.6*abs(da))
         c+=np.maximum(0,2.2-np.hypot(X-lx,Y-ly))*2; i=c.argmin(); n=[round(float(X[i]),2),round(float(Y[i]),2),cz]
-        if math.hypot(n[0]-cx,n[1]-cy)>.4: out.append((r['id'],[cx,cy],n[:2],round(float(at_(eye,np.array([cx]),np.array([cy]))[0]),2)))
+        if math.hypot(n[0]-cx,n[1]-cy)>.4 or at_(low,np.array([cx]),np.array([cy]))[0]<.29:   # also when the start is too tight to walk from
+             out.append((r['id'],[cx,cy],n[:2],round(float(at_(eye,np.array([cx]),np.array([cy]))[0]),2)))
         else: n=[cx,cy,cz]
         r['cam']=n
     J['rooms']=s.rooms; J['doors']=s.doors; json.dump(J,open(p,'w'),separators=(',',':'),ensure_ascii=False); print(k,out)

@@ -17,7 +17,7 @@ const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62,wall:null};const tech=new Tech(R,$('#forces'));
 // ------------------------------------------------------------------ loading
-const FILES={city:7.25,p0:3.78,p1:2.58,ra:4.97,rb:4.18,p7:4.69,p8:3.06};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.5e6;
+const FILES={city:7.25,p0:4.03,p1:2.87,ra:5.67,rb:4.83,p7:5.23,p8:3.36};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.5e6;
 const prog=()=>{if(!$('#bar'))return;const p=Math.min(99,Math.round(got/total*100));$('#bar').style.transform=`scaleX(${p/100})`;$('#pct').textContent=p+' %'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;got+=value.length;prog()}const o=new Uint8Array(n);n=0;for(const x of c){o.set(x,n);n+=x.length}return o.buffer}
 const json=async u=>JSON.parse(new TextDecoder().decode(await bytes(u)));
@@ -29,9 +29,9 @@ const BIG=/^(curtain|emis|cab|counter|wood|fab_sofa|fab_a|foliage|bronze|stone2|
 const SHC=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide});
 function buildStorey(st,gl,js,lm){const g=new THREE.Group();g.position.set(BX,st.z,-BY);const L={st,js,g,shell:[],base:[],detail:[],ceil:[],mats:new Set()};
  for(const m of [...gl.scene.children]){const [layer,mat,kind]=(m.userData.name||m.name).split('|');let M=mat==='glass'?glass:special(mat);const col=!!m.geometry.attributes.color;if(!M)M=bakedMat(mat,{pal:st.pal,lm:kind==='lm'?lm:null,lmKey:st.k,col,shell:layer==='shell'});
-  const o=new THREE.Mesh(m.geometry,M);o.position.copy(m.position);o.scale.copy(m.scale);o.quaternion.copy(m.quaternion);o.name=layer+'|'+mat;o.updateMatrix();o.matrixAutoUpdate=false;o.castShadow=!NOCAST.test(mat);o.receiveShadow=mat!=='glass';if(mat==='glass')o.renderOrder=5;if(mat==='curtain')o.renderOrder=4;if(/water/.test(mat))o.renderOrder=3;
+  const o=new THREE.Mesh(m.geometry,M);o.position.copy(m.position);o.scale.copy(m.scale);o.quaternion.copy(m.quaternion);o.name=layer+'|'+mat;o.updateMatrix();o.matrixAutoUpdate=false;o.castShadow=!NOCAST.test(mat);if(layer==='shell'&&/^(wall|tile|stone)/.test(mat))M.shadowSide=THREE.DoubleSide;o.receiveShadow=mat!=='glass';if(mat==='glass')o.renderOrder=5;if(mat==='curtain')o.renderOrder=4;if(/water/.test(mat))o.renderOrder=3;
   g.add(o);(layer==='shell'?L.shell:layer==='ceil'?L.ceil:kind==='lm'||BIG.test(mat)?L.base:L.detail).push(o);
-  if(layer==='ceil'&&kind==='lm'){const c=new THREE.Mesh(m.geometry,SHC);c.matrix.copy(o.matrix);c.matrix.elements[13]+=.12;c.matrixAutoUpdate=false;c.castShadow=true;g.add(c);L.ceil.push(c)}}   // thicker ceiling for the sun shadow only
+  if(layer==='ceil'&&kind==='lm')for(const[x,y]of[[0,.12],[.05,.17]]){const c=new THREE.Mesh(m.geometry,SHC);c.matrix.copy(o.matrix);c.matrix.elements[12]+=x;c.matrix.elements[13]+=y;c.matrix.elements[14]+=x*.7;c.matrixAutoUpdate=false;c.castShadow=true;g.add(c);L.ceil.push(c)}}   // thicker ceiling for the sun shadow only; the second copy is moved a little so the seams of the two never line up
  bld.add(g);L.y=0;return L}
 function show(L,a,b,c,d){for(const o of L.shell)o.visible=a;for(const o of L.base)o.visible=b;for(const o of L.detail)o.visible=c;for(const o of L.ceil)o.visible=d;L.g.visible=a||b||c||d}
 // ------------------------------------------------------------------ walkable grid (10 cm) from the real geometry
