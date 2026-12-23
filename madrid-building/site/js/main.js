@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {U,setProbe,setAniso,bakedMat,special,glass,waters,lampMats,emi,texReady} from './mats.js';
+import {U,cityMat,setProbe,setAniso,bakedMat,special,glass,waters,lampMats,emi,texReady} from './mats.js';
 import {Sky,TIMES} from './sky.js'; import {City} from './city.js'; import {Post} from './post.js'; import {STOREYS,BX,BY,TOP} from './data.js';
 import {Tech,WALLS} from './tech.js'; import {Sheet} from './sheet.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),V3=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
@@ -17,7 +17,7 @@ const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62,wall:null};const tech=new Tech(R,$('#forces'));
 // ------------------------------------------------------------------ loading
-const FILES={city:7.25,p0:4.03,p1:2.87,ra:5.67,rb:4.83,p7:5.23,p8:3.36};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.5e6;
+const FILES={city:16.26,p0:4.03,p1:2.87,ra:5.67,rb:4.83,p7:5.23,p8:3.36};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.5e6;
 const prog=()=>{if(!$('#bar'))return;const p=Math.min(99,Math.round(got/total*100));$('#bar').style.transform=`scaleX(${p/100})`;$('#pct').textContent=p+' %'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;got+=value.length;prog()}const o=new Uint8Array(n);n=0;for(const x of c){o.set(x,n);n+=x.length}return o.buffer}
 const json=async u=>JSON.parse(new TextDecoder().decode(await bytes(u)));
@@ -66,8 +66,8 @@ function shadow(c,half,cfg){shCfg=[c,half,cfg];const d=V3(...TIMES[time].sun).no
 const tiny=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),away=new THREE.PerspectiveCamera(1,1,.1,1);away.position.set(0,5000,0);away.lookAt(0,9000,1);away.updateMatrixWorld();
 const facRT=new THREE.WebGLCubeRenderTarget(small?512:1024,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),facCam=new THREE.CubeCamera(.5,8000,facRT);
 const CS=small?256:512,roomRT=new THREE.WebGLCubeRenderTarget(CS,{type:THREE.HalfFloatType,generateMipmaps:false}),roomCam=new THREE.CubeCamera(.05,8000,roomRT);U.env.value=facRT.texture;U.inner.value=roomRT.texture;let roomPM=null,skyTex;
-function setTime(t,first){time=t;const T=TIMES[t];skyTex=sky.paint(t);scene.environment=skyTex;scene.environmentIntensity=T.ei;sun.intensity=T.si;sun.color.set(T.sc);U.sun.value.set(...T.sun).normalize();U.sunL.value.set(T.sc).multiplyScalar(T.si/Math.PI);post.aoK=T.ao;U.sunCol.value.set(T.sc).multiplyScalar(t==='night'?.02:t==='dusk'?2.4:1.6);U.day.value=T.uDay;U.tint.value.set(T.tint);U.lamp.value=T.lamp;U.night.value=T.night;for(const w of waters)w.emissiveIntensity=T.night*.1;U.gin.value=T.glass;scene.fog.color.setRGB(...sky.fog);
- for(const[m,a,b]of emi)m.emissiveIntensity=lerp(a,b,T.night);for(const m of lampMats)m.color.set('#ffdcae').multiplyScalar(lerp(1.5,3.2,T.night));city.poolMat.opacity=T.night>.3?T.night*.34:0;city.beamMat.opacity=T.night>.3?T.night*.2:0;city.shMat.opacity=t==='day'?.62:t==='dusk'?.4:.5;
+function setTime(t,first){time=t;const T=TIMES[t];skyTex=sky.paint(t);scene.environment=skyTex;scene.environmentIntensity=T.ei;sun.intensity=T.si;sun.color.set(T.sc);U.sun.value.set(...T.sun).normalize();U.sunL.value.set(T.sc).multiplyScalar(T.si/Math.PI);post.aoK=T.ao;U.sunCol.value.set(T.sc).multiplyScalar(t==='night'?.02:t==='dusk'?2.4:1.6);U.day.value=T.uDay;U.tint.value.set(T.tint);U.lamp.value=T.lamp;U.night.value=T.night;for(const w of waters)w.emissiveIntensity=T.night*.1;U.gin.value=T.glass;scene.fog.color.setRGB(...sky.fog);cityMat('sierra').color.setRGB(...sky.fog.map((v,i)=>v*[.80,.86,.94][i]));
+ for(const[m,a,b]of emi)m.emissiveIntensity=lerp(a,b,T.night);for(const m of lampMats)m.color.set('#ffdcae').multiplyScalar(lerp(1.5,3.2,T.night));city.poolMat.opacity=T.night>.3?T.night*.34:0;city.beamMat.opacity=T.night>.3?T.night*.2:0;city.shMat.opacity=t==='day'?.86:t==='dusk'?.62:.6;
  if(S.mode==='room')shadowRoom();else if(S.mode==='plan'||S.mode==='tech'&&S.i>=0)shadowPlan();else shadowExt();
  const v=bld.visible,lv=city.live.visible;bld.visible=false;city.live.visible=false;facCam.position.set(17,15,-18);facCam.update(R,scene);bld.visible=v;city.live.visible=lv;
  if(S.mode==='room')probe(S.room);else setProbe(skyTex,.8);

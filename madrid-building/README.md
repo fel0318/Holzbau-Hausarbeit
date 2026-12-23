@@ -12,7 +12,9 @@ Before the steps below, fetch the photographed sources from Poly Haven (CC0): `s
 2. `people.py <city>` bakes the walking pedestrians.
 3. `softs.py softs.npz` runs a cloth simulation for pillows, cushions, duvets and throws (`$SOFTS`, read by `furn.py`).
 4. `gate_scans.py` reduces three Poly Haven scans (lion_head, gothic_statue, kite_shield) for the ornaments of the Puerta de Alcalá (`$GATE`; it expects one folder per model with its 1k glTF). `gate.py shade <city>/gate_lit.npz` builds the gate and bakes its sky light. `gate.py <dir> <view…>` renders a preview.
-5. `city.py <city>` writes the city (`strips 0..3 <tex>` renders the distant façades). It reads `$MODELS`, `$GATE` and `<city>/gate_lit.npz` (or `$GATE_LIT`).
+5. The real neighbourhood comes from Overture Maps (release 2026-12-16.0, which contains OpenStreetMap data, ODbL). Needs `pyarrow`, `shapely`, `pyproj`. In an empty folder run `fetch.py buildings building -3.752,40.374,-3.625,40.486`, then `buildings building_part`, `base land_use`, `base water` with the same box and `transportation segment -3.706,40.408,-3.668,40.433`. `realcity.py <folder> real.pkl` turns that into blocks, heights, streets, parks, trees and parking spaces around the plaza (`$REAL`). The map is bent by a few degrees so that its streets meet the straight axes of the scene; beyond 3.3 km distances are compressed.
+   `city.py <city> strips 0..5 <tex>` renders the six façade styles as textures for the houses further away, `patio.py <tex>` makes the courtyard walls from them.
+   `city.py <city>` writes the city. It reads `$REAL`, `$MODELS`, `$GATE` and `<city>/gate_lit.npz` (or `$GATE_LIT`). The cars come from `carbody.py`: five bodies, three levels of detail each.
 6. `bake.py <s1|p0|p1|ra|rb|p7|p8> <out> <quality>` builds one floor and bakes its light with Cycles. 0.26 to 0.4 was used for the published version.
 7. `node compress.mjs in.glb out.glb` for each GLB.
 8. `cams.py <assets> [floor…]` picks the starting viewpoint in every room.
@@ -21,7 +23,7 @@ The page expects the results in `site/assets/` (`*.glb`, `*.json`, `*_d.webp`, `
 
 `build/assets/` (or `$ASSETS`) must hold the third-party source models: the Khronos glTF Sample Assets named in the help panel and the MakeHuman base mesh with its targets and skeleton. They are not in the repository.
 
-Third-party models used by the generators are credited in the page's help panel.
+Third-party models and the map data used by the generators are credited in the page's help panel.
 
 ## Technical view
 
