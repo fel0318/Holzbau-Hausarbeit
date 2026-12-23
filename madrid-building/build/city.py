@@ -538,7 +538,7 @@ if __name__=='__main__':
                 q['uv']=None if q['mat']=='rooftile' else q['uv']/32
             pr.append(q)
     for n,bk in MOD.items():
-        for q in bucket_prims(bk): q['name']=f"{n}|{q['mat']}"; pr.append(q)
+        for q in bucket_prims(bk): q['name']=f"{n}|{q['mat']}"; q['uv']=None if n[-4:]=='Cbus' and q['mat']=='carglass' else q['uv']; pr.append(q)      # glass without uv is the bus saloon
     write_glb(f'{OUT}/city.glb',pr); INST['_grass']=[[[round(float(a),2),round(float(c_),2)] for a,c_ in q] for q in GRASS+[[p_ for p_ in arc(0,0,ISL-3.0,0,360,49)[:-1]]]]; INST['_walk']=RC['walkers'][1:]; json.dump(INST,open(f'{OUT}/city.json','w'),separators=(',',':'))
     tr={n:sum(len(a[4]) for v in b.p.values() for a in v) for n,b in MOD.items()}; print({k:(len(INST.get(k,[])),v) for k,v in tr.items() if INST.get(k) or 'C' in k})
     for n,b in [*SB.items(),('ground',G),('lm',LM)]: print(n,{m:sum(len(a[4]) for a in v) for (m,_),v in b.p.items()})
