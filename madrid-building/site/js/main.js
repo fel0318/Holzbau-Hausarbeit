@@ -17,7 +17,7 @@ const sun=new THREE.DirectionalLight('#fff',5);sun.castShadow=true;const SM=Math
 const bld=new THREE.Group();scene.add(bld,sky.dome);const LV=[];let city,time='day';
 const S={mode:'ext',i:-1,room:null,exp:.62,wall:null};const tech=new Tech(R,$('#forces'));
 // ------------------------------------------------------------------ loading
-const FILES={city:3.9,p0:3.78,p1:2.58,ra:4.97,rb:4.18,p7:4.69,p8:3.06};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+2.2e6;
+const FILES={city:7.25,p0:3.78,p1:2.58,ra:4.97,rb:4.18,p7:4.69,p8:3.06};let got=0;const total=Object.values(FILES).reduce((a,b)=>a+b,0)*1e6+4.5e6;
 const prog=()=>{if(!$('#bar'))return;const p=Math.min(99,Math.round(got/total*100));$('#bar').style.transform=`scaleX(${p/100})`;$('#pct').textContent=p+' %'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;got+=value.length;prog()}const o=new Uint8Array(n);n=0;for(const x of c){o.set(x,n);n+=x.length}return o.buffer}
 const json=async u=>JSON.parse(new TextDecoder().decode(await bytes(u)));
@@ -90,7 +90,7 @@ let mirrors=[];
 // eyes adapt: log-average brightness around the viewer, so rooms without windows are not left dark
 const adBuf=new Uint16Array(CS*CS*4);
 function adapt(){let sum=0,n=0,cr=0,cg=0,cb=0;const h=THREE.DataUtils.fromHalfFloat;try{for(let f=0;f<6;f++){R.readRenderTargetPixels(roomRT,0,0,CS,CS,adBuf,f);for(let y=CS/32;y<CS;y+=CS/32)for(let x=CS/32;x<CS;x+=CS/32){const i=(y*CS+x)*4,k=1/(1+4*h(adBuf[i+1]));cr+=h(adBuf[i])*k;cg+=h(adBuf[i+1])*k;cb+=h(adBuf[i+2])*k;sum+=Math.log2(Math.min(1,.0005+.2126*h(adBuf[i])+.7152*h(adBuf[i+1])+.0722*h(adBuf[i+2])));n++}}}catch(e){return 1}
- S.avg=2**(sum/n)*TIMES[time].expIn;const wk=time==='day'?.62:.42,l=cr*.3+cg*.6+cb*.1;S.wb=[cr,cg,cb].map(c=>clamp((l/(c+1e-6))**wk,.7,1.6));return clamp(Math.sqrt(.30/S.avg),1,time==='night'?2:2.2)}
+ S.avg=2**(sum/n)*TIMES[time].expIn;const wk=time==='day'?.46:.38,l=cr*.3+cg*.6+cb*.1;S.wb=[cr,cg,cb].map(c=>clamp((l/(c+1e-6))**wk,.7,1.6));return clamp(Math.sqrt(.30/S.avg),1,time==='night'?2:2.2)}
 function probe(r){const L=LV[S.i],[a,b]=box(r,L);U.bmin.value.copy(a);U.bmax.value.copy(b);const open=outdoors(r);U.box.value=0;const d=S.descend;S.descend=false;view();mirrors.forEach(m=>m.visible=false);const ins=glass.uniforms.uInside.value;const c=V3(BX+r.cam[0],L.st.z+1.5,-BY-r.cam[1]).lerp(a.clone().add(b).multiplyScalar(.5).setY(L.st.z+1.5),.6);roomCam.position.copy(c);setProbe(skyTex,.6);U.inner.value=facRT.texture;roomCam.update(R,scene);S.adapt=open?1:adapt();const n=sky.pm.fromCubemap(roomRT.texture);setProbe(n.texture,1);roomPM?.dispose();roomPM=n;U.inner.value=roomRT.texture;U.bpos.value.copy(c);U.box.value=open?0:1;U.occ.value=.55;S.descend=d;view()}
 function setMirrors(r){mirrors.forEach(m=>{scene.remove(m);m.dispose();m.geometry.dispose()});mirrors=[];if(!r)return;const L=LV[S.i],[x0,y0,x1,y1]=r.rect;const c=(L.js.mirrors||[]).filter(m=>m[0]>x0-.3&&m[0]<x1+.3&&m[1]>y0-.3&&m[1]<y1+.3).sort((a,b)=>b[5]*b[6]-a[5]*a[6]).slice(0,2);
  for(const m of c){const q=new Reflector(new THREE.PlaneGeometry(m[5]*.985,m[6]*.985),{textureWidth:1024,textureHeight:Math.min(1024,Math.round(1024*m[6]/m[5])),clipBias:.002,multisample:4,color:0x7a7c7c});q.position.set(BX+m[0]+m[3]*.012,L.st.z+m[2],-BY-m[1]-m[4]*.012);q.lookAt(q.position.clone().add(V3(m[3],0,-m[4])));scene.add(q);mirrors.push(q)}}

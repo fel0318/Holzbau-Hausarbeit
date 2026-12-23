@@ -48,7 +48,7 @@ for (m,lm),(V,N,uv,c,F,l) in s.merged().items():
     if lm: prims.append(dict(mat=mat_,layer=layer,V=V,N=N,uv=uv,col=c,F=F,lm=lmuv(l)))
     else:
         if mat_ not in SKIP and mat_ not in('pooltile','curtain'): N,F,nf=fixflip(V,N,F); print(K,mat_,'turned',nf) if nf[0] or nf[1] else None
-        if mat_ not in SKIP: V,N,uv,c,F=tess(V,N,uv,c,F,.7 if layer!='shell' else .9)
+        if mat_ not in SKIP: V,N,uv,c,F=tess(V,N,uv,c,F,.9 if layer=='shell' else .34 if mat_.startswith(('fab','linen','leather','rug','cloth')) else .5,.03 if layer=='shell' else .012)
         prims.append(dict(mat=mat_,layer=layer,V=V,N=N,uv=uv,col=c,F=F,lm=None))
 # ---- blender scene
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.max_bounces=6; sc.cycles.diffuse_bounces=6; sc.cycles.use_light_tree=True; sc.cycles.sample_clamp_indirect=4; sc.cycles.caustics_reflective=False; sc.cycles.caustics_refractive=False

@@ -10,10 +10,12 @@ Before the steps below, fetch the photographed sources from Poly Haven (CC0): `s
 
 1. `textures.py <tex> a|b|c|d|e` paints the tiling textures.
 2. `people.py <city>` bakes the walking pedestrians.
-3. `city.py <city>` writes the city (`strips 0..3 <tex>` renders the distant façades).
-4. `bake.py <s1|p0|p1|ra|rb|p7|p8> <out> <quality>` builds one floor and bakes its light with Cycles. 0.18 was used for the published version.
-5. `node compress.mjs in.glb out.glb` for each GLB.
-6. `cams.py <assets> [floor…]` picks the starting viewpoint in every room.
+3. `softs.py softs.npz` runs a cloth simulation for pillows, cushions, duvets and throws (`$SOFTS`, read by `furn.py`).
+4. `gate_scans.py` reduces three Poly Haven scans (lion_head, gothic_statue, kite_shield) for the ornaments of the Puerta de Alcalá (`$GATE`; it expects one folder per model with its 1k glTF). `gate.py shade <city>/gate_lit.npz` builds the gate and bakes its sky light. `gate.py <dir> <view…>` renders a preview.
+5. `city.py <city>` writes the city (`strips 0..3 <tex>` renders the distant façades). It reads `$MODELS`, `$GATE` and `<city>/gate_lit.npz` (or `$GATE_LIT`).
+6. `bake.py <s1|p0|p1|ra|rb|p7|p8> <out> <quality>` builds one floor and bakes its light with Cycles. 0.26 to 0.4 was used for the published version.
+7. `node compress.mjs in.glb out.glb` for each GLB.
+8. `cams.py <assets> [floor…]` picks the starting viewpoint in every room.
 
 The page expects the results in `site/assets/` (`*.glb`, `*.json`, `*_d.webp`, `*_l.webp`) and `site/assets/tex/`. They are generated, so they are not in the repository.
 
@@ -24,3 +26,9 @@ Third-party models used by the generators are credited in the page's help panel.
 ## Technical view
 
 `site/js/frame.js` is a 2D frame solver (direct stiffness method), `site/js/walls.js` holds the four wall models with their loads, `site/js/checks.js` derives everything that is shown as a number (load take-down, Eurocode 3 checks per beam, bolted joints, base plates, sway, uplift, steel weight and hand calculations), `site/js/tech.js` draws the steel and the forces, and `site/js/sheet.js` is the side panel with the four tabs, the beam sheets and the guided explanation. `node test/frame.test.mjs [truss|core|cant|earth]` checks the solver against closed-form solutions and the equilibrium of every wall, and prints the member forces. It also compares the hand calculations with the solver and checks that a removed or changed beam still leaves the wall in balance.
+
+## Traffic and people
+
+`site/js/traffic.js` holds the vehicles without any drawing: lanes, following distance, giving way at the roundabout, traffic lights with a clearance phase. `site/js/city.js` draws them, the pedestrians and the grass around the visitor. `node test/traffic.test.mjs` drives three random days of 20 minutes each and fails when cars overlap, stand for too long or the city slows down.
+
+`test/gate_closed.py` looks at the gate from thousands of directions and fails when a ray meets the back of a face, which is how an open spot shows.

@@ -11,8 +11,9 @@ W=3.1
 def window(b,w,h,z,st,door=True,shut=False):
     x0=(W-w)/2; d=.22
     # wall with hole
-    for a in((0,0,x0,3.4),(x0+w,0,x0,3.4),(x0,0,w,z),(x0,z+h,w,3.4-z-h)):
-        if a[3]>.001 and a[2]>.001: b.add('fwall',[(a[0],0,a[1]),(a[0]+a[2],0,a[1]),(a[0]+a[2],0,a[1]+a[3]),(a[0],0,a[1]+a[3])],[[0,1,2,3]])
+    o=.012; 
+    for a in((-o,-o,x0+o,3.4+2*o),(x0+w,-o,x0+o,3.4+2*o),(x0,-o,w,z+o),(x0,z+h,w,3.4-z-h+o)):   # a hair of overlap, or light shows between the storeys
+        if a[3]>.03 and a[2]>.03: b.add('fwall',[(a[0],0,a[1]),(a[0]+a[2],0,a[1]),(a[0]+a[2],0,a[1]+a[3]),(a[0],0,a[1]+a[3])],[[0,1,2,3]])
     b.add('fwall',[(x0,0,z),(x0,d,z),(x0,d,z+h),(x0,0,z+h)],[[0,1,2,3]]); b.add('fwall',[(x0+w,0,z),(x0+w,0,z+h),(x0+w,d,z+h),(x0+w,d,z)],[[0,1,2,3]]); b.add('fwall',[(x0,0,z+h),(x0,d,z+h),(x0+w,d,z+h),(x0+w,0,z+h)],[[0,1,2,3]]); b.add('fstone',[(x0,0,z),(x0+w,0,z),(x0+w,d,z),(x0,d,z)],[[0,1,2,3]])
     b.quad('fglass',(x0,d,z),(x0+w,d,z),(x0+w,d,z+h),(x0,d,z+h)); fc={0:'#e9e4d8',1:'#f2efe8',2:'#3a3d40',3:'#dcd8ce'}[st]; e=.06
     for q in((x0,z,e,h),(x0+w-e,z,e,h),(x0,z+h-e,w,e),(x0,z,w,e),(x0+w/2-e/2,z,e,h),(x0,z+h*.74,w,e*.8)): b.add('fframe',[(q[0],d-.03,q[1]),(q[0]+q[2],d-.03,q[1]),(q[0]+q[2],d-.03,q[1]+q[3]),(q[0],d-.03,q[1]+q[3])],[[0,1,2,3]],col=fc)
@@ -61,7 +62,7 @@ for st in range(4):
     b=mod(f'T{st}'); b.add('fwall',[(0,0,0),(W,0,0),(W,0,.7),(0,0,.7)],[[0,1,2,3]]); b.box('fstone',0,-.35,.35,W,.36,.16); b.box('fstone',0,-.6,.51,W,.62,.14)
     for k in range(5): b.box('fstone',.12+k*W/5,-.5,.2,.2,.5,.3)
 # ------------------------------------------------------------------ block generator
-STY=[('#e2cfa6','#d9b98c','#e8dcc0','#cfa98a','#e6d3b8'),('#a5583f','#b0694a','#9a5441','#b87a58'),('#cfc6b4','#c1b49c','#d8d0c2','#b7a892'),('#eae5da','#dcd6cc','#e8dfcf','#d3cdc4')]
+STY=[('#e2cfa6','#d9b98c','#e8dcc0','#cfa98a','#e6d3b8'),('#b5735b','#bb7e62','#a76a56','#be8a6c'),('#b98068','#c08c74','#a87058','#d2c2a4'),('#eae5da','#dcd6cc','#e8dfcf','#d3cdc4')]
 static=Bucket()
 def facade_near(p0,p1,fl,st,col):
     p0,p1=np.array(p0),np.array(p1); L=np.linalg.norm(p1-p0); n=max(1,round(L/W)); sc=L/(n*W); d=(p1-p0)/L; r=math.degrees(math.atan2(d[1],d[0])); dv=R.integers(1,max(2,n-1)) if n>2 else 0; pat=R.integers(3)
@@ -151,7 +152,8 @@ import plan
 fpw=[(BX+x,BY+y) for x,y in plan.fp(-.04)[:-1]]+[(BX-.04,BY+22)]
 corner_pave(1,1,112,105,[fpw]); corner_pave(-1,1,118,105); corner_pave(-1,-1,118,112)
 # Retiro
-p=cor(1,-1,X_,Y_)+[(X_,-EXT),(EXT,-EXT),(EXT,-Y_)]; pave(orient(p)); PK=[(30,-24),(EXT-6,-24),(EXT-6,-EXT+6),(22,-EXT+6),(22,-34)]; G.poly('grass',orient(PK),.17,0)
+p=cor(1,-1,X_,Y_)+[(X_,-EXT),(EXT,-EXT),(EXT,-Y_)]; pave(orient(p)); PK=[(30,-24),(EXT-6,-24),(EXT-6,-EXT+6),(22,-EXT+6),(22,-34)]; G.poly('grass',orient(PK),.17,0); GRASS=[orient(PK)]
+_k=np.array(orient(PK)+orient(PK)[:1],float); G.ribbon('kerb',_k,.14,.10); G.poly('kerb',orient([(29.4,-23.85),(EXT-6,-23.85),(EXT-6,-24.05),(30.05,-24.05)]),.24,0)
 # side streets: sidewalks for remaining blocks inside +-EXT
 BL=[]
 xsE=[22,127,232,337]; ysN=[23,120,225,330]
@@ -172,7 +174,7 @@ for i,xa in enumerate([22,127,232,337]):
         block(xa,ya,xb,yb,nr)
 # own block, remaining lots
 block(22,23,112,103,'SW',skip=(20,20,61,56))
-G.poly('grass',[(BX+30.6,BY+1.2),(BX+38,BY+1.2),(BX+38,BY+31),(BX+.5,BY+31),(BX+.5,BY+22.8),(BX+30.6,BY+22.8)],.17,.02)
+G.poly('grass',[(BX+30.6,BY+1.2),(BX+38,BY+1.2),(BX+38,BY+31),(BX+.5,BY+31),(BX+.5,BY+22.8),(BX+30.6,BY+22.8)],.17,.02); GRASS.append([(BX+30.6,BY+1.2),(BX+38,BY+1.2),(BX+38,BY+31),(BX+.5,BY+31),(BX+.5,BY+22.8),(BX+30.6,BY+22.8)])
 # NW quadrant
 for i,xb in enumerate([-22,-127,-232]):
     for j,ya in enumerate([23,118,213,308]):
@@ -244,43 +246,8 @@ for a in range(0,360,10):
     if abs(((a+90)%180)-90)<200:
         for k in range(2): x,y=(ISL-2.2)*math.cos(math.radians(a+k*5)),(ISL-2.2)*math.sin(math.radians(a+k*5)); inst('flower',x,y,.18,a,1,['#c8324a','#e0a52e','#f1ede4'][a//10%3])
 # ------------------------------------------------------------------ Puerta de Alcala (long axis N-S, faces E/W)
-P=Bucket(); P.push(0,0,.26,90)   # model with x along the width
-def archwall(m,x0,x1,z1,ops,y0,y1):
-    """wall in XZ with arched/rect openings: ops (cx,w,h,arched)"""
-    xs=[x0]; T=[]
-    outer=[(x0,0)]
-    for cx,w,h,ar in ops:
-        outer+=[(cx-w/2,0),(cx-w/2,h)]
-        if ar: outer+=[(cx+w/2*math.cos(a),h+w/2*math.sin(a)) for a in np.linspace(math.pi,0,17)[1:-1]]
-        outer+=[(cx+w/2,h),(cx+w/2,0)]
-    outer+=[(x1,0),(x1,z1),(x0,z1)]; tr=triangulate(outer); Q=np.array(outer)
-    for y,s in((y0,-1),(y1,1)): f=tr if s<0 else tr[:,::-1]; P.add(m,np.c_[Q[:,0],np.full(len(Q),y),Q[:,1]],f,np.tile([0,s,0.],(len(Q),1)),Q/2)
-    for a,b_ in zip(outer,outer[1:]+outer[:1]):
-        P.add('limestone',[(a[0],y0,a[1]),(a[0],y1,a[1]),(b_[0],y1,b_[1]),(b_[0],y0,b_[1])],[[3,2,1,0]],None)
-OPS=[(-15.2,3.0,4.6,0),(-8.2,4.4,6.0,1),(0,5.2,6.6,1),(8.2,4.4,6.0,1),(15.2,3.0,4.6,0)]
-archwall('granitew',-18.4,18.4,11.4,OPS,-3.2,3.2)
-def col_(x,y,s):
-    P.box('limestone',x-.75,y-.75 if s>0 else y-.75,0,1.5,1.5,1.0); P.lathe('limestone',x,y,1.0,[(.68,0),(.72,.12),(.6,.25),(.58,.4),(.56,3),(.5,8.2),(.52,8.3),(.62,8.4)],18); P.box('limestone',x-.68,y-.68,9.4,1.36,1.36,.5); [P.cyl('limestone',x+q*.52,y-.6,9.45,.2,.3,10) for q in(-1,1)] if False else None; P.tube('limestone',[(x-.62,y-.62,9.62),(x-.62,y+.62,9.62)],.2,10); P.tube('limestone',[(x+.62,y-.62,9.62),(x+.62,y+.62,9.62)],.2,10)
-for s in(-1,1):
-    for x in(-11.6,-4.9,-3.3,3.3,4.9,11.6) : col_(x,s*3.95,s)
-    for x in(-17.7,-12.6,12.6,17.7): P.box('limestone',x-.5,s*3.2-(.25 if s<0 else 0),0,1.0,.25,9.9)
-    for cx,w,h,ar in OPS:
-        if ar:
-            pts=[(cx+(w/2+.28)*math.cos(a),s*3.28,h+(w/2+.28)*math.sin(a)) for a in np.linspace(0,math.pi,20)]; P.tube('limestone',pts,.26,8); P.box('limestone',cx-w/2-.6,s*3.3-.15,h-.35,.62,.3,.35); P.box('limestone',cx+w/2-.02,s*3.3-.15,h-.35,.62,.3,.35); P.cushion('limestone',cx,s*3.45,h+w/2+.35,.9,.5,1.1,n=8,p=3)
-        else: P.box('limestone',cx-w/2-.3,s*3.3-.12,h,w+.6,.24,.5); P.box('limestone',cx-1.1,s*3.25-.1,6.2,2.2,.2,1.7,r=.08); P.box('limestone',cx-1.4,s*3.25-.1,8.4,2.8,.2,.25)
-P.box('limestone',-18.7,-3.6,11.4,37.4,7.2,.5); P.box('granitew',-18.4,-3.3,11.9,36.8,6.6,.8); P.box('limestone',-19.1,-4.0,12.7,38.2,8.0,.35); P.box('limestone',-19.4,-4.3,13.05,38.8,8.6,.3)
-P.box('limestone',-12.4,-4.75,11.4,24.8,9.5,.5); P.box('granitew',-12.2,-4.55,11.9,24.4,9.1,.8); P.box('limestone',-12.8,-5.1,12.7,25.6,10.2,.65)
-_PJ=json.load(open(OUT+'/people.json')) if os.path.exists(OUT+'/people.json') else None
-def statue(x,y,z,k,r,c,f):   # stone figures from the pedestrian meshes
-    import base64; q=_PJ['chars'][c]; n=q['n']; V=np.frombuffer(base64.b64decode(q['pos']),'<i2').reshape(-1,n,3)[f]*_PJ['scale']; V=np.c_[V[:,0],-V[:,2],V[:,1]]*k; Fc=np.frombuffer(base64.b64decode(q['idx']),'<u2').reshape(-1,3).astype(int); P.push(x,y,z,r); P.add('limestone',V,Fc,smoothn(V,Fc)); P.pop()
-for x in(-18.2,-14.9,14.9,18.2):   # trophies on wings
-    P.box('limestone',x-.9,-.9,13.35,1.8,1.8,.7); statue(x-.35,.1,14.05,1.45,0,0,3); statue(x+.45,-.1,14.05,1.25,25,2,9); P.lathe('limestone',x,-.55,14.05,[(.5,0),(.55,.5),(.3,.9),(0,1)],12); P.rod('limestone',(x+.8,.1,14),(x+1.1,.1,17.2),.045); P.rod('limestone',(x-.9,.1,14),(x-1.2,.1,16.9),.045)
-P.box('limestone',-6.3,-3.6,13.35,12.6,7.2,3.4); P.box('granitew',-5.4,-3.75,13.8,10.8,7.5,2.4); P.box('limestone',-6.7,-4.0,16.75,13.4,8.0,.45); T=[(-6.7,17.2),(6.7,17.2),(0,19.3)]
-for y,f in((-3.6,[[0,1,2]]),(3.6,[[2,1,0]])): P.add('limestone',[(x,y,z) for x,z in T],f)
-P.add('limestone',[(-6.7,-3.8,17.2),(0,-3.8,19.35),(0,3.8,19.35),(-6.7,3.8,17.2)],[[0,1,2,3]]); P.add('limestone',[(6.7,-3.8,17.2),(6.7,3.8,17.2),(0,3.8,19.35),(0,-3.8,19.35)],[[0,1,2,3]])
-P.box('limestone',-3.4,-1.3,18.5,6.8,2.6,1.3); P.lathe('limestone',0,-.2,19.8,[(.0,0),(1.0,.2),(1.25,1.2),(1.1,2.1),(.5,2.7),(0,2.8)],20); P.lathe('limestone',0,-.2,22.6,[(.55,0),(.6,.3),(.3,.5),(.34,.62),(0,.75)],12); statue(-1.75,0,19.8,1.75,12,1,2); statue(1.75,0,19.8,1.75,-12,4,10); statue(2.9,.1,19.8,1.1,-30,0,5); statue(-2.9,.1,19.8,1.1,30,2,12)
-for x in(-3.2,3.2): [P.cushion('limestone',x+dx,-3.7,14.1+.35,.6,.6,1.4,n=6,p=2.4) for dx in(-7.5,7.5)] if False else None
-for y,sg in((-3.76,1),(3.76,-1)): P.quad('inscr',(-5.2*sg,y,13.9),(5.2*sg,y,13.9),(5.2*sg,y,16.1),(-5.2*sg,y,16.1))
+_g=np.load(os.environ.get('GATE_LIT',OUT+'/gate_lit.npz')); P=Bucket(); P.push(0,0,.42,90)      # from gate.py shade
+for m in sorted({k[:-2] for k in _g}): P.add(m,_g[m+'.V'],_g[m+'.F'],_g[m+'.N'],_g[m+'.U'],_g[m+'.C'].astype(float))
 P.pop(); LM=Bucket(); LM.p.update({k:v[:] for k,v in P.p.items()})
 # ------------------------------------------------------------------ skyline landmarks
 def tower(x,y,w,d,h,m='towerglass',c='#ffffff',r=0,crown=0):
@@ -333,28 +300,39 @@ b=mod('bin'); b.cyl('fdoor',0,0,.25,.2,.7,14); b.cyl('ironb',0,0,0,.05,.3,8)
 b=mod('flower'); 
 for i in range(26): q=np.array([R.uniform(-.8,.8),R.uniform(-.8,.8),R.uniform(.1,.35)]); s=.12; V=[q+[-s,0,0],q+[0,-s,.03],q+[s,0,0],q+[0,s,.03]]; b.add('petal',np.r_[V,V],[[0,1,2,3],[7,6,5,4]],np.tile([0,0,1.],(8,1)),None)
 b.lathe('leafy',0,0,-.05,[(1.1,0),(.9,.18),(0,.26)],10)
-b=mod('metro'); b.cyl('ironb',0,0,0,.06,3.4,10); b.push(0,-.05,3.1); b.add('metrosign',[(-.75,0,0),(0,0,-.5),(.75,0,0),(0,0,.5)],[[0,1,2,3],[3,2,1,0]],None,[(0,.5),(.5,0),(1,.5),(.5,1)]); b.pop(); [b.box('fstone',x,0 if False else .6,0,.2,4.4,1.0) for x in(-1.6,1.4)]; b.box('fstone',-1.6,4.8,0,3.2,.2,1.0); b.add('blackhole',[(-1.4,.6,.02),(1.4,.6,.02),(1.4,4.8,.02),(-1.4,4.8,.02)],[[0,1,2,3]])
+b=mod('metro'); b.cyl('ironb',0,0,0,.06,3.4,10); b.push(0,-.05,3.1); b.add('metrosign',[(-.75,0,0),(0,0,-.5),(.75,0,0),(0,0,.5)],[[0,1,2,3]],None,[(0,.5),(.5,0),(1,.5),(.5,1)]); b.add('metrosign',[(-.75,.03,0),(0,.03,-.5),(.75,.03,0),(0,.03,.5)],[[3,2,1,0]],None,[(1,.5),(.5,0),(0,.5),(.5,1)]); b.pop(); [b.box('fstone',x,0 if False else .6,0,.2,4.4,1.0) for x in(-1.6,1.4)]; b.box('fstone',-1.6,4.8,0,3.2,.2,1.0); b.add('blackhole',[(-1.4,.6,.02),(1.4,.6,.02),(1.4,4.8,.02),(-1.4,4.8,.02)],[[0,1,2,3]])
 b=mod('cafe'); import furn as FU; FU.scan(b,'table')
 for a in(20,140,260): t=math.radians(a); FU.scan(b,'chair',.68*math.cos(t),.68*math.sin(t),0,a-90)
 b=mod('umbrella'); b.cyl('fstone',0,0,0,.25,.08,12); b.cyl('teakc',0,0,0,.025,2.5,6); t=np.linspace(0,2*math.pi,9); b.sheet('awnc',np.array([[(1.6*k*math.cos(a),1.6*k*math.sin(a),2.6-.45*k) for a in t] for k in(.02,.5,1)]),two=True,col='#f0e8d8')
-b=mod('busstop'); b.box('ironb',-2,.6,0,.06,.06,2.4); b.box('ironb',1.94,.6,0,.06,.06,2.4); b.box('fglassd',-2,.62,.3,4,.02,1.9); b.box('ironb',-2.1,-.7,2.4,4.2,1.5,.08); b.box('teakc',-1.4,.2,.45,2.2,.35,.04); b.box('shop',1.96,-.5,.4,.08,1.1,1.8)
-def tree(name,h,cr,ch,n,trunk=.17,flat=1.,seed=0,far=False):
+b=mod('busstop'); b.box('ironb',-2,.6,0,.06,.06,2.4); b.box('ironb',1.94,.6,0,.06,.06,2.4); b.box('fglassd',-2,.62,.3,4,.02,1.9); b.box('ironb',-2.1,-.7,2.4,4.2,1.5,.08); b.box('teakc',-1.4,.2,.45,2.2,.35,.04); b.box('fframe',1.96,-.5,.4,.08,1.1,1.8,col='#9db4bd')
+def tree(name,h,cr,ch,n,trunk=.17,flat=1.,seed=0,far=False,card=.33):
     """plane tree: forked trunk, limbs, branch tips carrying scanned leaf clusters (2x2 atlas)"""
     b=mod(name); q=np.random.default_rng(seed); zt=h-ch; ax=np.array([cr,cr,ch*.5*flat]); C=np.array([0,0,zt+ch*.52]); tips=[]
-    b.tube('bark',[(0,0,-.1),(0,0,.12),(.02,.02,zt*.5),(.07,-.05,zt*1.02),(.1,0,zt+ch*.35)],[trunk*1.7,trunk*1.18,trunk,trunk*.86,trunk*.4],6 if far else 10,cap=False)
+    b.tube('bark',[(0,0,-.1),(0,0,.12),(.02,.02,zt*.5),(.07,-.05,zt*1.02),(.1,0,zt+ch*.35)],[trunk*1.7,trunk*1.18,trunk,trunk*.86,trunk*.4],6 if far else 10,cap=False,col='#cfc6b8')
     m=5 if far else 9
     for i in range(m):
-        a=i*2.39996+q.uniform(-.3,.3); el=q.uniform(-.55,.95) if i<m-2 else q.uniform(.8,1.); e=C+ax*np.array([math.cos(a)*math.sqrt(1-min(el*el,.96)),math.sin(a)*math.sqrt(1-min(el*el,.96)),el])*q.uniform(.6,.82); s0=np.array([.08,-.02,zt*q.uniform(.82,1.)+ch*.22*(i/m)]); mid=(s0+e)/2+[0,0,.05*cr+.25]; b.tube('bark',[s0,mid*.6+s0*.4,mid,e],[trunk*.55,trunk*.42,trunk*.3,trunk*.1],4 if far else 6,cap=False); tips.append((e,q.uniform(.40,.58)))
+        a=i*2.39996+q.uniform(-.3,.3); el=q.uniform(-.55,.95) if i<m-2 else q.uniform(.8,1.); e=C+ax*np.array([math.cos(a)*math.sqrt(1-min(el*el,.96)),math.sin(a)*math.sqrt(1-min(el*el,.96)),el])*q.uniform(.6,.82); s0=np.array([.08,-.02,zt*q.uniform(.82,1.)+ch*.22*(i/m)]); mid=(s0+e)/2+[0,0,.05*cr+.25]; b.tube('bark',[s0,mid*.6+s0*.4,mid,e],[trunk*.55,trunk*.42,trunk*.3,trunk*.1],4 if far else 6,cap=False,col='#7d7468'); tips.append((e,q.uniform(.40,.58)))
         if not far:
-            for k in range(3): u=q.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2])*.7; e2=e+u*ax*.32; b.tube('bark',[mid+(e-mid)*q.uniform(.1,.6),e2],[trunk*.16,trunk*.04],4,cap=False)
-    tips.append((C+[0,0,ch*.12],.62))
+            for k in range(3): u=q.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2])*.7; e2=e+u*ax*.32; b.tube('bark',[mid+(e-mid)*q.uniform(.1,.6),e2],[trunk*.16,trunk*.04],4,cap=False,col='#6d655a')
+    tips.append((C+[0,0,ch*.12],.62)); tips+=[(np.array([cr*.42*math.cos(a+seed),cr*.42*math.sin(a+seed),zt+ch*.13]),.40) for a in((0,2.1,4.2) if not far else (0,3.1))]
     for i in range(n):
         c,rr=tips[i%len(tips)]; u=q.normal(size=3); u/=np.linalg.norm(u); p=c+u*np.array([cr,cr,ch*.42*flat])*rr*q.uniform(.55,1.); e=(p-C)/ax; l=np.linalg.norm(e); 
         if l>1.08: p=C+(p-C)*1.08/l; e=(p-C)/ax; l=1.08
-        nn=e/(l+1e-6); nn=nn*.6+u*.55+[0,0,.22]; nn/=np.linalg.norm(nn); t=np.cross(nn,q.normal(size=3)); t/=np.linalg.norm(t); f=nn+q.normal(size=3)*.45; f/=np.linalg.norm(f); t=np.cross(f,t); t/=np.linalg.norm(t); w=np.cross(f,t); s=q.uniform(.8,1.2)*(cr*.33 if not far else cr*.42)
+        nn=e/(l+1e-6); nn=nn*.6+u*.55+[0,0,.22]; nn/=np.linalg.norm(nn); t=np.cross(nn,q.normal(size=3)); t/=np.linalg.norm(t); f=nn+q.normal(size=3)*.45; f/=np.linalg.norm(f); t=np.cross(f,t); t/=np.linalg.norm(t); w=np.cross(f,t); s=q.uniform(.8,1.2)*(cr*card if not far else cr*.42)
         ao=np.clip(.22+.60*l**1.6+.24*(p[2]-C[2])/ch,.16,1.); U,W_=(q.integers(2)/2,q.integers(2)/2) if q.random()>.0 else (0,0); V=np.array([p-t*s-w*s,p+t*s-w*s,p+t*s+w*s,p-t*s+w*s]); V[:,2]-=.10*s; g=[(U+.004,W_+.496),(U+.496,W_+.496),(U+.496,W_+.004),(U+.004,W_+.004)]
         k=np.tile(np.array([ao*q.uniform(.86,1.12)]*3),(4,1)); vn=nn+0*V; vn=nn*1.+ (V-p)/s*.35; vn/=np.linalg.norm(vn,axis=1,keepdims=True); b.add('leaves',V,[[0,1,2,3]],vn,g,k)
-tree('tree0',11.5,3.9,7.4,460,.19,seed=1); tree('tree1',9.6,3.3,6.2,380,.16,seed=2); tree('tree2',7.0,2.3,4.4,240,.11,seed=3); tree('tree3',12,5.2,7.8,120,.24,seed=4,far=True); tree('tree4',11,4.6,4.2,90,.22,flat=.8,seed=5,far=True)
+tree('tree0',11.5,3.9,7.4,1500,.19,seed=1,card=.20); tree('tree1',9.6,3.3,6.2,1250,.16,seed=2,card=.20); tree('tree2',7.0,2.3,4.4,900,.11,seed=3,card=.21);   # the f versions stand further away
+tree('tree0f',11.5,3.9,7.4,420,.19,seed=1); tree('tree1f',9.6,3.3,6.2,340,.16,seed=2); tree('tree2f',7.0,2.3,4.4,220,.11,seed=3); tree('tree3',12,5.2,7.8,120,.24,seed=4,far=True); tree('tree4',11,4.6,4.2,90,.22,flat=.8,seed=5,far=True)
+# loose shrubs under the park trees
+for kk in(0,1,2):
+    b=mod(f'shrub{kk}'); q=np.random.default_rng(60+kk); hs=(1.5,1.0,2.1)[kk]; ws=(1.3,1.1,1.5)[kk]
+    for i in range((90,70,110)[kk]):
+        u=q.normal(size=3); u[2]=abs(u[2]); u/=np.linalg.norm(u); lo=.55+.45*q.random(); p=u*[ws,ws,hs]*lo+[0,0,.05]; nn=u*.7+q.normal(size=3)*.3+[0,0,.25]; nn/=np.linalg.norm(nn); t=np.cross(nn,q.normal(size=3)); t/=np.linalg.norm(t); w=np.cross(nn,t); s_=q.uniform(.26,.42); U,W_=q.integers(2)/2,q.integers(2)/2; V=np.array([p-t*s_-w*s_,p+t*s_-w*s_,p+t*s_+w*s_,p-t*s_+w*s_]); a=np.clip(.25+.75*p[2]/hs*lo,.16,1.)*q.uniform(.85,1.12); b.add('leaves',V,[[0,1,2,3]],np.tile(nn,(4,1)),[(U+.004,W_+.496),(U+.496,W_+.496),(U+.496,W_+.004),(U+.004,W_+.004)],np.full((4,3),a))
+# clipped box hedge, three metres of it
+b=mod('hedge'); q=np.random.default_rng(31); b.box('leafy',-1.5,-.24,0,3.0,.48,.62,r=.08)
+for i in range(330):
+    f=q.integers(5); u=q.uniform(-1.5,1.5); p,nn=((u,-.27,q.uniform(.05,.72)),(0,-1,.25)) if f<2 else ((u,.27,q.uniform(.05,.72)),(0,1,.25)) if f<4 else ((u,q.uniform(-.25,.25),.70),(0,0,1.)); nn=np.array(nn,float)+q.normal(size=3)*.35; nn/=np.linalg.norm(nn); t=np.cross(nn,q.normal(size=3)); t/=np.linalg.norm(t); w=np.cross(nn,t); s_=q.uniform(.10,.17); p=np.array(p); U,W_=q.integers(2)/2,q.integers(2)/2*0+.5; V=np.array([p-t*s_-w*s_,p+t*s_-w*s_,p+t*s_+w*s_,p-t*s_+w*s_]); a=np.clip(.35+.75*p[2]/.7,.2,1.)*q.uniform(.85,1.1); b.add('leaves',V,[[0,1,2,3]],np.tile(nn,(4,1)),[(U+.004,W_+.496-.5*0),(U+.496,W_+.496),(U+.496,W_+.004),(U+.004,W_+.004)],np.full((4,3),a))
+for x in np.arange(33,150,3.0): inst('hedge',x,-24.55,.16,0,1)
 def T(x,y,ks=(0,1),z=.16,s=None): inst(f'tree{R.choice(ks)}',x,y,z,R.uniform(0,360),(s or 1)*R.uniform(.88,1.12),['#ffffff','#e6efcf','#f3e9c4','#dfe8d4'][R.integers(4)])
 for x in np.arange(46,410,9.5):
     if x<56: continue
@@ -372,6 +350,11 @@ for _ in range(1500):
     if abs((x-y*-.55)%95-47)<3.5 or abs((x*.4+y)%120-60)<3.0: continue
     if x<60 and y>-42: continue
     T(x,y,(3,3,4) if x*x+y*y>140**2 else (0,3,1),.17)
+RS=np.random.default_rng(77)
+for _ in range(210):     # in groups, away from the paths
+    x,y=RS.uniform(30,250),RS.uniform(-250,-29)
+    if abs((x-y*-.55)%95-47)<5 or abs((x*.4+y)%120-60)<4.5 or (x<62 and y>-44): continue
+    for _ in range(RS.integers(2,6)): inst(f'shrub{RS.integers(3)}',x+RS.normal()*2.2,y+RS.normal()*2.2,.14,RS.uniform(0,360),RS.uniform(.7,1.25),['#ffffff','#dfe8d4','#e6d9a8','#cfe0c0'][RS.integers(4)])
 for _ in range(200): x,y=R.uniform(440,760),R.uniform(-500,-30); T(x,y,(3,4),0,1.3)
 for i in range(26): T(-352+R.choice([-19,19])+R.uniform(-1,1),30+i*17,(3,),0); T(-352+R.choice([-19,19]),-30-i*17,(3,),0)
 for sg in(1,-1):
@@ -434,5 +417,5 @@ if __name__=='__main__':
         for q in bucket_prims(bk): q['name']=f"{grp}|{q['mat']}"; pr.append(q)
     for n,bk in MOD.items():
         for q in bucket_prims(bk): q['name']=f"{n}|{q['mat']}"; pr.append(q)
-    write_glb(f'{OUT}/city.glb',pr); json.dump(INST,open(f'{OUT}/city.json','w'),separators=(',',':'))
+    write_glb(f'{OUT}/city.glb',pr); INST['_grass']=[[[round(float(a),2),round(float(c_),2)] for a,c_ in q] for q in GRASS+[[p_ for p_ in arc(0,0,ISL-3.0,0,360,49)[:-1]]]]; json.dump(INST,open(f'{OUT}/city.json','w'),separators=(',',':'))
     tr={n:sum(len(a[4]) for v in b.p.values() for a in v) for n,b in MOD.items()}; print({k:(len(INST.get(k,[])),v) for k,v in tr.items()}); print('static',sum(len(a[4]) for v in static.p.values() for a in v),'inst tris',sum(len(INST.get(k,[]))*v for k,v in tr.items())); print('MB',os.path.getsize(f'{OUT}/city.glb')/1e6 if 'os' in globals() else '')

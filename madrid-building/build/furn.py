@@ -49,6 +49,16 @@ def scan(b,name,x=0,y=0,z=0,r=0,sc=1,col=None):
     b.push(x,y,z,r,sc)
     for (i,m),p in _sc[name].items(): b.add(m,p['V'],p['F'],p['N'],p['U'],(col or {}).get(m,'#ffffff'))
     b.pop()
+_so=None
+def _soft0():
+    global _so
+    if _so is None: q=np.load(os.environ.get('SOFTS',os.path.join(os.path.dirname(os.environ.get('MODELS','models.npz')) or '.','softs.npz'))); _so={a:q[a] for a in q.files}; _so['n']=0
+def soft(b,k,m,cx,cy,cz,w,d,h,rx=0,ry=0,rz=0,col='#ffffff',uvs=1.):
+    """simulated cushion or pillow from softs.py, brought to size; every call takes the next variant and turns it"""
+    _soft0()
+    _so['n']+=1; i=_so['n']; n=f'{k}{i%3}'; V=_so[n+'.V'].astype(float); F=_so[n+'.F']; U=_so[n+'.U'].astype(float)
+    if k=='pillow' and i%2: V=np.stack([-V[:,1],V[:,0],V[:,2]],1)      # a quarter turn
+    e=np.ptp(V,0); V=(V-(V.max(0)+V.min(0))/2)/e*[w,d,h]; b.add(m,V@eul(rx,ry,rz).T+[cx,cy,cz],F,'s',U*[w,d]*uvs,col)
 # ---------- seating
 def legs(b,w,d,h,r=.018,mat=BLK,inset=.06,splay=0):
     for sx in(-1,1):
@@ -57,14 +67,14 @@ def sofa(b,w=2.6,d=.98,seats=3,m='fab_sofa',chaise=0,arms=(1,1),pil=('fab_a','fa
     b.box(m,-w/2,-d/2+.02,.12,w,d-.02,.2,r=.04,seg=2); b.box(m,-w/2,d/2-.22,.14,w,.22,.6,r=.07,seg=3)
     a=.2
     for i,sx in enumerate((-1,1)):
-        if arms[i]: b.box(m,-w/2 if sx<0 else w/2-a,-d/2,.12,a,d,.46,r=.06,seg=3)
+        if arms[i]: b.box(m,-w/2 if sx<0 else w/2-a,-d/2,.12,a,d,.34,r=.045,seg=3); soft(b,'seat',m,sx*(w/2-a/2),-.005,.50,a*1.06,d*1.0,.15)
     x0=-w/2+a*arms[0]; x1=w/2-a*arms[1]; cw=(x1-x0)/seats
     for i in range(seats):
         c=x0+cw*(i+.5); ex=chaise if chaise and i==seats-1 else 0
-        b.cushion(m,c,-.12-ex/2,.4,cw*.995,d-.24+ex,.2,n=10,p=7,crown=.22); b.cushion(m,c,d/2-.32,.62,cw*.97,.46,.2,n=10,p=5,rx=78)
+        soft(b,'seat',m,c,-.12-ex/2,.405,cw*1.005,d-.22+ex,.215); soft(b,'seat',m,c,d/2-.33,.66,cw*.985,.50,.235,rx=76)
         if ex: b.box(m,c-cw/2,-d/2-ex,.12,cw,ex+.05,.2,r=.04,seg=2)
     for i in range(len(pil)):
-        sx=-1 if i%2==0 else 1; b.cushion(pil[i],sx*(w/2-a-.24-(i//2)*.3),d/2-.42,.7,.48,.48,.17,n=10,p=3.2,rx=68,rz=sx*-14)
+        sx=-1 if i%2==0 else 1; soft(b,'pillow',pil[i],sx*(w/2-a-.25-(i//2)*.3),d/2-.47,.73,.50,.50,.20,rx=64,rz=sx*-14)
     for sx in(-1,1):
         for sy in(-1,1): b.box(BLK,sx*(w/2-.12)-.03,sy*(d/2-.12)-.03,0,.06,.06,.13)
 def armchair(b,m=None,swivel=True):
@@ -312,20 +322,14 @@ def bed(b,w=1.9,m='fab_a',head=1.15,wide=0,duvet='#f3efe7',throw='fab_b'):
     n=max(4,round(hw/.32)); 
     for i in range(n): b.cushion(m,-hw/2+hw*(i+.5)/n,L/2+.05,.1+head/2,hw/n,head,.13,n=6,p=8,rx=90,crown=.3)
     b.box('linen',-w/2,-L/2+.03,.33,w,L-.05,.22,r=.07,seg=3,col='#f7f4ee')
-    # duvet drape
-    nx,ny=26,22; V=np.zeros((nx+1,ny+1,3)); ph=rng.uniform(0,6,6)
-    for i in range(nx+1):
-        for j in range(ny+1):
-            u=(i/nx*2-1)*(w/2+.34); y=-L/2-.06+(L*.68)*j/ny; ed=max(0,abs(u)-w/2-.02); x=np.sign(u)*(min(abs(u),w/2+.02)+.03*min(ed*8,1)); z=.605-max(0,ed)*.98
-            wr=.014*math.sin(u*5+ph[0]+y*3)+.01*math.sin(y*9+ph[1]+u*2)+.007*math.sin(u*13+y*8+ph[2]); 
-            if ed>0: x+=np.sign(u)*(.02*math.sin(y*11+ph[3])); wr=0
-            if j>ny-3: z+=.03*(1-abs(j-ny+1.5)/1.5) if ed==0 else 0
-            V[i,j]=[x,y,z+wr]
-    b.sheet('linen',V,col=duvet,two=True); fr=V[:,0].copy(); f2=fr.copy(); f2[:,2]=np.minimum(.3,fr[:,2]); f2[:,1]-=.03; b.sheet('linen',np.stack([f2,fr],1),col=duvet)
-    T=V[:, 2:8].copy(); T[:,:,2]+=.016; T[:,:,0]*=1.012; b.sheet(throw,T,two=True)
+    # duvet and throw fell over this bed in a cloth simulation (softs.py)
+    _soft0(); q=int(rng.integers(2)); kx=w/1.92
+    for n_,m_,c_,off,dy in((f'duvet{q}','linen',duvet,.0,.0),('throw0',throw,'#ffffff',.034,-.42)):
+        V=_so[n_+'.V'].astype(float)*[kx,L/2.04,1]; V[:,1]+=dy; F=_so[n_+'.F']; N=smoothn(V,F); V[:,2]+=.575; V[:,2]=np.maximum(V[:,2],.035); U=_so[n_+'.U'].astype(float); A=V+N*(off+.022 if off==0 else off); I=V+N*(off-.012); b.add(m_,A,F,'s',U,c_); b.add(m_,I,F[:,::-1],'s',U,c_)
+        E=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1); D_=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]; _,fi,ct=np.unique(E,axis=0,return_index=True,return_counts=True); e=D_[fi[ct==1]]; k=len(e); P=np.r_[A[e[:,0]],A[e[:,1]],I[e[:,1]],I[e[:,0]]]; j=np.arange(k); b.add(m_,P,np.stack([j+3*k,j+2*k,j+k,j],1),None,None,c_)
     for sx in(-1,1):
-        b.cushion('linen',sx*w*.25,L/2-.24,.72,w*.44,.5,.2,n=10,p=3.4,rx=52,col='#f7f4ee'); b.cushion(m,sx*w*.23,L/2-.42,.7,w*.38,.44,.17,n=10,p=3.2,rx=58,rz=sx*4)
-    b.cushion(throw,0,L/2-.56,.68,.56,.32,.15,n=8,p=3,rx=60)
+        soft(b,'pillow','linen',sx*w*.245,L/2-.22,.77,w*.47,.55,.24,rx=50,rz=sx*2,col='#f7f4ee'); soft(b,'pillow',m,sx*w*.225,L/2-.43,.765,w*.40,.48,.20,rx=58,rz=sx*5)
+    soft(b,'pillow',throw,0,L/2-.60,.725,.58,.34,.17,rx=60)
 def nightstand(b,w=.55): b.box('wood',-w/2,-.42,.12,w,.4,.4,r=.008); b.box(BRASS,-.07,-.432,.36,.14,.012,.012); legs(b.P(0,-.22),w,.38,.12,mat=BRASS); b.pop(); tlamp(b.P(.08,-.2,.52)); b.pop(); books(b,-.12,-.24,.52,2)
 CL=['#2b3340','#8f8a80','#c9bda9','#5b2f2a','#e9e4da','#394537','#a7793f','#1d1d20','#6d7f93','#b9a7a0']
 def wardrobe(b,w,h=2.6,open_=True,d=.6):
@@ -491,8 +495,8 @@ def parasol(b,r=1.5,h=2.5,c='#ece4d4'):
     for a in t[:-1]: b.rod('teak',(0,0,h-.02),(r*.98*math.cos(a),r*.98*math.sin(a),h-.42),.01,5)
 def outsofa(b,w=2.4,m='fab_c'):
     b.box('teak',-w/2,-.45,.1,w,.9,.1,r=.01); b.box('teak',-w/2,.38,.2,w,.07,.45,r=.01); n=round(w/.8)
-    for i in range(n): x=-w/2+w*(i+.5)/n; b.cushion(m,x,-.06,.29,w/n*.98,.8,.18,n=8,p=7); b.cushion(m,x,.26,.54,w/n*.92,.42,.16,n=8,rx=78)
-    b.cushion('fab_b',-w/2+.3,.16,.6,.42,.42,.15,n=8,rx=66,rz=14)
+    for i in range(n): x=-w/2+w*(i+.5)/n; soft(b,'seat',m,x,-.06,.30,w/n*.99,.82,.19); soft(b,'seat',m,x,.25,.56,w/n*.95,.46,.18,rx=76)
+    soft(b,'pillow','fab_b',-w/2+.32,.10,.62,.46,.46,.18,rx=64,rz=14)
 def planter(b,w,d=.4,h=.5,m='stone2',kind='box'):
     b.box(m,-w/2,-d/2,0,w,d,h,r=.01); hedge(b,w-.08,d-.06,h-.02,.45,kind)
 def hedge(b,w,d,z,h,kind='box'):
