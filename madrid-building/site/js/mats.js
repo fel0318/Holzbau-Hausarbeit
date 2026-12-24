@@ -1,5 +1,6 @@
 // Materials: PBR surfaces lit by light baked in Blender/Cycles (day + lamps) plus a live sun and reflections.
 import * as THREE from 'three';
+import {texUrl} from './data.js';
 // one invalid pixel in a reflection capture would spread over the whole room, so every material drops such values
 export const SAFE='gl_FragColor.rgb=(any(isnan(gl_FragColor.rgb))||any(isinf(gl_FragColor.rgb)))?vec3(0.):clamp(gl_FragColor.rgb,0.,64.);';
 THREE.ShaderChunk.opaque_fragment+='\n'+SAFE;THREE.ShaderChunk.beginnormal_vertex+='\nif(dot(objectNormal,objectNormal)<.01)objectNormal=vec3(0.,1.,0.);';
@@ -7,7 +8,7 @@ export const U={day:{value:1},lamp:{value:.4},tint:{value:new THREE.Color(1,1,1)
 export const LM=new THREE.LoadingManager(); let wT=[]; LM.onLoad=()=>{wT.forEach(f=>f());wT=[]}; const TL=new THREE.TextureLoader(LM); export const texReady=()=>new Promise(r=>{LM.itemStart('q');wT.push(r);setTimeout(()=>LM.itemEnd('q'))}); const cache={}; let aniso=8; export const setAniso=a=>aniso=a;
 export const texList=[]; 
 export function tex(n,srgb=true,size=1,flip=false){const k=n+srgb+size+flip; if(cache[k])return cache[k];
-  let base=cache['b'+n+flip]; if(!base){base=cache['b'+n+flip]=TL.load(`assets/tex/${n}.webp`,()=>{base._ok=1;base._kids?.forEach(k=>{k.needsUpdate=true})}); base.flipY=flip; base.wrapS=base.wrapT=THREE.RepeatWrapping; base.anisotropy=aniso}
+  let base=cache['b'+n+flip]; if(!base){base=cache['b'+n+flip]=TL.load(texUrl(n),()=>{base._ok=1;base._kids?.forEach(k=>{k.needsUpdate=true})}); base.flipY=flip; base.wrapS=base.wrapT=THREE.RepeatWrapping; base.anisotropy=aniso}
   const s=Array.isArray(size)?size:[size,size]; const t=base.clone(); t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace; t.repeat.set(1/s[0],1/s[1]); (base._kids??=[]).push(t); if(!base._ok)t.version=0; return cache[k]=t}
 // c colour, r roughness, m metalness, t texture, s metres per tile, n normal map, ns strength, z metres per normal tile
 const D={

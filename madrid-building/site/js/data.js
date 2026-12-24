@@ -11,3 +11,8 @@ export const STOREYS=[
  {k:'p7',z:27,b:'Át',name:'Penthouse',es:'Ático',note:'One home with terraces to the south and west, over the Puerta de Alcalá.',pal:'atico'},
  {k:'p8',z:30.8,b:'Az',name:'Rooftop pool',es:'Azotea',note:'Pool, pergola and bar above the city.',pal:'A'}];
 export const TOP=36;
+// phones and small tablets get their own lighter files (build/mobile.mjs, build/mobile_tex.py); ?lite=1 or ?lite=0 forces it either way
+const q=typeof location==='undefined'?new URLSearchParams():new URLSearchParams(location.search);
+export const SMALL=q.has('lite')?q.get('lite')!=='0':typeof matchMedia!=='undefined'&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<1000;
+const PHONE_TEX=new Set('art fac0 fac0_m fac1 fac1_m fac2 fac2_m fac3 fac3_m fac4 fac4_m fac5 fac5_m hidra m_lounge marble marquina slabs viola x_ashlar x_ashlar_n x_asphalt x_asphalt_n x_boucle x_boucle_n x_brick x_concrete x_floorc x_grass x_grass_n x_leaf x_leaf_n x_limestone x_limestone_n x_oak x_oak_n x_oakh x_oakh_n x_oakp x_paving x_paving_n x_plaster_n x_rooftile x_rooftile_n x_slabs x_slabs_n x_teak x_travertine x_walnut zellige zellige_n'.split(' '));
+export const texUrl=n=>`assets/${SMALL&&PHONE_TEX.has(n)?'m/':''}tex/${n}.webp`,big=SMALL?'assets/m/':'assets/';

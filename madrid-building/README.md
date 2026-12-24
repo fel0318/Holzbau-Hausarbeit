@@ -17,6 +17,7 @@ Before the steps below, fetch the photographed sources from Poly Haven (CC0): `s
    `city.py <city>` writes the city. It reads `$REAL`, `$MODELS`, `$GATE` and `<city>/gate_lit.npz` (or `$GATE_LIT`). The cars come from `carbody.py`: five bodies, three levels of detail each.
 6. `bake.py <s1|p0|p1|ra|rb|p7|p8> <out> <quality>` builds one floor and bakes its light with Cycles. 0.26 to 0.4 was used for the published version.
 7. `node compress.mjs in.glb out.glb` for each GLB.
+8. Phone files: `node mobile.mjs assets/x.glb assets/m/x.glb` for each GLB, then `python mobile_tex.py assets assets/m`. Phones and small tablets load these (`SMALL` in `site/js/data.js`; `?lite=1` or `?lite=0` forces it). The sizes in `FILES` in `main.js` drive the loading bar.
 8. `cams.py <assets> [floor…]` picks the starting viewpoint in every room.
 
 The page expects the results in `site/assets/` (`*.glb`, `*.json`, `*_d.webp`, `*_l.webp`) and `site/assets/tex/`. They are generated, so they are not in the repository.

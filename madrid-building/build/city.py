@@ -423,7 +423,9 @@ b=mod('traffic'); b.cyl('ironb',0,0,0,.06,3.0,10); b.box('ironb',-.16,-.24,2.2,.
 b=mod('bollard'); b.lathe('ironb',0,0,0,[(.09,0),(.08,.7),(.1,.74),(.07,.85),(0,.9)],10)
 b=mod('bin'); b.cyl('fdoor',0,0,.25,.2,.7,14); b.cyl('ironb',0,0,0,.05,.3,8)
 b=mod('flower'); 
-for i in range(26): q=np.array([R.uniform(-.8,.8),R.uniform(-.8,.8),R.uniform(.1,.35)]); s=.12; V=[q+[-s,0,0],q+[0,-s,.03],q+[s,0,0],q+[0,s,.03]]; b.add('petal',np.r_[V,V],[[0,1,2,3],[7,6,5,4]],np.tile([0,0,1.],(8,1)),None)
+TAU=2*math.pi; _q=np.random.default_rng(77)
+for i in range(64):                                    # small open blossoms: five petals round a darker heart, each looking its own way
+    a=_q.uniform(0,TAU); r_=1.02*math.sqrt(_q.random()); c0=np.array([r_*math.cos(a),r_*math.sin(a),.24-.16*r_*r_+_q.uniform(-.03,.07)]); n=np.array([.45*math.cos(a)*r_,.45*math.sin(a)*r_,1.])+_q.normal(size=3)*.28; n/=np.linalg.norm(n); u=np.cross(n,[0,1,.1]); u/=np.linalg.norm(u); w=np.cross(n,u); s=_q.uniform(.034,.055); t=np.arange(10)*TAU/10; k=np.where(np.arange(10)%2,.62,1.); V=np.vstack([c0,[c0+(u*math.cos(x)+w*math.sin(x))*s*m+n*s*.35*m for x,m in zip(t,k)]]); b.add('petal',V,[[0,1+q,1+(q+1)%10] for q in range(10)],np.tile(n,(11,1)),None,np.vstack([[.45]*3]+[[_q.uniform(.8,1.05)]*3]*10))
 b.lathe('leafy',0,0,-.05,[(1.1,0),(.9,.18),(0,.26)],10)
 b=mod('metro'); b.cyl('ironb',0,0,0,.06,3.4,10); b.push(0,-.05,3.1); b.add('metrosign',[(-.75,0,0),(0,0,-.5),(.75,0,0),(0,0,.5)],[[0,1,2,3]],None,[(0,.5),(.5,0),(1,.5),(.5,1)]); b.add('metrosign',[(-.75,.03,0),(0,.03,-.5),(.75,.03,0),(0,.03,.5)],[[3,2,1,0]],None,[(1,.5),(.5,0),(0,.5),(.5,1)]); b.pop(); [b.box('fstone',x,0 if False else .6,0,.2,4.4,1.0) for x in(-1.6,1.4)]; b.box('fstone',-1.6,4.8,0,3.2,.2,1.0); b.add('blackhole',[(-1.4,.6,.02),(1.4,.6,.02),(1.4,4.8,.02),(-1.4,4.8,.02)],[[0,1,2,3]])
 b=mod('cafe'); import furn as FU; FU.scan(b,'table')
